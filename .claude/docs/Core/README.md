@@ -4,7 +4,7 @@
 
 ## 概述
 
-- 源码位置：`src/CrosshairPro.Core`，共 19 个源文件（根目录 1 / 枚举 2 / 接口文件 4 / 模型文件 12）
+- 源码位置：`src/CrosshairPro.Core`，共 21 个源文件（根目录 1 / 枚举 3 / 接口文件 4 / 模型文件 13）
 - 依赖 NuGet 包：CommunityToolkit.Mvvm 8.3.2（`ObservableObject` / `[ObservableProperty]`）、System.Text.Json 8.0.5（csproj 声明，Core 代码当前未直接使用）
 - 被依赖：CrosshairPro.Infrastructure、CrosshairPro.Services、CrosshairPro.Application、CrosshairPro.App
 
@@ -15,7 +15,8 @@ CrosshairPro.Core/
 ├── CrosshairProPaths.cs       # 应用数据目录/持久化文件路径唯一权威定义（%APPDATA%\CrosshairPro）
 ├── Enums/
 │   ├── AppState.cs            # 应用状态枚举（Idle/GameMode/CrosshairVisible/CrosshairHidden）
-│   └── CrosshairStyle.cs      # 准心样式枚举（6 种样式）
+│   ├── CrosshairStyle.cs      # 准心样式枚举（7 种样式）
+│   └── CustomShapeType.cs     # 自定义图元类型枚举（Path/Rectangle/Ellipse/Text）
 ├── Interfaces/
 │   ├── IConfigRepository.cs   # 一文件三接口：IConfigRepository + IAppStateRepository + IPresetRepository
 │   ├── ICrosshairRenderer.cs  # 准心渲染器接口 + RenderCompletedEventArgs
@@ -27,6 +28,7 @@ CrosshairPro.Core/
     ├── ApexVideoConfig.cs     # Apex videoconfig.txt 字段映射（分辨率/画质/性能等）
     ├── AppPersistedState.cs   # 应用持久化状态（当前预设ID/修改标记/界面语言）
     ├── CrosshairConfig.cs     # 准心配置主模型（含 Clone/CopyFrom）+ DisplayConfig
+    ├── CustomStroke.cs         # 自定义图元（画笔/矩形/椭圆/文字，归一化坐标 + 线宽/文字/字号，Style=Custom 时使用）
     ├── EffectsConfig.cs       # 效果配置（OutlineConfig/ShadowConfig/GlowConfig）
     ├── GameConfig.cs          # 单个游戏的配置数据（GameId + LaunchOptions + Settings 字典）
     ├── GameConfigStrategy.cs  # 游戏配置策略 + ConfigItemType/ConfigItemDefinition/ConfigSectionDefinition
@@ -43,7 +45,8 @@ CrosshairPro.Core/
 | 枚举 | 定义位置 | 取值 |
 |------|----------|------|
 | AppState | Enums/AppState.cs | Idle / GameMode / CrosshairVisible / CrosshairHidden |
-| CrosshairStyle | Enums/CrosshairStyle.cs | Cross / Dot / Circle / TShape / XShape / CustomImage |
+| CrosshairStyle | Enums/CrosshairStyle.cs | Cross / Dot / Circle / TShape / XShape / CustomImage / Custom |
+| CustomShapeType | Enums/CustomShapeType.cs | Path / Rectangle / Ellipse / Text |
 | HotkeyAction | Models/HotkeyBinding.cs | ToggleCrosshair / SwitchPreset / ResetPosition / LockPosition / IncreaseSize / DecreaseSize |
 | ConfigItemType | Models/GameConfigStrategy.cs | Bool / Int / Enum / String |
 
@@ -67,6 +70,7 @@ CrosshairPro.Core/
 | 模型 | 说明 |
 |------|------|
 | CrosshairConfig | 准心配置主模型；`Clone()` 深拷贝（新 GUID），`CopyFrom()` 原地复制（保留 Id） |
+| CustomStroke | 自定义图元：归一化 0..1 扁平化 xy 坐标对 + ShapeType（Path/Rectangle/Ellipse/Text）+ 线宽/文字/字号（Style=Custom 时使用，定义于 CustomStroke.cs） |
 | DisplayConfig | CrosshairConfig 的显示部分：显示器/鼠标穿透/置顶/位置偏移（定义于 CrosshairConfig.cs） |
 | EffectsConfig | 效果容器：OutlineConfig（描边）、ShadowConfig（阴影）、GlowConfig（发光） |
 | Preset | 预设 = CrosshairConfig 快照 + 游戏关联 + 热键 + IsDefault 标记 |

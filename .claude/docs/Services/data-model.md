@@ -47,9 +47,10 @@ CrosshairPro/
 ```
 
 要点：
-- `style` 是 `CrosshairStyle` 枚举的整数值（Cross=0, Dot=1, Circle=2, TShape=3, XShape=4, CustomImage=5）
+- `style` 是 `CrosshairStyle` 枚举的整数值（Cross=0, Dot=1, Circle=2, TShape=3, XShape=4, CustomImage=5, Custom=6）
 - `customImagePath` 为 null 时整键省略（`WhenWritingNull`）
 - 阴影模糊字段是 `blur`（模型属性 `ShadowConfig.Blur`，camelCase 后为 `blur`，不是 `blurRadius`）
+- `customStrokes`（Style=Custom 时）为图元数组，元素键：`shapeType`（裸 int，Path=0/Rectangle=1/Ellipse=2/Text=3）、`points`（扁平化 xy 归一化坐标）、`width`、`text`（Text 类型）、`fontSize`；旧版本文件缺 `shapeType`/`text`/`fontSize` 键时反序列化为模型默认值（Path/""/0.03），向后兼容
 
 ## appstate.json（AppPersistedState）
 
@@ -169,7 +170,8 @@ CrosshairRenderer.Render(drawingContext, config, width, height)
        │   ├── RenderCircle()       # 圆环 + 可选中心点
        │   ├── RenderTShape()       # 竖线 + 横线
        │   ├── RenderXShape()       # 4 条对角线
-       │   └── RenderCustomImage()  # 图片（每帧重新加载，无效果支持）
+       │   ├── RenderCustomImage()  # 图片（每帧重新加载，无效果支持）
+       │   └── RenderCustom()       # 逐图元绘制 CustomStrokes，按 ShapeType 分支：Path（单点圆点/多点折线，圆头端帽）、Rectangle（两点包围盒仅描边，DrawRectangle 三层）、Ellipse（两点包围盒仅描边，DrawEllipse 三层）、Text（FormattedText 单遍，无描边/阴影）；空列表不渲染；宽度钳制 0.002..0.25、字号钳制 0.005..0.3 且下限 8px；Path/矩形/椭圆按阴影→描边→主线三遍分层防转角串色，退化图元（零尺寸/非有限）静默跳过；文字 pixelsPerDip 取 hostVisual 的 DPI（无宿主回退 1.0）
        ├── 每条线依次绘制: 阴影(Opacity*0.5) → 描边 → 主线
        ├── Rotation != 0 → Pop()
        └── 触发 RenderCompleted（RenderTimeMs 恒为 0）

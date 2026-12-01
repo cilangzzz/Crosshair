@@ -9,13 +9,14 @@ App 模块是整个应用的用户界面层，负责：
 - 应用程序启动、全局异常处理和依赖注入配置
 - 主窗口界面（无边框窗口 + 自定义标题栏 + 左侧图标导航 + 系统托盘 + 全局热键）
 - 页面导航系统：准心配置页（CrosshairPage）、游戏配置页（GamesPage）
-- 游戏配置页面：ApexPage（videoconfig.txt / settings.cfg / 启动项 / 备份历史）、Cs2Page（video.txt 字段 / autoexec.cfg 字段 / Steam 启动项）、PcOptimizePage（电脑优化：29 项优化条目，仅提供系统管理页入口，不代改任何设置）
+- 游戏配置页面：ApexPage（页内三分组 Tab：启动项设置 / 画质设置 / 游戏内设置，Save/Reset 保持页面级）、Cs2Page（video.txt 字段 / autoexec.cfg 字段 / Steam 启动项）、PcOptimizePage（电脑优化：29 项优化条目，仅提供系统管理页入口，不代改任何设置）
 - 准心叠加窗口（OverlayWindow，全屏透明置顶 + 鼠标穿透）
+- 画板编辑对话框（BrushEditorDialog，多工具图元编辑：画笔/直线/矩形/圆形/文字，实时同步预览与覆盖层）
 - 自定义控件库（DialogBase、ToastManager、ToastNotification、IconButton、TabNavItem、SmoothScrollViewer 等）
 - 中英文本地化（`{loc:Loc}` 标记扩展 + 内嵌 resx 资源，支持运行时切换）
 - 主题系统（DesignTokens 设计令牌 + ControlStyles 控件样式 + IconGeometries 图标）
 
-源码位置：`src/CrosshairPro.App`，共 52 个文件（37 个 .cs、10 个 .xaml、3 个 .resx、1 个 csproj、1 个图标资源）。
+源码位置：`src/CrosshairPro.App`，共 54 个文件（39 个 .cs、10 个 .xaml、3 个 .resx、1 个 csproj、1 个图标资源）。
 
 ## 目录结构
 
@@ -29,6 +30,7 @@ CrosshairPro.App/
 ├── MainWindow.xaml.cs                      # 主窗口逻辑：ViewModel 事件接线、托盘、热键、对话框、语言切换
 ├── ConfigTypeToVisibilityConverter.cs      # ConfigItemType → Visibility（按 parameter 匹配类型）
 ├── IntToBoolConverter.cs                   # int ↔ bool（0 = false，非 0 = true）
+├── PicmipIndexConverter.cs                 # MatPicmip 值域 [-1..2] ↔ 纹理质量下拉 SelectedIndex [0..3] 的偏移转换（+1，越界守卫）
 ├── StringToVisibilityConverter.cs          # 非空字符串 → Visibility
 ├── UtcToLocalTimeConverter.cs              # UTC DateTime → 本地时间字符串（yyyy-MM-dd HH:mm，预设创建时间）
 ├── GameProfileTitleConverter.cs            # 游戏选择器标题（IMultiValueConverter：DisplayNameLocKey 优先，回退 DisplayName）
@@ -44,12 +46,13 @@ CrosshairPro.App/
 ├── Views/
 │   ├── OverlayWindow.cs                    # 准心叠加窗口：全屏透明置顶、鼠标穿透、Shape 渲染
 │   ├── CrosshairPage.xaml                  # 准心配置页布局：预览画布（网格+准心）+ 控制面板
-│   ├── CrosshairPage.xaml.cs               # 准心页逻辑：预览渲染、颜色选择（WinForms ColorDialog）
+│   ├── CrosshairPage.xaml.cs               # 准心页逻辑：预览渲染、打开画板对话框、颜色选择（WinForms ColorDialog）
+│   ├── BrushEditorDialog.cs                # 画板编辑对话框（纯代码构建，继承 DialogBase）：多工具图元编辑 + 缩放/平移 + 撤销/重做，实时提交/快照还原
 │   ├── GamesPage.xaml                      # 游戏配置页布局：游戏选择下拉框 + 游戏页面容器
 │   ├── GamesPage.xaml.cs                   # 游戏页逻辑：从主窗口 DataContext 获取 GamesViewModel
 │   └── GamePages/
-│       ├── ApexPage.xaml                   # Apex Legends 配置页布局（配置文件/启动项/视频/画质/灵敏度/预设）
-│       ├── ApexPage.xaml.cs                # Apex 页逻辑：解析 ApexConfigViewModel、订阅 Toast
+│       ├── ApexPage.xaml                   # Apex Legends 配置页布局（页内三分组 Tab：启动项设置/画质设置/游戏内设置 + 页面级保存/重置）
+│       ├── ApexPage.xaml.cs                # Apex 页逻辑：解析 ApexConfigViewModel、订阅 Toast（Loaded/Unloaded 配对）、启动项失焦联动
 │       ├── Cs2Page.xaml                    # CS2 配置页布局（视频/游戏设置/启动项）
 │       ├── Cs2Page.xaml.cs                 # CS2 页逻辑：解析 Cs2ConfigViewModel、加载配置、订阅 Toast
 │       ├── PcOptimizePage.xaml             # 电脑优化页布局（7 分类卡片 + 条目行 + 避坑卡 + 页脚注，SmoothScrollViewer）
@@ -72,9 +75,9 @@ CrosshairPro.App/
 │   ├── LocalizationProvider.cs             # 本地化单例：文化管理、索引器取词、动态切换通知
 │   ├── LocExtension.cs                     # XAML 标记扩展 {loc:Loc Key=...}（Binding 索引器实现）
 │   ├── Strings.cs                          # ResourceManager 包装（访问内嵌 resx）
-│   ├── Strings.resx                        # 中性资源（默认中文，297 键）
-│   ├── Strings.en.resx                     # 英文资源（297 键）
-│   └── Strings.zh-CN.resx                  # 简体中文资源（297 键）
+│   ├── Strings.resx                        # 中性资源（默认中文，321 键）
+│   ├── Strings.en.resx                     # 英文资源（321 键）
+│   └── Strings.zh-CN.resx                  # 简体中文资源（321 键）
 ├── Themes/
 │   ├── DesignTokens.xaml                   # 设计令牌：颜色/字体/间距/圆角/阴影效果
 │   ├── ControlStyles.xaml                  # 控件样式（合并 DesignTokens + IconGeometries）

@@ -68,7 +68,7 @@ UI 滑条 Maximum=200（`CrosshairPage.xaml`），渲染端 `ApplyBrightness()` 
 
 ## 8. CrosshairStyle 枚举值与 UI 下拉索引一一对应
 
-`Cross=0 ... CustomImage=5` 的顺序即 UI `SelectedStyleIndex` 的索引；调整枚举顺序或中间插入新值会静默改变已有用户配置的含义。
+`Cross=0 ... Custom=6` 的顺序即 UI `SelectedStyleIndex` 的索引；调整枚举顺序或中间插入新值会静默改变已有用户配置的含义。
 
 ## 9. Preset.IsDefault 保护
 

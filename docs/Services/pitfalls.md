@@ -33,7 +33,7 @@ finally { _fileLock.Release(); }
 
 ### 6. 枚举序列化为整数
 
-`style` 存的是 `CrosshairStyle` 枚举整数（Cross=0…CustomImage=5）。在枚举中间插入新值会使旧文件语义错位；新增枚举值只能追加到末尾。如需字符串可加 `JsonStringEnumConverter`（当前未使用）。
+`style` 存的是 `CrosshairStyle` 枚举整数（Cross=0…Custom=6）。在枚举中间插入新值会使旧文件语义错位；新增枚举值只能追加到末尾。如需字符串可加 `JsonStringEnumConverter`（当前未使用）。`customStrokes[].shapeType`（CustomShapeType，裸 int）同理：追加新图元类型只能放末尾。
 
 ### 7. WhenWritingNull 与缺失键
 
@@ -58,6 +58,10 @@ Pen/Brush 创建后立即 `Freeze()`，否则被非创建线程访问时抛 `Inv
 - **文件锁定**：`new BitmapImage(new Uri(path))` 默认缓存选项会保持源文件流打开，用户无法删除/替换正在使用的图片。修复方式是 `StreamSource` + `BitmapCacheOption.OnLoad` + `Freeze()`。
 - **每帧重新加载**：`RenderCustomImage` 不走缓存，每次渲染都新建 `BitmapImage` 并解码。图片较大或窗口频繁重绘时有明显开销；且图片路径不存在时静默不渲染，UI 层无从感知。
 - 另：CustomImage 不支持阴影/描边（其他样式支持），效果开关对它无效。
+- 再另：Custom（画板图元）渲染 `CustomStrokes` 图元并支持描边/阴影，但仅 Path/Rectangle/Ellipse 三类——按阴影→描边→主线三遍分层防转角串色（描边底层为同几何加粗描边，线宽 = thickness + Outline.Thickness×2）；**Text 图元无描边/阴影**（效果暂缓的既定决策，效果开关对它无效）。阴影/glow 的局限同其他样式——阴影是简单偏移副本、glow 无实现，且该样式在覆盖层实际路径（OverlayWindow）上的效果支持以 [../App/pitfalls.md](../App/pitfalls.md) 为准。
+- 椭圆/矩形描边溢出：WPF 描边居中于几何边缘，`StrokeThickness`（= Width×Size，最大 0.25×Size）大于半径时形状会溢出两点包围盒；这是接受的视觉行为（与编辑器画板一致），未做向内偏移补偿。
+- 亮度分歧：渲染器 `GetOrCreatePen/GetOrCreateBrush` 直接用 `config.Color`，**不应用 Brightness**（全部样式一贯如此）；覆盖层实际路径 OverlayWindow 则先 `ApplyBrightness` 再建画刷。因此同一 Custom 配置经渲染器与经 OverlayWindow 渲染颜色可能不同——渲染器仍是未接线代码（见 data-model.md 接线状态注），接入前需先统一亮度处理。
+- 文字 DPI：`RenderTextElement` 的 FormattedText `pixelsPerDip` 取 `hostVisual` 的 `VisualTreeHelper.GetDpi().PixelsPerDip`（无宿主回退 1.0）。调用方不传 hostVisual 时高 DPI 下文字会偏小。
 
 ### 12. 阴影使绘制量翻倍
 

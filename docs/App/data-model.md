@@ -75,7 +75,7 @@ public partial class CrosshairViewModel : ObservableObject
 
 | 属性 | 类型 | 说明 |
 |------|------|------|
-| CrosshairStyleNames | string[] | 6 个样式名（Cross/Dot/Circle/TShape/XShape/CustomImage，构造时按当前语言取词） |
+| CrosshairStyleNames | string[] | 7 个样式名（Cross/Dot/Circle/TShape/XShape/CustomImage/Custom，构造时按当前语言取词，数组序 == 枚举值；仅构造时生成一次，运行时切换语言不刷新） |
 | PresetColors | string[] | 8 个预设颜色（#00FF00、#00FFFF、#FFFF00、#FF0000、#FF00FF、#FFA500、#FFFFFF、#000000） |
 
 ### 内部状态
@@ -111,6 +111,8 @@ ConfigUpdated、ToggleCrosshairRequested、SelectImageRequested、SavePresetRequ
 | SubscribeConfigEvents（私有） | 递归订阅 Config / Effects / Outline / Shadow 的 PropertyChanged，触发 ConfigUpdated |
 
 `OnSelectedStyleIndexChanged` 将索引映射为 `CrosshairStyle` 枚举（带边界检查）；`OnSelectedPresetChanged` 复制预设配置、更新名称与 ID，非初始化状态下异步保存状态。
+
+`SelectedStyleIndex` 的回填同步（自 Custom 笔画样式起补齐，此前 CopyConfig 后索引不跟随 Config.Style）：`InitializeAsync` 恢复预设后、`OnSelectedPresetChanged` 复制预设后、`ResetConfig` 重置后均执行 `SelectedStyleIndex = (int)Config.Style`；回写经 `OnSelectedStyleIndexChanged` 把同值写回 `Config.Style`，ObservableObject 值不变不触发通知，属无害空操作。
 
 ## GamesViewModel
 
@@ -149,6 +151,7 @@ Apex Legends 配置 ViewModel（单例），管理 videoconfig.txt、settings.cf
 | _isLoadingOptionsFromString | bool | 内部标志：把启动项字符串解析回填面板（选预设 / 切入自定义 / 重置 / 配置加载完成）期间抑制面板→字符串的再生成；钩子置预设回显索引时也短暂置位（面板即源头，避免回读解析） |
 | IsApexInstalled | bool | Apex 是否检测到安装 |
 | VideoConfigPath / SettingsConfigPath | string | 配置文件路径（未找到时显示 "Path.NotFound" 文案） |
+| SelectedSectionIndex | int | 页内三分组 Tab 选中索引（0=启动项设置 / 1=画质设置 / 2=游戏内设置，默认 0），XAML Tab 高亮与分组可见性的唯一事实源 |
 | StatusMessage | string | 状态消息 |
 
 ### 枚举选项集合（构造时按当前语言生成）
@@ -174,7 +177,8 @@ ResolutionOptions（13 档分辨率）、TextureQualityOptions（最高/-1～低
 | DeleteBackupCommand(backup) | 删除备份文件 |
 | CopyLaunchOptionsCommand | 复制当前生效的启动项到剪贴板 |
 | GenerateLaunchOptionsFileCommand | SaveFileDialog 将当前启动项导出为文本文件（"配置管理"卡内） |
-| ApplyPresetCommand(name) | 应用竞技优化 / 高画质 / 默认预设（VideoConfig 整体替换） |
+| SelectSectionCommand(parameter) | 页内分组 Tab 切换（CommandParameter "0"/"1"/"2" → SelectedSectionIndex，越界忽略；只改索引，不触发任何保存/加载/预设联动） |
+| ApplyPresetCommand(presetKey) | 应用竞技优化 / 高画质 / 默认预设（VideoConfig 整体替换）；CommandParameter 为稳定令牌 Competitive/HighQuality/Default，VM 按令牌 switch、不与本地化文案比较（修复 en 语言下预设按钮全部落入默认预设的 bug），Toast 显示名经 `Apex.Preset.*` 键本地化映射 |
 | SaveCommand | 保存 VideoConfig + SettingsConfig + LaunchOptions（未安装时 Toast 提示） |
 | ResetCommand | 恢复默认并立即保存 |
 
@@ -296,9 +300,10 @@ public bool IsCrosshairVisible => _isVisible;
 |------|------|
 | 构造 | WindowStyle.None、AllowsTransparency、Topmost、Focusable=false、尺寸=主屏；SourceInitialized 时加 `WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW`（不加 WS_EX_LAYERED） |
 | UpdateConfig(config) | `_config.CopyFrom(config)` 同步副本；内部订阅自身配置四级 PropertyChanged 自动重绘 |
-| ToggleVisibility() | 切换 Visibility 并触发 CrosshairVisibilityChanged |
-| RenderCrosshair() | 按样式绘制：Cross 四线 / Dot 圆点 / Circle 圆环 / TShape 倒 T（竖线朝下）/ XShape 四对角线 / CustomImage 加载图片（缺失或失败回退十字，加载失败另回退红色小十字）；`Config.Rotation != 0` 时对 `_canvas` 施加 `RenderTransform(RotateTransform, 窗口中心)`，0° 置 null（CrosshairPage 预览同型实现） |
+| ToggleVisibility() | 切换 Visibility 并触发 CrosshairVisibilityChanged；**重新显示时补一次 RenderCrosshair()**（隐藏期间提交的编辑触发的渲染在不可见时早退，不补绘切回显示会是空覆盖层） |
+| RenderCrosshair() | 按样式绘制：Cross 四线 / Dot 圆点 / Circle 圆环 / TShape 倒 T（竖线朝下）/ XShape 四对角线 / CustomImage 加载图片（缺失或失败回退十字，加载失败另回退红色小十字）/ Custom → AddStrokes 逐图元绘制；`Config.Rotation != 0` 时对 `_canvas` 施加 `RenderTransform(RotateTransform, 窗口中心)`，0° 置 null（CrosshairPage 预览同型实现） |
 | AddLine/AddDot/AddCircle/AddImage | 添加形状；描边通过先画黑色加粗底层实现；每个 Shape 单独设置 Opacity |
+| AddStrokes | Custom 图元渲染（Style=Custom）：归一化坐标 → 画布绝对坐标（过滤非有限、钳制 0..1），按 `ShapeType` 分支——Path 单点圆点（AddDot）/多点折线（圆头端帽，v1 逻辑不变）、Rectangle/Ellipse 两点包围盒仅描边（描边底层为同几何加粗描边）、Text 文字块（Segoe UI，字号下限 8px，无描边/阴影）；宽度读路径钳制 0.002..0.25、畸形值静默归一 |
 | ApplyBrightness(color, brightness) | 亮度系数 100=原色、0=全黑、200=全白 |
 
 ## 页面视图
@@ -308,9 +313,24 @@ public bool IsCrosshairVisible => _isVisible;
 准心配置页（UserControl）：
 
 - 左侧 PreviewCard：`GridCanvas`（7x7 网格）+ `CrosshairCanvas`（准心），网格在下层
-- 右侧控制面板：样式 ComboBox（SelectedStyleIndex）、自定义图片按钮（SelectedStyleIndex==5 时可见）、大小/间隙/粗细/透明度/亮度/旋转（0-360，绑定既有 `Config.Rotation`，此前模型已支持但 UI 未暴露）/中心点滑块+数值框、预设颜色 RadioButton（GroupName="CrosshairColor"）+ 彩虹渐变自定义色按钮、效果区平铺三行（启用描边/启用阴影为标签居左 + `ToggleSwitch` 矩形微圆角开关居右，描边粗细为与开关行同缩进的标签+NumericTextBox 行（数值框 `Margin="8,0,0,0"` 与其他滑杆行同规格），无 Expander）
-- `SetViewModel(vm)` / `OnLoaded`：从 `Window.GetWindow(this).DataContext`（MainViewModel）取 CrosshairViewModel 并订阅 ConfigUpdated
+- 右侧控制面板：样式 ComboBox（SelectedStyleIndex，7 项）、自定义图片按钮（SelectedStyleIndex==5 时可见）、打开画板面板（SelectedStyleIndex==6 时可见：标题 + PrimaryButton"打开画板" + 提示文案）、大小/间隙/粗细/透明度/亮度/旋转（0-360，绑定既有 `Config.Rotation`，此前模型已支持但 UI 未暴露）/中心点滑块+数值框、预设颜色 RadioButton（GroupName="CrosshairColor"）+ 彩虹渐变自定义色按钮、效果区平铺三行（启用描边/启用阴影为标签居左 + `ToggleSwitch` 矩形微圆角开关居右，描边粗细为与开关行同缩进的标签+NumericTextBox 行（数值框 `Margin="8,0,0,0"` 与其他滑杆行同规格），无 Expander）
+- `SetViewModel(vm)` / `OnLoaded`：从 `Window.GetWindow(this).DataContext`（MainViewModel）取 CrosshairViewModel 并订阅 ConfigUpdated 与 Config.PropertyChanged；`OnUnloaded` 退订两者（页面随标签导航重建，防死页面处理器堆积）。Config.PropertyChanged 处理仅 `Dispatcher.Invoke(RenderPreview)`（v1 的画板同步/重着色分支已随内联画板移除）
+- `OpenCanvas_Click`：以 `CrosshairViewModel.Config` 构造 `BrushEditorDialog` 并 `ShowDialog`（模态）
 - `CustomColor_Click`：使用 `System.Windows.Forms.ColorDialog` 选色，直接写 `Config.Color`
+
+### BrushEditorDialog
+
+画板编辑对话框（`Views/BrushEditorDialog.cs`，纯代码构建，继承 DialogBase，模态，720x720）。入口为 CrosshairPage"打开画板"按钮，以当前 `CrosshairConfig` 实例构造。
+
+| 成员 | 说明 |
+|------|------|
+| 工具栏 | 5 个单选 RadioButton（画笔/直线/矩形/圆形/文字，代码构建 ControlTemplate 的分段样式）+ 粗细滑条 1-40px（会话态，不绑定 Config） |
+| 画板 | 480x480 内层画布固定**左上**对齐（居中仅靠 TranslateTransform），TransformGroup(Scale, Translate)：滚轮以光标为锚缩放（步进 ×1.15，范围 0.25-8）、中键拖动平移；布局经 TranslateTransform 补偿居中，缩放/平移不影响提交数据（落点反变换回画板坐标） |
+| 提交 | 每图元实时提交到 Config（`_committing` 抑制自身回环）→ Config.PropertyChanged 链同步预览与覆盖层 |
+| 还原 | 构造时保存入口快照（与工作副本为两个独立深拷贝）；除"确定"外的任何关闭路径（OnClosed 统一处理，含 X/Alt+F4/Esc/关机）恢复快照 |
+| 快捷键 | Ctrl+Z 撤销 / Ctrl+Y 重做（快照栈各 30，新变更清空重做栈）、Delete/Ctrl+Delete 清空、Esc 取消待输入文字（无待输入时视为取消关闭）；待输入文字框持有焦点时按键由其自行处理 |
+| 钳制/上限 | 宽度 [0.002, 0.25]、字号 [0.005, 0.3]、文字 ≤200 字符（剥离换行）、坐标钳制 [0,1] 过滤非有限、单条 Path ≤2000 点、图元 ≤200 个，超限静默 |
+| 外部变更 | 订阅 Config.PropertyChanged：非提交态收到 CustomStrokes 变更重载显示、Color 变更重建画刷；当前不可达（模态对话框期间外部无法改同一实例），属防御性代码 |
 
 ### GamesPage
 
@@ -322,7 +342,7 @@ public bool IsCrosshairVisible => _isVisible;
 
 | 页面 | 加载行为 | Toast 处理 |
 |------|------|------|
-| ApexPage | OnLoaded 设置 DataContext 并订阅 ToastRequested（无退订） | ToastNotification.ShowIn(Panel) |
+| ApexPage | OnLoaded 设置 DataContext 并订阅 ToastRequested；OnUnloaded 退订（`_viewModel` 字段，对齐 Cs2Page 范式） | ToastNotification.ShowIn(Panel) |
 | Cs2Page | OnLoaded 订阅 + await LoadAsync()；OnUnloaded 退订 | 同上 |
 | PcOptimizePage | OnLoaded 解析 PcOptimizeViewModel、订阅 ToastRequested；OnUnloaded 退订（无加载步骤） | 同上 |
 
@@ -354,7 +374,7 @@ public class ConfigItemTemplateSelector : DataTemplateSelector  // Views/GamePag
 }
 ```
 
-Cs2Page 资源中声明 `ConfigItemTemplateSelector` 并为三/四类模板提供统一行规格（开关行「标签居左 + `ToggleSwitch` 矩形微圆角开关居右」、滑杆行 `*/160/64` 三列、下拉行 ComboBox 宽 160），ApexPage 手写行遵循同一规格。ApexPage 启动选项卡自上而下：预设 → 启动项字符串（始终可见；`UseCustomLaunchOptions`（含义：面板内容已偏离预设/处于自定义态）为 true 时 IsReadOnly 只读）→ 启动参数面板（**常显**：性能/窗口/游戏参数/网络/调试，游戏参数组含 FOV/最大FPS/显示FPS/显示位置，数值 0 = 不输出对应令牌）→ 复制按钮 →「游戏设置」小节（settings.cfg：仅剩鼠标灵敏度/鼠标加速）；视频设置卡的分辨率/刷新率行已移除（对应 -w/-h/-freq 走启动参数通道，videoconfig.txt 数据链路不变）。启动项字符串与启动参数面板双向联动：面板编辑 → `CustomLaunchOptions.PropertyChanged` → `LaunchOptions` 实时重生成，且回显偏离预设时 `SelectedLaunchPresetIndex` 自动切 3「自定义」（`_isLoadingOptionsFromString` + `_isInitializing` 双重防回环/防初始化误切）；选预设/切入自定义/重置/配置加载完成 → `ApexLaunchOptions.LoadFromString(LaunchOptions)` 先重置后解析回填面板（`SeedPanelFromLaunchOptions()` 助手；`LaunchOptionsSummary` 已删除，复制/生成命令直接读 `LaunchOptions`）。瞄准镜灵敏度独立成卡；父子联动（级联阴影←启用阴影、体积雾←体积光照、倍镜滑杆←独立倍镜灵敏度开关）经 `x:Name` + `ElementName` 绑定 IsChecked→IsEnabled 实现，子项与父项同列无缩进；布尔子项另有值联动——父开关经 UI 点击（Click 事件，绑定更新不触发）关闭时 `CsmEnabled`/`VolumetricFog` 同步置 0（ApexPage.xaml.cs 处理器），重新开启父项不自动恢复。
+Cs2Page 资源中声明 `ConfigItemTemplateSelector` 并为三/四类模板提供统一行规格（开关行「标签居左 + `ToggleSwitch` 矩形微圆角开关居右」、滑杆行 `*/160/64` 三列、下拉行 ComboBox 宽 160），ApexPage 手写行遵循同一规格。ApexPage 为页内三分组 Tab（Tab 栏 = Button + `ApexSectionTabBase` 及三个派生样式，置于页内 UserControl.Resources；分组可见性经包裹 Grid 的 Visibility DataTrigger 绑定 `SelectedSectionIndex` 切换而非模板重建——保留各分组滚动位置与输入中间态；Save/Reset 保持页面级）：0=启动项设置（launch_options.txt 通道）/ 1=画质设置（videoconfig.txt 通道）/ 2=游戏内设置（settings.cfg 通道）。启动选项卡（分组 0）自上而下：预设 → 启动项字符串（始终可见；`UseCustomLaunchOptions`（含义：面板内容已偏离预设/处于自定义态）为 true 时 IsReadOnly 只读）→ 启动参数面板（**常显**：性能/窗口/游戏参数/网络/调试，游戏参数组含 FOV/最大FPS/显示FPS/显示位置，数值 0 = 不输出对应令牌）→ 复制按钮 →「游戏设置」小节（settings.cfg：仅剩鼠标灵敏度/鼠标加速）；分组 1 为视频设置（伽马）/画质/性能/预设按钮（仅写 videoconfig 通道）+ videoconfig.txt 配置管理（替换/备份/导出/历史面板）；分组 2 为游戏设置（鼠标项）/瞄准镜灵敏度 + settings.cfg 配置管理（含历史面板）。视频设置卡的分辨率/刷新率行已移除（对应 -w/-h/-freq 走启动参数通道，videoconfig.txt 数据链路不变）。纹理质量下拉经 `PicmipIndexConverter` 绑定 `VideoConfig.MatPicmip`（值域 [-1..2] ↔ SelectedIndex [0..3] 偏移转换，见「值转换器」节）。启动项字符串与启动参数面板双向联动：面板编辑 → `CustomLaunchOptions.PropertyChanged` → `LaunchOptions` 实时重生成，且回显偏离预设时 `SelectedLaunchPresetIndex` 自动切 3「自定义」（`_isLoadingOptionsFromString` + `_isInitializing` 双重防回环/防初始化误切）；选预设/切入自定义/重置/配置加载完成 → `ApexLaunchOptions.LoadFromString(LaunchOptions)` 先重置后解析回填面板（`SeedPanelFromLaunchOptions()` 助手；`LaunchOptionsSummary` 已删除，复制/生成命令直接读 `LaunchOptions`）。瞄准镜灵敏度独立成卡；父子联动（级联阴影←启用阴影、体积雾←体积光照、倍镜滑杆←独立倍镜灵敏度开关）经 `x:Name` + `ElementName` 绑定 IsChecked→IsEnabled 实现，子项与父项同列无缩进；布尔子项另有值联动——父开关经 UI 点击（Click 事件，绑定更新不触发）关闭时 `CsmEnabled`/`VolumetricFog` 同步置 0（ApexPage.xaml.cs 处理器），重新开启父项不自动恢复。
 
 ## 自定义控件
 
@@ -418,6 +438,7 @@ public string? GetInputResult();  // 从 Tag 中取输入框文本
 | StringToVisibilityConverter | StringToVisibilityConverter | 非空字符串 → Visible，否则 Collapsed |
 | ConfigTypeToVisibilityConverter | ConfigTypeToVisibilityConverter | value 为 ConfigItemType 且 parameter（字符串）解析后相等 → Visible |
 | IntToBoolConverter | IntToBoolConverter | 0 → false，非 0 → true；ConvertBack：true → 1 |
+| PicmipIndexConverter | PicmipIndexConverter | MatPicmip 值域 [-1..2] ↔ 纹理质量下拉 SelectedIndex [0..3] 偏移转换（+1）；Convert 越界返回 -1（不选中任何项，模型不被回写），ConvertBack 越界返回 Binding.DoNothing（模型保持原值） |
 | UtcToLocalTimeConverter | UtcToLocalTimeConverter | UTC DateTime → 本地时间字符串（yyyy-MM-dd HH:mm） |
 | GameProfileTitleConverter | GameProfileTitleConverter | IMultiValueConverter：[0]=DisplayName、[1]=DisplayNameLocKey、[2]=CurrentCulture（语言切换触发重算）；LocKey 非空取 LocalizationProvider.Get，否则回退 DisplayName |
 | LocalizedTextConverter | LocalizedTextConverter | IMultiValueConverter：[0]=locKey、[1]=CurrentCulture（语言切换触发重算）；取 LocalizationProvider.Get(locKey)，键缺失回退键名 |
@@ -431,7 +452,7 @@ public string? GetInputResult();  // 从 Tag 中取输入框文本
   └─ LocExtension.ProvideValue()
        └─ Binding("[App.Title]") → LocalizationProvider.Instance（索引器）
              └─ Strings.ResourceManager.GetString(key, culture)
-                   └─ Strings.resx / Strings.en.resx / Strings.zh-CN.resx（各 297 键）
+                   └─ Strings.resx / Strings.en.resx / Strings.zh-CN.resx（各 321 键）
 语言切换
   MainWindow.LanguageButton_Click → LocalizationProvider.SetCulture("en-US"/"zh-CN")
     → CurrentCulture setter 触发 PropertyChanged("Item[]") → 所有索引器 Binding 自动刷新

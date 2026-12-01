@@ -2,7 +2,7 @@
 
 ## 概述
 
-CrosshairPro 是一款 Windows 桌面准心覆盖工具（WPF / .NET 8），为 FPS 游戏玩家提供可自定义的准心叠加层：多种样式（十字、点、圆、T形、X形、自定义图片）与效果（描边、阴影、发光），支持全局热键、预设管理、游戏进程匹配及游戏配置管理（Apex Legends / CS2），内置中英文本地化。
+CrosshairPro 是一款 Windows 桌面准心覆盖工具（WPF / .NET 8），为 FPS 游戏玩家提供可自定义的准心叠加层：多种样式（十字、点、圆、T形、X形、自定义图片、多工具画板自定义）与效果（描边、阴影、发光），支持全局热键、预设管理、游戏进程匹配及游戏配置管理（Apex Legends / CS2），内置中英文本地化。
 
 ## 构建
 
@@ -16,9 +16,9 @@ CrosshairPro 是一款 Windows 桌面准心覆盖工具（WPF / .NET 8），为 
 ```
 src/
 ├── CrosshairPro.Core/            # 核心层：模型、接口、枚举（无项目依赖）
-│   ├── Enums/                    # AppState, CrosshairStyle
+│   ├── Enums/                    # AppState, CrosshairStyle, CustomShapeType
 │   ├── Interfaces/               # IConfigRepository+IAppStateRepository+IPresetRepository, ICrosshairRenderer, IHotkeyManager, IGameDetector（预留，暂无实现）
-│   └── Models/                   # CrosshairConfig, EffectsConfig, Preset, AppPersistedState, HotkeyBinding,
+│   └── Models/                   # CrosshairConfig, CustomStroke, EffectsConfig, Preset, AppPersistedState, HotkeyBinding,
 │                                 #   GameInfo, GameProfile, GameConfig, GameConfigStrategy,
 │                                 #   ApexVideoConfig, ApexSettingsConfig, ApexLaunchOptions
 ├── CrosshairPro.Infrastructure/  # 基础层：Win32 P/Invoke、全局热键
@@ -37,20 +37,20 @@ src/
     ├── Controls/                 # DialogBase, ToastManager/ToastNotification, IconButton, TabNavItem, CrosshairPreview, SmoothScrollViewer, ScrollViewerBehavior, PageTemplateSelector
     ├── Themes/                   # DesignTokens, ControlStyles, IconGeometries
     ├── ViewModels/               # MainViewModel, CrosshairViewModel, GamesViewModel, ApexConfigViewModel, Cs2ConfigViewModel, PcOptimizeViewModel, ConfigItemWrapper
-    └── Views/                    # OverlayWindow, CrosshairPage, GamesPage, GamePages/(ApexPage, Cs2Page, PcOptimizePage, GamePageSelector)
+    └── Views/                    # OverlayWindow, CrosshairPage, BrushEditorDialog, GamesPage, GamePages/(ApexPage, Cs2Page, PcOptimizePage, GamePageSelector)
 ```
 
-（App 根目录另有 App.xaml(.cs)、MainWindow.xaml(.cs) 和 6 个值转换器）
+（App 根目录另有 App.xaml(.cs)、MainWindow.xaml(.cs) 和 7 个值转换器）
 
 ## 模块索引
 
 | 层级 | 模块 | 描述 | 文件数 | 文档 |
 |------|------|------|--------|------|
-| 基础层 | Core | 核心模型、接口、枚举定义 | 19 | [README](docs/Core/README.md) |
+| 基础层 | Core | 核心模型、接口、枚举定义 | 21 | [README](docs/Core/README.md) |
 | 基础层 | Infrastructure | Win32 API 封装、热键管理 | 3 | [README](docs/Infrastructure/README.md) |
 | 数据层 | Services | 配置持久化、准心渲染实现 | 3 | [README](docs/Services/README.md) |
 | 应用层 | Application | 业务服务抽象、依赖注入 | 9 | [README](docs/Application/README.md) |
-| 表现层 | App | WPF 应用入口、UI 层 | 47 | [README](docs/App/README.md) |
+| 表现层 | App | WPF 应用入口、UI 层 | 49 | [README](docs/App/README.md) |
 | 配置层 | GameConfig | 游戏配置协议文档（无独立源码目录） | 16 | [README](docs/GameConfig/README.md) |
 
 文件数口径：代码模块 = `find src/CrosshairPro.{模块} -type f ( -name "*.cs" -o -name "*.xaml" ) ! -path "*/obj/*" ! -path "*/bin/*" | wc -l`；GameConfig = `.claude/docs/GameConfig` 下全部 .md 文件数。
@@ -137,4 +137,4 @@ csproj 物理引用比理想分层更宽（App 直接引用全部四层），见
 | GameConfig | [README](docs/GameConfig/README.md) |
 | GameConfig/Apex | [README](docs/GameConfig/Apex/README.md) · [videoconfig](docs/GameConfig/Apex/videoconfig.md) · [settings](docs/GameConfig/Apex/settings.md) · [launch-options](docs/GameConfig/Apex/launch-options.md) · [data-model](docs/GameConfig/Apex/data-model.md) · [pitfalls](docs/GameConfig/Apex/pitfalls.md) · [CHANGELOG](docs/GameConfig/Apex/CHANGELOG.md) |
 | GameConfig/CS2 | [README](docs/GameConfig/CS2/README.md) · [video](docs/GameConfig/CS2/video.md) · [config](docs/GameConfig/CS2/config.md) · [launch-options](docs/GameConfig/CS2/launch-options.md) · [integration](docs/GameConfig/CS2/integration.md) · [data-model](docs/GameConfig/CS2/data-model.md) · [pitfalls](docs/GameConfig/CS2/pitfalls.md) · [CHANGELOG](docs/GameConfig/CS2/CHANGELOG.md) |
-| design | [tab-navigation-design](docs/design/tab-navigation-design.md) · [games-tab-overflow-design](docs/design/games-tab-overflow-design.md) · [pc-optimize-design](docs/design/pc-optimize-design.md) |
+| design | [tab-navigation-design](docs/design/tab-navigation-design.md) · [games-tab-overflow-design](docs/design/games-tab-overflow-design.md) · [pc-optimize-design](docs/design/pc-optimize-design.md) · [apex-settings-tabs-design](docs/design/apex-settings-tabs-design.md) |

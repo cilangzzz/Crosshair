@@ -5,6 +5,95 @@
 
 ---
 
+## [2026-12-01] feat: Apex 设置页三分组 Tab 重构；顺带修复预设令牌匹配、Toast 退订与 MatPicmip 错位
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Views/GamePages/ApexPage.xaml | 重写 | 单页长滚动 → 页内三分组 Tab（0=启动项设置 / 1=画质设置 / 2=游戏内设置，按配置通道拆分）：Tab 栏 = Button + `ApexSectionTabBase` 与三个派生样式（`ApexSectionTabLaunch/Video/Game`，各持一个 `SelectedSectionIndex` DataTrigger 表达选中态；置于页内 UserControl.Resources，不进 ControlStyles——TabNavItem 为纯图标模板不能显示文字故未用）；分组可见性 = 包裹 Grid 的 Visibility DataTrigger 绑定 `SelectedSectionIndex`（Visibility 切换而非模板重建，保留各分组滚动/输入状态）；文件管理按通道拆分：分组 0 启动项文件导出卡、分组 1/2 各自的配置管理行 + 历史面板；Save/Reset 保持页面级（Tab 之外） |
+| Views/GamePages/ApexPage.xaml.cs | +几行 | `_viewModel` 字段 + OnUnloaded 退订 `ToastRequested`（对齐 Cs2Page 范式，修复重复导航累积订阅致同一消息弹多次 Toast，见 pitfalls.md §16） |
+| ViewModels/ApexConfigViewModel.cs | ~3 处 | 新增 `[ObservableProperty] int _selectedSectionIndex`（分组索引，Tab 高亮与分组可见性唯一事实源）+ `[RelayCommand] SelectSection(string?)`（生成 SelectSectionCommand，解析 "0"/"1"/"2" 越界忽略，只改索引不触发联动）；`ApplyPreset` 由「与本地化文案比较」改为稳定令牌匹配（CommandParameter="Competitive"/"HighQuality"/"Default"，VM 按令牌 switch，Toast 显示名经 `Apex.Preset.*` 键映射——修复 en 语言下预设按钮全部落入默认的 bug）；`LaunchOptionPresets` 第 3 项「调试模式」改 `Get("Apex.Preset.Debug")` |
+| PicmipIndexConverter.cs | 新增 | MatPicmip 值域 [-1..2] ↔ 纹理质量下拉 SelectedIndex [0..3] 偏移转换（+1）；Convert 越界返回 -1（不选中）、ConvertBack 越界返回 Binding.DoNothing——修复原 SelectedIndex 直绑 MatPicmip 的三重缺陷：全部标签错位一格、高画质预设写入 -1 显示空白、选「低」把越界值 3 持久化进 videoconfig.txt |
+| App.xaml | +1 行 | 注册 `PicmipIndexConverter` 资源 |
+| Localization/Strings*.resx ×3 | +5 键 | `Apex.Tab.LaunchOptions`（启动项设置/Launch Options）、`Apex.Tab.Graphics`（画质设置/Graphics Quality）、`Apex.Tab.GameSettings`（游戏内设置/In-Game Settings）、`Apex.GameSettingsDesc`（游戏内原生设置项说明）、`Apex.Preset.Debug`（调试模式/Debug Mode），各自 `Apex.Title` 之后平行插入；键数 316→321 |
+
+### 影响范围
+- **行为**: 页面顶部三 Tab 切换分组，选中索引只由 `SelectSectionCommand` 改写（无任何保存/加载/预设联动）；启动项联动链（预设索引↔UseCustomLaunchOptions↔字符串↔结构化面板）与阴影/体积光照父子级联随卡片整体迁入对应分组，语义不变
+- **修复**: ① ApplyPreset 令牌化（en 语言预设按钮 bug）② ApexPage Toast 订阅 Loaded/Unloaded 配对（pitfalls.md §16 已更新为通用规则并标注已修复）③ 纹理质量下拉值域守卫（pitfalls.md §18 的「调试模式」硬编码描述同步更新）
+- **设计决策**: Tab 形态选 Button+派生样式（GamesPage 旧 tab 范式，3 分组在容量上限内）；分组切换选 Visibility 而非模板重建（保留滚动/输入中间态，VM 为构造期一次性加载的 Singleton）；完整方案见 [design/apex-settings-tabs-design.md](../design/apex-settings-tabs-design.md)
+- **跨模块**: 无（三 resx 新键与 VM/XAML 均在 App 层；ApexConfigService 的三条读写通道未动）
+
+---
+
+## [2026-11-09] fix: 画板 v2 实测修复——DialogBase 样式命中/模板布局与文字 Enter 提交
+
+**类型**: fix
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Views/BrushEditorDialog.cs | 2 处 | 构造函数显式解析 DialogBase 隐式样式（`Style = TryFindResource(typeof(DialogBase))`，WPF 隐式样式按精确运行时类型匹配、不应用于子类——否则无模板 → 透明空窗且模态阻塞）；PlacePendingText 文字待输入框 KeyDown → PreviewKeyDown（防御性加固，订阅与两处退订同步改；实测根因另见 pitfalls.md §29） |
+| Themes/ControlStyles.xaml | 2 处 | DialogBase 模板 ButtonPanel 移至 ContentPresenter 之前（原为末位子项被 LastChildFill 填充拉伸，确定/取消呈 62x634 竖条；ContentPresenter 成为末位填充子项）；删除非法 Setter WindowStartupLocation（非 DP，样式真正被应用后抛 XamlParseException；DialogBase.cs 构造函数已代码设置） |
+
+### 影响范围
+- **行为**: BrushEditorDialog 正常呈现（标题栏/内容区/底部按钮三段布局，取消/确定 62x32/60x32 底部右侧）；文字工具 Enter 提交、Esc 取消待输入正常（复测证实）
+- **发现路径**: UIA 实测（12 步冒烟 10/12 PASS → 修复 → 聚焦复测 A/B/C 全 PASS）；4 个缺陷在静态评审中均未暴露，仅实测可见（详见 pitfalls.md §27-§30）；原「Enter 不提交」判定的实测根因为中文 IME 组合态拦截（OS 级行为、对所有应用一致），非应用缺陷
+- **文档**: pitfalls.md 新增 §27-§30（隐式样式精确匹配 / 非 DP Setter / Enter+IME 双层 / LastChildFill 拉伸）
+
+---
+
+## [2026-11-09] feat: 画板编辑器 v2——多工具对话框编辑器（缩放/平移/撤销重做）替换 v1 内联 InkCanvas
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Views/BrushEditorDialog.cs | 新增（~1180 行） | 画板编辑对话框（纯代码构建，继承 DialogBase，模态 720x720）：5 工具（画笔/直线/矩形/圆形/文字，代码构建 RadioButton 分段工具栏）+ 480x480 画板（内层画布固定左上、TransformGroup 缩放 0.25-8 滚轮以光标为锚 ×1.15 步进、中键拖动平移）+ 逐图元实时提交（`_committing` 抑制回环）+ 入口快照还原（除"确定"外任何关闭路径 OnClosed 恢复）+ 快照式撤销/重做（各 30，Ctrl+Z/Y）+ Delete 清空 + Esc 语义（取消待输入文字，否则取消关闭）+ 文字待输入 TextBox 置未缩放覆盖层（Enter 提交/Esc 取消/缩放平移自动取消，IME 安全）+ 钳制与上限（宽度 [0.002,0.25]、字号 [0.005,0.3]、文字 ≤200 字符剥换行、坐标 [0,1] 过滤非有限、单 Path ≤2000 点、图元 ≤200）+ Config.PropertyChanged 外部变更防御（模态下当前不可达） |
+| Views/CrosshairPage.xaml | 重写面板 | Value=6 DataTrigger 面板由内联 InkCanvas 画板改为 标题 + PrimaryButton"打开画板"（OpenCanvas_Click）+ 提示文案 |
+| Views/CrosshairPage.xaml.cs | 重写（净 -约 200 行） | **整体移除 v1 内联画板**：BrushCanvas/EditorCanvasSize/SyncCanvasToConfig/SyncConfigToCanvas/ApplyColorToCanvas/StrokeCollected/`_syncingStrokes`/编辑器 region 与调试 `Log()`/`LogFile`（crosshair_page.log 不再生成）；新增 `OpenCanvas_Click`（构造 BrushEditorDialog 模态打开）；预览 `DrawStrokes` 按图元 ShapeType 扩展（Rectangle/Ellipse 两点包围盒仅描边+描边底层、Text 文字块字号下限 8px 无效果；Path 单点圆点/多点折线 v1 代码保持不变）；宽度读路径钳制 0.004..0.2 → **0.002..0.25**；OnConfigPropertyChanged 收敛为仅重渲染预览 |
+| Views/OverlayWindow.cs | +~90 行 | AddStrokes 按图元 ShapeType 分支：AddRectElement/AddEllipseElement（两点包围盒仅描边，描边底层为同几何加粗描边 thickness+Outline.Thickness×2，退化零尺寸/非有限静默跳过）、AddTextElement（Segoe UI、字号 `max(FontSize×Size, 8)`、无描边/阴影、剥换行）；Path v1 代码不变；宽度钳制同步 0.002..0.25；**修复**：ToggleVisibility 重新显示时补一次 RenderCrosshair（隐藏期间的实时提交触发的渲染在不可见时早退，不补绘切回显示为空覆盖层） |
+| Localization/Strings*.resx ×3 | +13 键/-1 值 | 新增 Crosshair.BrushEditorTitle/OpenCanvas/Tool.Brush/Tool.Line/Tool.Rect/Tool.Ellipse/Tool.Text/BrushRedo/ZoomIn/ZoomOut/ZoomFit/TextPlaceholder/PanHint（中英双语）；BrushHint 文案改为多工具画板描述；键数 303→316 |
+
+### 影响范围
+- **行为**: "自定义"样式页面只出现"打开画板"按钮；编辑在模态对话框进行、逐图元实时提交同步预览/覆盖层；取消/X/Alt+F4/关机恢复进入前状态
+- **兼容性**: v1 存量 CustomStrokes 数据（Path 图元）渲染与序列化不变（ShapeType 缺省 = Path）；Width 钳制范围放宽下限收紧（0.004..0.2 → 0.002..0.25），v1 数据均落在范围内不受影响
+- **移除**: crosshair_page.log 调试日志（见 pitfalls.md §19）；内联画板的页面级回环抑制与重着色逻辑随载体一并移除
+- **跨模块**: Core（CustomShapeType/CustomStroke 新字段，见 Core/CHANGELOG.md 同日条目）、Services（CrosshairRenderer 图元渲染分支，见 Services/CHANGELOG.md 同日条目）；文档同步 Core/Services/App 与根 CLAUDE.md（双树）
+
+---
+
+## [2026-11-09] feat: 自定义准心画板编辑器（v1，内联 InkCanvas）
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Views/CrosshairPage.xaml | +~40 行 | 画笔绘制面板（`SelectedStyleIndex==6` DataTrigger 可见，与 Value=5 图片按钮同模式）：240×240 InkCanvas 画板（Border 包边框，InkCanvas 自身无 Border 属性）+ 画笔粗细滑条（1-20，会话态不绑定 Config，旁附数值 TextBlock）+ 撤销/清空按钮 + 提示文案 |
+| Views/CrosshairPage.xaml.cs | +~240 行 | 画板⇄配置双向同步（SyncCanvasToConfig/SyncConfigToCanvas，`_syncingStrokes` 抑制回环；提交于 StrokeCollected 笔画完成时；上限 200 笔画静默截断；宽度读路径钳制 0.004..0.2 防畸形值抛异常）；ApplyColorToCanvas（默认属性 + 已有笔画全量重着色）；预览 DrawStrokes（单点圆点含描边底层（同覆盖层 AddDot）/ 多点 Polyline 圆头端帽 + 描边底层，空笔画不渲染）；预览中心点条件排除 Custom；Config.PropertyChanged 改命名字段处理器（SetViewModel 先退订再订阅 + OnUnloaded 退订，修页面重建泄漏）+ 笔画/样式变更回填画板、颜色变更全量重着色画板分支；画板 DefaultDrawingAttributes 初始化（FitToCurve/椭圆笔尖/忽略压感） |
+| Views/OverlayWindow.cs | +~80 行 | RenderCrosshair 追加 Custom 分支（AddStrokes：归一化→画布绝对坐标 Polyline 圆头端帽/圆角拐点 + 描边底层 + 单点 Ellipse；空笔画不渲染、畸形数据不抛异常（笔画宽度读路径钳制 0.004..0.2））；中心点条件排除 Custom |
+| ViewModels/CrosshairViewModel.cs | +~7 行 | CrosshairStyleNames 追加第 7 项（CrosshairStyle.Custom）；修复 SelectedStyleIndex 与 Config.Style 失步：InitializeAsync/OnSelectedPresetChanged/ResetConfig 三处回填 `(int)Config.Style`（此前仅在 ResetConfig 硬编码 0、预设切换后不同步） |
+| Localization/Strings*.resx ×3 | +6 键 | CrosshairStyle.Custom + Crosshair.BrushHeader/BrushSize/BrushUndo/BrushClear/BrushHint（中英双语） |
+
+### 影响范围
+- **行为**: 样式切到"自定义"出现画板面板；笔画完成即写入 Config.CustomStrokes 并沿 ConfigUpdated → OverlayWindow 传播；空笔画时覆盖层/预览均不渲染（无 CustomImage 式回退十字，有意设计）；中心点不叠加
+- **边界**: 编辑画板非所见即所得（显示原始颜色，无亮度/透明度/描边预览）；画笔粗细只影响新笔画；语言切换不刷新 CrosshairStyleNames（既有限制，现 7 项）
+- **修复**: CrosshairPage 订阅 Config.PropertyChanged 的匿名 lambda 随页面重建堆积死页面处理器，改命名处理器先退订再订阅；并补 OnUnloaded 退订 ConfigUpdated/Config.PropertyChanged（页面被标签导航替换后即成死页面，仅命名处理器无法阻止跨实例堆积，卸载退订才能释放）
+- **跨模块**: Core（Custom=6 / CustomStroke / CustomStrokes 深拷贝，见 Core/CHANGELOG.md 同日条目）、Services（CrosshairRenderer.RenderCustom，见 Services/CHANGELOG.md 同日条目）；文档同步 Core/Services/App 与根 CLAUDE.md（双树）
+
+---
+
 ## [2026-10-15] feat: 电脑优化管理页（29 项条目，仅开入口不代改）
 
 **类型**: feat

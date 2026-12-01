@@ -1,5 +1,28 @@
 # Apex Legends 配置变更日志
 
+## [2026-12-01] refactor: Apex 设置页按配置通道拆为页内三分组 Tab
+
+**类型**: refactor
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| src/CrosshairPro.App/Views/GamePages/ApexPage.xaml | 重写 | 单页长滚动 → 页内三分组 Tab，三条配置通道按**页面归属**重组：0=启动项设置（launch_options.txt 通道：启动选项卡+启动项文件导出卡）、1=画质设置（videoconfig.txt 通道：视频设置+画质+性能+预设按钮+videoconfig.txt 配置管理含历史面板）、2=游戏内设置（settings.cfg 通道：鼠标灵敏度/加速+瞄准镜灵敏度+settings.cfg 配置管理含历史面板）；Tab 栏 = Button + `ApexSectionTabBase` 及三个派生样式（置于页内 UserControl.Resources，DataTrigger 绑 `SelectedSectionIndex` 表达选中态）；分组内容切换 = 包裹 Grid 上 Visibility DataTrigger，保留各组滚动位置与输入中间态；Save/Reset 保持页面级（一次写三条通道） |
+| src/CrosshairPro.App/ViewModels/ApexConfigViewModel.cs | ~4 处 | 新增 `SelectedSectionIndex`（0/1/2）与 `SelectSectionCommand`（越界忽略，只改索引不触发保存/加载/预设联动）；画质预设按钮 `ApplyPreset` 的 CommandParameter 由硬编码中文改为稳定令牌（`Competitive`/`HighQuality`/`Default`），修复 en 语言下按钮全部落入默认预设的 bug，Toast 显示名经本地化映射；`LaunchOptionPresets` 第 3 项「调试模式」改 `Get("Apex.Preset.Debug")` |
+| src/CrosshairPro.App/Views/GamePages/ApexPage.xaml.cs | +~20 行 | 新增 `_viewModel` 字段与 `Unloaded` 退订 `ToastRequested`（对齐 Cs2Page 范式，修复重复导航累积订阅致同一消息弹多次 Toast） |
+| src/CrosshairPro.App/PicmipIndexConverter.cs | +34 行 | 新增转换器：`MatPicmip` 值域 [-1..2] ↔ 纹理质量下拉 SelectedIndex [0..3] 的 +1 偏移转换；值域外 Convert 返回 -1（不选中）、ConvertBack 返回 DoNothing。修复原 SelectedIndex 直绑 MatPicmip 的值域错位（下拉标签错一格、高画质预设写入 -1 时显示空白、选「低」把越界值 3 持久化进 videoconfig.txt） |
+| src/CrosshairPro.App/App.xaml | +1 行 | 注册 PicmipIndexConverter 资源 |
+| src/CrosshairPro.App/Localization/Strings*.resx ×3 | +5 键 | `Apex.Tab.LaunchOptions` / `Apex.Tab.Graphics` / `Apex.Tab.GameSettings` / `Apex.GameSettingsDesc` / `Apex.Preset.Debug`（各自 Apex.Title 之后平行插入，三文件键序一致） |
+
+### 影响范围
+- **数据流**: launch_options.txt / videoconfig.txt / settings.cfg 三通道的 UI 编辑入口分属 启动项设置 / 画质设置 / 游戏内设置 三 Tab；通道读写路径与游戏侧文件本身不变；启动项预设索引联动链（pitfalls.md 坑点 7 的硬编码耦合）整体留在启动项设置分组，耦合关系未变
+- **协议**: **本模块服务层/序列化/备份 API 无任何改动**——`ApexConfigService` 与 `IApexConfigService`（Load/Save/Replace/Backup/Restore/Export/GetBackups 系列）、三通道解析与序列化规则均未触碰；mat_picmip 磁盘格式与序列化不变（合法值集仍为 [-1,0,1,2]，仅 UI 绑定值域修复）
+- **跨模块**: 是 — 仅 App 模块（ApexPage、ApexConfigViewModel、PicmipIndexConverter、App.xaml、3 个 resx），见 App/CHANGELOG 同日条目；设计决策见 [../../design/apex-settings-tabs-design.md](../../design/apex-settings-tabs-design.md)
+
+---
+
 ## [2026-10-14] feat: 启动项字符串↔启动参数面板双向联动，游戏参数并入自定义面板
 
 **类型**: feat

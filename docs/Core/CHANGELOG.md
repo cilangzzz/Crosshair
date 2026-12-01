@@ -5,6 +5,47 @@
 
 ---
 
+## [2026-11-09] feat: CustomStroke 扩展为多工具图元模型，新增 CustomShapeType 枚举
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Enums/CustomShapeType.cs | 新增 | 自定义图元类型枚举：Path=0 / Rectangle=1 / Ellipse=2 / Text=3（裸 int 持久化，旧 JSON 缺字段时反序列化为默认值 Path，向后兼容） |
+| Models/CustomStroke.cs | 重写 | `[ObservableProperty]` 新增 `ShapeType`（默认 Path）、`Text`（string?）、`FontSize`（默认 0.03）；`Width` 默认值 0.02 不变；`Clone()` 补齐全部新字段深拷贝；注释基准由"画板像素/240"改为"画板像素/480"（仅注释，归一化语义与既有数据不变，无需迁移） |
+| Models/CrosshairConfig.cs | 注释 | CustomStrokes 字段注释"自定义笔画"→"自定义图元"；Clone/CopyFrom 拷贝站点逻辑不变（沿用 `s.Clone()` + null 过滤） |
+
+### 影响范围
+- **行为**: 模型层新增字段均有默认值，旧 config.json/presets 反序列化结果与 v1 一致（ShapeType=Path 走原折线渲染路径）
+- **序列化**: `shapeType`/`text`/`fontSize` 以 camelCase 裸值进入 config.json 与 presets/{id}.json；枚举为裸 int（同 CrosshairStyle 约定）
+- **跨模块**: Services（CrosshairRenderer 三渲染路径扩展）、App（BrushEditorDialog 多工具画板/OverlayWindow/CrosshairPage），见 Services、App/CHANGELOG.md 同日条目
+- **约束**: Width 钳制范围收紧为 [0.002, 0.25]（v1 为 [0.004, 0.2]），FontSize [0.005, 0.3]；钳制在 App 渲染/编辑端执行，模型层不做校验
+
+---
+
+## [2026-11-09] feat: 新增 Custom 样式枚举与 CustomStroke 笔画模型
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Enums/CrosshairStyle.cs | +5 行 | 追加 `Custom = 6`（自定义准心（画笔绘制））；必须保持末位——枚举按裸 int 持久化且等于 UI ComboBox 的 SelectedIndex |
+| Models/CustomStroke.cs | 新增 | CustomStroke（ObservableObject）：`Points`（扁平化归一化 0..1 xy 坐标对，相对编辑画板）+ `Width`（归一化画笔宽度，画板像素/240）+ `Clone()` 深拷贝；公共生成属性保证 JSON 序列化 |
+| Models/CrosshairConfig.cs | +~8 行 | 新增 `[ObservableProperty] CustomStrokes`（List&lt;CustomStroke&gt;，默认空列表）；`Clone()` 与 `CopyFrom()` 均补逐笔画深拷贝（null 安全） |
+
+### 影响范围
+- **行为**: 模型层默认空列表，既有样式与旧配置反序列化不受影响；Style=Custom 时由渲染端消费笔画数据
+- **序列化**: CustomStrokes 随预设进入 presets/{id}.json；Custom=6 为末位新增值（坑点 8 的顺序约束仍成立）
+- **跨模块**: Services（CrosshairRenderer.RenderCustom）、App（CrosshairViewModel/OverlayWindow/CrosshairPage 画板/resx），见 Services、App/CHANGELOG.md 同日条目
+
+---
+
 ## [2026-10-14] feat: ApexLaunchOptions 新增 LoadFromString 反向解析；生成规则调整
 
 **类型**: feat

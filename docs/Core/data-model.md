@@ -10,7 +10,8 @@ CrosshairConfig
     │       ├── OutlineConfig（描边）
     │       ├── ShadowConfig（阴影）
     │       └── GlowConfig（发光）
-    └── DisplayConfig
+    ├── DisplayConfig
+    └── CustomStrokes: List<CustomStroke>（自定义图元，Style=Custom 时使用）
 
 Preset ─── CrosshairConfig（配置快照）
     ├── GameAssociation（关联游戏进程名）
@@ -50,6 +51,7 @@ AppPersistedState / HotkeyBinding / GameInfo / Apex 三件套（独立）
 | CenterSize | int | 4 | 中心点大小 |
 | Rotation | int | 0 | 旋转角度 |
 | CustomImagePath | string? | null | 自定义图片路径（Style=CustomImage 时使用） |
+| CustomStrokes | List&lt;CustomStroke&gt; | new()（空） | 自定义图元（Style=Custom 时使用） |
 | Effects | EffectsConfig | new() | 效果配置 |
 | Display | DisplayConfig | new() | 显示配置 |
 
@@ -57,8 +59,8 @@ AppPersistedState / HotkeyBinding / GameInfo / Apex 三件套（独立）
 
 | 方法 | 行为 |
 |------|------|
-| `Clone()` | 深拷贝：递归克隆 Effects（Outline/Shadow/Glow）与 Display，生成新 GUID |
-| `CopyFrom(other)` | 原地复制全部值（含 Effects/Display 的子属性），保留当前 Id |
+| `Clone()` | 深拷贝：递归克隆 Effects（Outline/Shadow/Glow）、CustomStrokes（逐图元克隆，null 图元/null Points 跳过）与 Display，生成新 GUID |
+| `CopyFrom(other)` | 原地复制全部值（含 Effects/Display 的子属性与 CustomStrokes 深拷贝，畸形图元同 Clone 跳过），保留当前 Id |
 
 ### DisplayConfig（定义于 CrosshairConfig.cs）
 
@@ -69,6 +71,36 @@ AppPersistedState / HotkeyBinding / GameInfo / Apex 三件套（独立）
 | AlwaysOnTop | bool | true | 始终置顶 |
 | PositionX | int | 0 | 相对屏幕中心的 X 偏移 |
 | PositionY | int | 0 | 相对屏幕中心的 Y 偏移 |
+
+## CustomStroke — 自定义图元（CustomStroke.cs）
+
+`ObservableObject` 派生，Style=Custom（画板编辑）时经 `CrosshairConfig.CustomStrokes` 携带图元数据。
+v1 仅承载画笔笔画，v2 扩展为多工具图元（画笔/矩形/椭圆/文字），类名保持 CustomStroke（向后兼容）。
+
+| 属性 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| ShapeType | CustomShapeType | Path(0) | 图元类型；旧版本 JSON 无此字段时反序列化为默认值 Path |
+| Points | List&lt;double&gt; | new()（空） | 扁平化 x,y 坐标对，归一化到 0..1（相对 480x480 编辑画板） |
+| Width | double | 0.02 | 线宽，归一化（画板像素 / 480；渲染厚度 = Width × Size） |
+| Text | string? | null | 文字内容（Text 类型使用，单行，<=200 字符） |
+| FontSize | double | 0.03 | 字号（Text 类型使用；语义 = Size=100 时的渲染像素/100） |
+
+- 坐标语义：0,0 = 画板左上、1,1 = 画板右下；渲染时映射到 `Size × Size` 区域中心对称缩放。归一化与画板基准无关（v1 240 基准数据渲染结果不变），无需数据迁移。
+- **Points 语义随 ShapeType**：
+  - Path：折线（画笔轨迹、两点直线）；单点渲染为圆点（直径 = max(Width×Size, 1.5)）。
+  - Rectangle / Ellipse：恰好 2 点 = 包围盒对角（两轴取 min/max 归一），仅描边无填充。
+  - Text：1 个锚点（渲染时为文字布局左上角）+ Text + FontSize。
+- `Clone()`：深拷贝（新建 Points 列表，ShapeType/Width/Text/FontSize 全部复制）。
+- 渲染约定：矩形/椭圆描边随全局效果开关（描边底层为同几何加粗描边）；文字无描边/阴影（效果暂缓的既定决策），字号渲染下限 8px（可读性）。
+
+### CustomShapeType（Enums/CustomShapeType.cs）
+
+| 值 | 名称 | 说明 |
+|----|------|------|
+| 0 | Path | 路径（折线，含单点圆点与两点直线） |
+| 1 | Rectangle | 矩形（恰好 2 点 = 包围盒对角） |
+| 2 | Ellipse | 椭圆（恰好 2 点 = 包围盒对角） |
+| 3 | Text | 文字（1 个锚点 + Text + FontSize） |
 
 ## EffectsConfig — 效果配置（EffectsConfig.cs）
 
@@ -351,6 +383,7 @@ Interfaces/ 目录 4 个文件共定义 6 个接口 + 2 个事件参数类。
 | 3 | TShape | T 形准心 |
 | 4 | XShape | X 形准心 |
 | 5 | CustomImage | 自定义图片 |
+| 6 | Custom | 自定义准心（画板多工具图元） |
 
 HotkeyAction 见上文 HotkeyBinding 章节；ConfigItemType 见上文 GameConfigStrategy 章节。
 

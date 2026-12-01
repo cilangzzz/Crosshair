@@ -6,7 +6,7 @@
 
 Services 模块是准心配置/预设的主持久化路径，实现 Core 层定义的仓库与渲染接口：
 
-> 注意：本模块并非唯一直写文件的模块。预设导出由 Application 层 `PresetService.ExportPresetAsync` 直接 `File.WriteAllTextAsync` 写目标文件（预设内含 CrosshairConfig，属准心相关）；App 层 `CrosshairPage` 另有调试日志直写 `%APPDATA%/CrosshairPro/crosshair_page.log`。
+> 注意：本模块并非唯一直写文件的模块。预设导出由 Application 层 `PresetService.ExportPresetAsync` 直接 `File.WriteAllTextAsync` 写目标文件（预设内含 CrosshairConfig，属准心相关）。
 
 - **主配置与应用状态持久化**：`JsonConfigRepository` 实现 `IConfigRepository` + `IAppStateRepository`（`config.json`、`appstate.json`）
 - **预设持久化**：`JsonPresetRepository` 实现 `IPresetRepository`（`presets/{id}.json`）
@@ -72,7 +72,7 @@ CrosshairPro.Services/
 
 ### CrosshairRenderer
 
-`sealed` 类，实现 `ICrosshairRenderer`。`Render(drawingContext, config, width, height)` 按样式分发到六个私有方法：
+`sealed` 类，实现 `ICrosshairRenderer`。`Render(drawingContext, config, width, height)`（另有带 `hostVisual` 的重载，供文字图元计算 pixelsPerDip）按样式分发到七个私有方法：
 
 | 样式 | 绘制方式 |
 |------|----------|
@@ -82,8 +82,9 @@ CrosshairPro.Services/
 | `TShape` | 上方竖线 + 横线（共 2 条线） |
 | `XShape` | 四条对角线 |
 | `CustomImage` | 按 `Size/100` 缩放绘制图片 |
+| `Custom` | 按图元 `ShapeType` 分支绘制 `CustomStrokes`（归一化坐标映射到 `Size × Size` 区域；Path=单点圆点/多点折线（圆头端帽）、Rectangle/Ellipse=两点包围盒仅描边、Text=FormattedText；空列表不渲染） |
 
-渲染前置处理：先应用 `Display.PositionX/Y` 位置偏移，`Rotation != 0` 时 `PushTransform(RotateTransform)`，绘制完成后 `Pop()`。线类与 Circle 样式逐层绘制阴影（`Opacity*0.5` 偏移副本）→ 描边（线宽 `Thickness + Outline.Thickness*2`）→ 主线；**Dot 例外**：描边 pen 线宽为 `Outline.Thickness`（不套用上述公式），且椭圆半径外扩 `Outline.Thickness`，中心填充半径仍为 `CenterSize/2`。自定义图片不支持阴影/描边。
+渲染前置处理：先应用 `Display.PositionX/Y` 位置偏移，`Rotation != 0` 时 `PushTransform(RotateTransform)`，绘制完成后 `Pop()`。线类与 Circle 样式逐层绘制阴影（`Opacity*0.5` 偏移副本）→ 描边（线宽 `Thickness + Outline.Thickness*2`）→ 主线；**Dot 例外**：描边 pen 线宽为 `Outline.Thickness`（不套用上述公式），且椭圆半径外扩 `Outline.Thickness`，中心填充半径仍为 `CenterSize/2`。自定义图片不支持阴影/描边。Custom 样式中 Path/矩形/椭圆走同一阴影/描边分层，**Text 无描边/阴影**（详见 [pitfalls.md](pitfalls.md)）。
 
 > 接线状态：`CrosshairRenderer` 目前仅注册于 DI、无上层消费方，覆盖层实际绘制路径是 `OverlayWindow.RenderCrosshair()`（WPF Shape 元素），详见 [data-model.md](data-model.md) 的「CrosshairRenderer 类内部流程」。
 
