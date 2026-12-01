@@ -184,6 +184,60 @@
   <data name="Crosshair.CustomColor" xml:space="preserve">
     <value>Custom Color</value>
   </data>
+  <data name="Crosshair.BrushHeader" xml:space="preserve">
+    <value>Brush Drawing</value>
+  </data>
+  <data name="Crosshair.BrushSize" xml:space="preserve">
+    <value>Brush Size</value>
+  </data>
+  <data name="Crosshair.BrushUndo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Crosshair.BrushClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Crosshair.BrushHint" xml:space="preserve">
+    <value>Click Open Canvas to edit in the multi-tool canvas (brush/line/rectangle/ellipse/text); wheel to zoom, middle-drag to pan. Edits sync live to the preview and overlay; OK keeps changes, Cancel restores the previous state.</value>
+  </data>
+  <data name="Crosshair.BrushEditorTitle" xml:space="preserve">
+    <value>Canvas Editor</value>
+  </data>
+  <data name="Crosshair.OpenCanvas" xml:space="preserve">
+    <value>Open Canvas</value>
+  </data>
+  <data name="Crosshair.Tool.Brush" xml:space="preserve">
+    <value>Brush</value>
+  </data>
+  <data name="Crosshair.Tool.Line" xml:space="preserve">
+    <value>Line</value>
+  </data>
+  <data name="Crosshair.Tool.Rect" xml:space="preserve">
+    <value>Rectangle</value>
+  </data>
+  <data name="Crosshair.Tool.Ellipse" xml:space="preserve">
+    <value>Ellipse</value>
+  </data>
+  <data name="Crosshair.Tool.Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Crosshair.BrushRedo" xml:space="preserve">
+    <value>Redo</value>
+  </data>
+  <data name="Crosshair.ZoomIn" xml:space="preserve">
+    <value>Zoom In</value>
+  </data>
+  <data name="Crosshair.ZoomOut" xml:space="preserve">
+    <value>Zoom Out</value>
+  </data>
+  <data name="Crosshair.ZoomFit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Crosshair.TextPlaceholder" xml:space="preserve">
+    <value>Type text, Enter to commit, Esc to cancel</value>
+  </data>
+  <data name="Crosshair.PanHint" xml:space="preserve">
+    <value>Wheel to zoom, middle-drag to pan</value>
+  </data>
 
   <!-- Crosshair Styles -->
   <data name="CrosshairStyle.Cross" xml:space="preserve">
@@ -203,6 +257,9 @@
   </data>
   <data name="CrosshairStyle.CustomImage" xml:space="preserve">
     <value>Custom Image</value>
+  </data>
+  <data name="CrosshairStyle.Custom" xml:space="preserve">
+    <value>Custom</value>
   </data>
 
   <!-- Effects -->
@@ -503,6 +560,21 @@
   <!-- Apex Legends -->
   <data name="Apex.Title" xml:space="preserve">
     <value>APEX LEGENDS CONFIGURATION</value>
+  </data>
+  <data name="Apex.Tab.LaunchOptions" xml:space="preserve">
+    <value>Launch Options</value>
+  </data>
+  <data name="Apex.Tab.Graphics" xml:space="preserve">
+    <value>Graphics Quality</value>
+  </data>
+  <data name="Apex.Tab.GameSettings" xml:space="preserve">
+    <value>In-Game Settings</value>
+  </data>
+  <data name="Apex.GameSettingsDesc" xml:space="preserve">
+    <value>Native in-game options (settings.cfg); FOV, FPS and other game params live under Launch Options</value>
+  </data>
+  <data name="Apex.Preset.Debug" xml:space="preserve">
+    <value>Debug Mode</value>
   </data>
   <data name="Apex.ConfigFiles" xml:space="preserve">
     <value>CONFIG FILES</value>

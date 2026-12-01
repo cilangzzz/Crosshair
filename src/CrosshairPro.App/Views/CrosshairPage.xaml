@@ -59,6 +59,31 @@
                         </Button.Style>
                     </Button>
 
+                    <!-- 画板编辑入口：SelectedStyleIndex==6 时可见（编辑在 BrushEditorDialog 弹窗内进行） -->
+                    <StackPanel Margin="0,0,0,16">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedStyleIndex}" Value="6">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                        <TextBlock Text="{loc:Loc Key=Crosshair.BrushHeader}" Style="{StaticResource SectionHeader}"/>
+                        <Button Content="{loc:Loc Key=Crosshair.OpenCanvas}"
+                                Style="{StaticResource PrimaryButton}"
+                                Click="OpenCanvas_Click"
+                                Margin="0,0,0,12"/>
+
+                        <TextBlock Text="{loc:Loc Key=Crosshair.BrushHint}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontSize="{DynamicResource FontSizeCaption}"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+
                     <TextBlock Text="{loc:Loc Key=Crosshair.Size}" Style="{StaticResource SectionHeader}"/>
                     <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="56"/></Grid.ColumnDefinitions>

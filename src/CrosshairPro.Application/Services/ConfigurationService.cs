@@ -68,6 +68,7 @@ public class ConfigurationService : IConfigurationService
             CenterSize = source.CenterSize,
             Rotation = source.Rotation,
             CustomImagePath = source.CustomImagePath,
+            CustomStrokes = source.CustomStrokes?.Where(s => s?.Points != null).Select(s => s.Clone()).ToList() ?? new List<CustomStroke>(),
             Effects = new EffectsConfig
             {
                 Outline = new OutlineConfig
@@ -119,6 +120,7 @@ public class ConfigurationService : IConfigurationService
         target.CenterSize = source.CenterSize;
         target.Rotation = source.Rotation;
         target.CustomImagePath = source.CustomImagePath;
+        target.CustomStrokes = source.CustomStrokes?.Where(s => s?.Points != null).Select(s => s.Clone()).ToList() ?? new List<CustomStroke>();
 
         target.Effects.Outline.Enabled = source.Effects.Outline.Enabled;
         target.Effects.Outline.Color = source.Effects.Outline.Color;

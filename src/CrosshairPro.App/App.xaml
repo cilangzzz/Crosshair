@@ -21,6 +21,9 @@
             <!-- Int to Bool Converter (0 = false, non-0 = true) -->
             <local:IntToBoolConverter x:Key="IntToBoolConverter"/>
 
+            <!-- Picmip value domain [-1..2] to texture quality combo index [0..3] (+1 offset, domain-guarded) -->
+            <local:PicmipIndexConverter x:Key="PicmipIndexConverter"/>
+
             <!-- UTC time to local time string (preset creation time) -->
             <local:UtcToLocalTimeConverter x:Key="UtcToLocalTimeConverter"/>
 

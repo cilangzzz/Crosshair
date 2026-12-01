@@ -196,6 +196,60 @@
   <data name="Crosshair.CustomColor" xml:space="preserve">
     <value>自定义颜色</value>
   </data>
+  <data name="Crosshair.BrushHeader" xml:space="preserve">
+    <value>画笔绘制</value>
+  </data>
+  <data name="Crosshair.BrushSize" xml:space="preserve">
+    <value>画笔粗细</value>
+  </data>
+  <data name="Crosshair.BrushUndo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Crosshair.BrushClear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="Crosshair.BrushHint" xml:space="preserve">
+    <value>点击“打开画板”在多工具画板（画笔/直线/矩形/圆形/文字）中编辑，滚轮缩放、中键拖动平移；编辑实时同步预览与覆盖层，“确定”保存修改，“取消”恢复原状</value>
+  </data>
+  <data name="Crosshair.BrushEditorTitle" xml:space="preserve">
+    <value>画板编辑</value>
+  </data>
+  <data name="Crosshair.OpenCanvas" xml:space="preserve">
+    <value>打开画板</value>
+  </data>
+  <data name="Crosshair.Tool.Brush" xml:space="preserve">
+    <value>画笔</value>
+  </data>
+  <data name="Crosshair.Tool.Line" xml:space="preserve">
+    <value>直线</value>
+  </data>
+  <data name="Crosshair.Tool.Rect" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="Crosshair.Tool.Ellipse" xml:space="preserve">
+    <value>圆形</value>
+  </data>
+  <data name="Crosshair.Tool.Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="Crosshair.BrushRedo" xml:space="preserve">
+    <value>重做</value>
+  </data>
+  <data name="Crosshair.ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="Crosshair.ZoomOut" xml:space="preserve">
+    <value>缩小</value>
+  </data>
+  <data name="Crosshair.ZoomFit" xml:space="preserve">
+    <value>适应</value>
+  </data>
+  <data name="Crosshair.TextPlaceholder" xml:space="preserve">
+    <value>输入文字，Enter 确认，Esc 取消</value>
+  </data>
+  <data name="Crosshair.PanHint" xml:space="preserve">
+    <value>滚轮缩放，中键拖动平移</value>
+  </data>
 
   <!-- 准心样式名称 -->
   <data name="CrosshairStyle.Cross" xml:space="preserve">
@@ -215,6 +269,9 @@
   </data>
   <data name="CrosshairStyle.CustomImage" xml:space="preserve">
     <value>自定义图片</value>
+  </data>
+  <data name="CrosshairStyle.Custom" xml:space="preserve">
+    <value>自定义</value>
   </data>
 
   <!-- 效果 -->
@@ -521,6 +578,21 @@
   <!-- ═══════════════════════════════════════════════════ -->
   <data name="Apex.Title" xml:space="preserve">
     <value>APEX LEGENDS 配置</value>
+  </data>
+  <data name="Apex.Tab.LaunchOptions" xml:space="preserve">
+    <value>启动项设置</value>
+  </data>
+  <data name="Apex.Tab.Graphics" xml:space="preserve">
+    <value>画质设置</value>
+  </data>
+  <data name="Apex.Tab.GameSettings" xml:space="preserve">
+    <value>游戏内设置</value>
+  </data>
+  <data name="Apex.GameSettingsDesc" xml:space="preserve">
+    <value>游戏内原生设置项（settings.cfg），FOV、FPS 等游戏参数在启动项设置分组</value>
+  </data>
+  <data name="Apex.Preset.Debug" xml:space="preserve">
+    <value>调试模式</value>
   </data>
   <data name="Apex.ConfigFiles" xml:space="preserve">
     <value>配置文件</value>

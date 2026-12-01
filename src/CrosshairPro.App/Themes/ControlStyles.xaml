@@ -1238,7 +1238,6 @@
         <Setter Property="AllowsTransparency" Value="True"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="ResizeMode" Value="NoResize"/>
-        <Setter Property="WindowStartupLocation" Value="CenterOwner"/>
         <Setter Property="ShowInTaskbar" Value="False"/>
         <Setter Property="Template">
             <Setter.Value>
@@ -1281,11 +1280,8 @@
                                            VerticalAlignment="Center"/>
                             </DockPanel>
 
-                            <!-- 主内容区 -->
-                            <ContentPresenter Content="{TemplateBinding DialogContent}"
-                                              Margin="16,0,16,0"/>
-
-                            <!-- 按钮区 -->
+                            <!-- 按钮区（Dock=Bottom；必须位于 ContentPresenter 之前，
+                                 否则其成为 LastChildFill 的填充子项而被整幅拉伸） -->
                             <StackPanel x:Name="ButtonPanel"
                                         DockPanel.Dock="Bottom"
                                         Orientation="Horizontal"
@@ -1303,6 +1299,10 @@
                                         Style="{StaticResource PrimaryButton}"
                                         Padding="16,6"/>
                             </StackPanel>
+
+                            <!-- 主内容区（末位子项：填充标题栏与按钮区之间的剩余空间） -->
+                            <ContentPresenter Content="{TemplateBinding DialogContent}"
+                                              Margin="16,0,16,0"/>
                         </DockPanel>
                     </Border>
                 </ControlTemplate>

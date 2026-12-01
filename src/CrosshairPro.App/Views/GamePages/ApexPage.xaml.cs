@@ -10,10 +10,14 @@ namespace CrosshairPro.App.Views.GamePages;
 /// </summary>
 public partial class ApexPage : UserControl
 {
+    private ApexConfigViewModel? _viewModel;
+
     public ApexPage()
     {
         InitializeComponent();
         Loaded += OnLoaded;
+        // Unloaded 必须退订 ToastRequested：页面是 DI Singleton 的 VM，重复导航若不退订会追加订阅导致同一消息弹多次 Toast（App/pitfalls.md §16，同 Cs2Page）
+        Unloaded += OnUnloaded;
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
@@ -21,14 +25,22 @@ public partial class ApexPage : UserControl
         // 从 App 获取服务
         if (App.Current is App app && app.Services != null)
         {
-            var vm = app.Services.GetService(typeof(ApexConfigViewModel)) as ApexConfigViewModel;
-            if (vm != null)
+            _viewModel = app.Services.GetService(typeof(ApexConfigViewModel)) as ApexConfigViewModel;
+            if (_viewModel != null)
             {
-                DataContext = vm;
+                DataContext = _viewModel;
 
                 // 订阅 Toast 事件
-                vm.ToastRequested += OnToastRequested;
+                _viewModel.ToastRequested += OnToastRequested;
             }
+        }
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel != null)
+        {
+            _viewModel.ToastRequested -= OnToastRequested;
         }
     }
 

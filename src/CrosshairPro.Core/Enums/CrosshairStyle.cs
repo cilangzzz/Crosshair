@@ -33,5 +33,10 @@ public enum CrosshairStyle
     /// <summary>
     /// 自定义图片
     /// </summary>
-    CustomImage = 5
+    CustomImage = 5,
+
+    /// <summary>
+    /// 自定义准心（画笔绘制）
+    /// </summary>
+    Custom = 6
 }

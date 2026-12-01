@@ -94,6 +94,10 @@ public sealed class OverlayWindow : Window
     {
         _isVisible = !_isVisible;
         Visibility = _isVisible ? Visibility.Visible : Visibility.Hidden;
+        // 重新显示时补一次渲染：隐藏期间提交的编辑虽触发 RenderCrosshair，但其在不可见时早退，
+        // 若不补绘，切回显示会出现空覆盖层
+        if (_isVisible)
+            RenderCrosshair();
         CrosshairVisibilityChanged?.Invoke(this, EventArgs.Empty);
     }
 
@@ -138,9 +142,10 @@ public sealed class OverlayWindow : Window
         double halfSize = size / 2;
         double halfGap = gap / 2;
 
-        // 中心点
+        // 中心点（Dot 样式自带中心、Custom 样式由图元自绘，不叠加强制中心点）
         if (_config.CenterSize > 0 &&
-            _config.Style != CrosshairStyle.Dot)
+            _config.Style != CrosshairStyle.Dot &&
+            _config.Style != CrosshairStyle.Custom)
         {
             AddDot(cx, cy, _config.CenterSize / 2.0, brush, hasOutline, outlineBrush, shapeOpacity);
         }
@@ -190,6 +195,11 @@ public sealed class OverlayWindow : Window
                     AddLine(cx - halfGap, cy, cx - halfGap - halfSize, cy, brush, thick, hasOutline, outlineBrush, shapeOpacity);
                     AddLine(cx + halfGap, cy, cx + halfGap + halfSize, cy, brush, thick, hasOutline, outlineBrush, shapeOpacity);
                 }
+                break;
+
+            case CrosshairStyle.Custom:
+                // 空图元数据不渲染任何内容（不回退到十字，有意为之）
+                AddStrokes(cx, cy, size, brush, hasOutline, outlineBrush, shapeOpacity);
                 break;
         }
     }
@@ -305,6 +315,215 @@ public sealed class OverlayWindow : Window
             AddLine(cx - 10, cy, cx + 10, cy, brush, 2, false, Brushes.Black, opacity);
             AddLine(cx, cy - 10, cx, cy + 10, brush, 2, false, Brushes.Black, opacity);
         }
+    }
+
+    /// <summary>
+    /// 绘制自定义图元（Style=Custom）。空/畸形数据不渲染且不抛异常
+    /// </summary>
+    private void AddStrokes(double cx, double cy, double size, Brush brush, bool hasOutline, Brush outlineBrush, double opacity)
+    {
+        var strokes = _config.CustomStrokes;
+        if (strokes == null || strokes.Count == 0)
+            return;
+
+        foreach (var stroke in strokes)
+        {
+            if (stroke?.Points == null || stroke.Points.Count == 0)
+                continue;
+
+            // 归一化坐标 → 画布绝对坐标：过滤非有限值、截断到 0..1、丢弃末尾多余的奇数个值
+            var pairCount = stroke.Points.Count / 2;
+            var points = new List<Point>(pairCount);
+            for (var i = 0; i + 1 < pairCount * 2; i += 2)
+            {
+                var nx = stroke.Points[i];
+                var ny = stroke.Points[i + 1];
+                if (!double.IsFinite(nx) || !double.IsFinite(ny))
+                    continue;
+                points.Add(new Point(
+                    cx + (Math.Clamp(nx, 0, 1) - 0.5) * size,
+                    cy + (Math.Clamp(ny, 0, 1) - 0.5) * size));
+            }
+
+            if (points.Count == 0)
+                continue;
+
+            // 图元宽度钳制到编辑器写路径同款范围（畸形值 0/负数/±Infinity 静默归一，
+            // 防止 Shape 尺寸非法值在渲染中途抛异常）
+            var strokeWidth = double.IsFinite(stroke.Width) ? Math.Clamp(stroke.Width, 0.002, 0.25) : 0.02;
+            var thickness = Math.Max(strokeWidth * size, 0.75);
+
+            switch (stroke.ShapeType)
+            {
+                case CustomShapeType.Rectangle:
+                    AddRectElement(points, thickness, brush, hasOutline, outlineBrush, opacity);
+                    continue;
+
+                case CustomShapeType.Ellipse:
+                    AddEllipseElement(points, thickness, brush, hasOutline, outlineBrush, opacity);
+                    continue;
+
+                case CustomShapeType.Text:
+                    AddTextElement(stroke, points, size, brush, opacity);
+                    continue;
+            }
+
+            // ==== Path（折线/单点圆点）：v1 逻辑保持不变 ====
+
+            // 单点笔画：绘制圆点（直径 = max(Width*Size, 1.5)），描边底层同 AddDot
+            if (points.Count == 1)
+            {
+                var radius = Math.Max(strokeWidth * size, 1.5) / 2;
+                AddDot(points[0].X, points[0].Y, radius, brush, hasOutline, outlineBrush, opacity);
+                continue;
+            }
+
+            var pointCollection = new PointCollection(points);
+            pointCollection.Freeze();
+
+            // 描边底层：先画加粗轮廓线（圆头端帽/圆角拐点与主线一致）
+            if (hasOutline)
+            {
+                _canvas.Children.Add(new Polyline
+                {
+                    Points = pointCollection,
+                    Stroke = outlineBrush,
+                    StrokeThickness = thickness + _config.Effects.Outline.Thickness * 2,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
+                    StrokeLineJoin = PenLineJoin.Round,
+                    Opacity = opacity
+                });
+            }
+
+            // 主笔画
+            _canvas.Children.Add(new Polyline
+            {
+                Points = pointCollection,
+                Stroke = brush,
+                StrokeThickness = thickness,
+                StrokeStartLineCap = PenLineCap.Round,
+                StrokeEndLineCap = PenLineCap.Round,
+                StrokeLineJoin = PenLineJoin.Round,
+                Opacity = opacity
+            });
+        }
+    }
+
+    /// <summary>
+    /// 矩形图元：两点=包围盒对角，仅描边无填充。描边底层为同几何加粗描边（画在下层），与折线路径一致
+    /// </summary>
+    private void AddRectElement(List<Point> points, double thickness, Brush brush, bool hasOutline, Brush outlineBrush, double opacity)
+    {
+        if (points.Count < 2) return;
+
+        var x = Math.Min(points[0].X, points[1].X);
+        var y = Math.Min(points[0].Y, points[1].Y);
+        var w = Math.Abs(points[0].X - points[1].X);
+        var h = Math.Abs(points[0].Y - points[1].Y);
+        // 退化（零尺寸）静默跳过
+        if (w <= 0 || h <= 0 || !double.IsFinite(w) || !double.IsFinite(h))
+            return;
+
+        if (hasOutline)
+        {
+            var outline = new Rectangle
+            {
+                Width = w,
+                Height = h,
+                Stroke = outlineBrush,
+                StrokeThickness = thickness + _config.Effects.Outline.Thickness * 2,
+                Opacity = opacity
+            };
+            Canvas.SetLeft(outline, x);
+            Canvas.SetTop(outline, y);
+            _canvas.Children.Add(outline);
+        }
+
+        var rect = new Rectangle
+        {
+            Width = w,
+            Height = h,
+            Stroke = brush,
+            StrokeThickness = thickness,
+            Fill = null,
+            Opacity = opacity
+        };
+        Canvas.SetLeft(rect, x);
+        Canvas.SetTop(rect, y);
+        _canvas.Children.Add(rect);
+    }
+
+    /// <summary>
+    /// 椭圆图元：两点=包围盒对角（中心=中点，半径=半宽/半高），仅描边无填充。
+    /// WPF 描边居中于包围盒边缘，StrokeThickness 大于半径时形状会溢出包围盒（可接受，见 Services/pitfalls.md）
+    /// </summary>
+    private void AddEllipseElement(List<Point> points, double thickness, Brush brush, bool hasOutline, Brush outlineBrush, double opacity)
+    {
+        if (points.Count < 2) return;
+
+        var x = Math.Min(points[0].X, points[1].X);
+        var y = Math.Min(points[0].Y, points[1].Y);
+        var w = Math.Abs(points[0].X - points[1].X);
+        var h = Math.Abs(points[0].Y - points[1].Y);
+        // 退化（零尺寸）静默跳过
+        if (w <= 0 || h <= 0 || !double.IsFinite(w) || !double.IsFinite(h))
+            return;
+
+        if (hasOutline)
+        {
+            var outline = new Ellipse
+            {
+                Width = w,
+                Height = h,
+                Stroke = outlineBrush,
+                StrokeThickness = thickness + _config.Effects.Outline.Thickness * 2,
+                Opacity = opacity
+            };
+            Canvas.SetLeft(outline, x);
+            Canvas.SetTop(outline, y);
+            _canvas.Children.Add(outline);
+        }
+
+        var ellipse = new Ellipse
+        {
+            Width = w,
+            Height = h,
+            Stroke = brush,
+            StrokeThickness = thickness,
+            Fill = null,
+            Opacity = opacity
+        };
+        Canvas.SetLeft(ellipse, x);
+        Canvas.SetTop(ellipse, y);
+        _canvas.Children.Add(ellipse);
+    }
+
+    /// <summary>
+    /// 文字图元：1 个锚点 = 文字布局左上角。无描边底层（文字效果暂缓的既定决策）
+    /// </summary>
+    private void AddTextElement(CustomStroke stroke, List<Point> points, double size, Brush brush, double opacity)
+    {
+        if (points.Count < 1) return;
+
+        // 单行防御：剥离换行；空文字静默跳过
+        var text = stroke.Text?.Replace("\r", "").Replace("\n", "");
+        if (string.IsNullOrEmpty(text))
+            return;
+
+        var fontSize = double.IsFinite(stroke.FontSize) ? Math.Clamp(stroke.FontSize, 0.005, 0.3) : 0.03;
+
+        var textBlock = new TextBlock
+        {
+            Text = text,
+            FontFamily = new FontFamily("Segoe UI"),
+            FontSize = Math.Max(fontSize * size, 8),   // 可读性下限 8px（三渲染路径一致的既定决策）
+            Foreground = brush,
+            Opacity = opacity
+        };
+        Canvas.SetLeft(textBlock, points[0].X);
+        Canvas.SetTop(textBlock, points[0].Y);
+        _canvas.Children.Add(textBlock);
     }
 
     /// <summary>

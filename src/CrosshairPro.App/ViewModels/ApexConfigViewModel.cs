@@ -100,12 +100,16 @@ public partial class ApexConfigViewModel : ObservableObject
     {
         LocalizationProvider.Get("Apex.Preset.Competitive"),
         LocalizationProvider.Get("Apex.Preset.HighQuality"),
-        "调试模式",
+        LocalizationProvider.Get("Apex.Preset.Debug"),
         LocalizationProvider.Get("Apex.CustomLaunchOptions")
     };
 
     [ObservableProperty]
     private int _selectedLaunchPresetIndex = 0;
+
+    /// <summary>页内分组 Tab 索引：0=启动项设置（launch_options.txt 通道），1=画质设置（videoconfig.txt 通道），2=游戏内设置（settings.cfg 通道）</summary>
+    [ObservableProperty]
+    private int _selectedSectionIndex = 0;
 
     // ═══════════════════════════════════════════════════════════
     // 状态属性
@@ -391,20 +395,43 @@ public partial class ApexConfigViewModel : ObservableObject
     }
 
     // ═══════════════════════════════════════════════════════════
+    // 页内分组 Tab 切换
+    // ═══════════════════════════════════════════════════════════
+
+    /// <summary>页内分组切换（ApexPage 分组 Tab）：0=启动项设置 / 1=画质设置 / 2=游戏内设置</summary>
+    [RelayCommand]
+    private void SelectSection(string? parameter)
+    {
+        if (int.TryParse(parameter, out var index) && index is >= 0 and <= 2)
+        {
+            SelectedSectionIndex = index;
+        }
+    }
+
+    // ═══════════════════════════════════════════════════════════
     // 预设命令
     // ═══════════════════════════════════════════════════════════
 
+    // 预设按钮以稳定令牌（CommandParameter="Competitive"/"HighQuality"/"Default"）匹配，
+    // 不再与本地化文案比较——旧实现用 Get("Apex.Preset.*") 匹配硬编码中文参数，en 语言下全部落入默认预设
     [RelayCommand]
-    private async Task ApplyPreset(string presetName)
+    private async Task ApplyPreset(string presetKey)
     {
-        VideoConfig = presetName switch
+        var displayName = presetKey switch
         {
-            _ when presetName == LocalizationProvider.Get("Apex.Preset.Competitive") => _apexService.GetCompetitivePreset(),
-            _ when presetName == LocalizationProvider.Get("Apex.Preset.HighQuality") => _apexService.GetHighQualityPreset(),
+            "Competitive" => LocalizationProvider.Get("Apex.Preset.Competitive"),
+            "HighQuality" => LocalizationProvider.Get("Apex.Preset.HighQuality"),
+            _ => LocalizationProvider.Get("Apex.Preset.Default")
+        };
+
+        VideoConfig = presetKey switch
+        {
+            "Competitive" => _apexService.GetCompetitivePreset(),
+            "HighQuality" => _apexService.GetHighQualityPreset(),
             _ => _apexService.GetDefaultPreset()
         };
 
-        ShowToast(LocalizationProvider.GetFormatted("Toast.PresetApplied", presetName));
+        ShowToast(LocalizationProvider.GetFormatted("Toast.PresetApplied", displayName));
     }
 
     // ═══════════════════════════════════════════════════════════

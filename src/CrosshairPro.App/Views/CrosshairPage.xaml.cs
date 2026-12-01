@@ -1,9 +1,11 @@
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using CrosshairPro.App.ViewModels;
 using CrosshairPro.Core.Enums;
-using System.IO;
+using CrosshairPro.Core.Models;
 
 namespace CrosshairPro.App.Views;
 
@@ -13,58 +15,37 @@ namespace CrosshairPro.App.Views;
 public partial class CrosshairPage : UserControl
 {
     private CrosshairViewModel? _viewModel;
-    private static readonly string LogFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "CrosshairPro", "crosshair_page.log");
+
+    // Config.PropertyChanged 命名处理器：供 SetViewModel 重挂、OnUnloaded 退订复用。
+    // 页面随标签导航重建，卸载时必须退订单例 Config 上的订阅，否则死页面处理器堆积泄漏
+    private PropertyChangedEventHandler? _configPropertyChangedHandler;
 
     public CrosshairPage()
     {
         InitializeComponent();
         Loaded += OnLoaded;
+        Unloaded += OnUnloaded;
         SizeChanged += OnSizeChanged;
 
-        // DEBUG: 监听 DataContext 变化
         DataContextChanged += (s, e) =>
         {
-            Log($"DataContextChanged: {e.NewValue?.GetType().Name ?? "null"}");
             if (e.NewValue is CrosshairViewModel vm)
-            {
-                Log($"ViewModel found, Config: {vm.Config != null}");
                 SetViewModel(vm);
-            }
         };
-    }
-
-    private static void Log(string message)
-    {
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(LogFile)!);
-            File.AppendAllText(LogFile, $"[{DateTime.Now:HH:mm:ss.fff}] {message}\n");
-        }
-        catch { }
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e)
     {
-        Log($"OnLoaded - DataContext: {DataContext?.GetType().Name ?? "null"}");
-        Log($"OnLoaded - GridCanvas ActualWidth: {GridCanvas.ActualWidth}");
-        Log($"OnLoaded - CrosshairCanvas ActualWidth: {CrosshairCanvas.ActualWidth}");
-
         // 从 Window 的 DataContext 获取 MainViewModel，然后获取 CrosshairViewModel
         var window = Window.GetWindow(this);
         if (window?.DataContext is MainViewModel mainVm)
         {
-            Log($"Found MainViewModel, CrosshairViewModel: {mainVm.CrosshairViewModel != null}");
             SetViewModel(mainVm.CrosshairViewModel);
-        }
-        else
-        {
-            Log($"WARNING: Could not find MainViewModel from Window!");
         }
     }
 
     private void OnSizeChanged(object sender, SizeChangedEventArgs e)
     {
-        Log($"OnSizeChanged - Size: {e.NewSize}");
         if (_viewModel != null && IsLoaded)
         {
             RenderPreview();
@@ -76,8 +57,6 @@ public partial class CrosshairPage : UserControl
     /// </summary>
     public void SetViewModel(CrosshairViewModel viewModel)
     {
-        Log($"SetViewModel called");
-
         // 设置 DataContext 以便 XAML 绑定生效
         DataContext = viewModel;
 
@@ -92,30 +71,45 @@ public partial class CrosshairPage : UserControl
         // 订阅配置更新事件
         _viewModel.ConfigUpdated += OnConfigUpdated;
 
-        // 订阅配置属性变化
+        // 订阅配置属性变化（命名处理器，先移除旧订阅：页面随标签导航重建，匿名 lambda 会泄漏堆积死页面的处理器）
         if (_viewModel.Config != null)
         {
-            _viewModel.Config.PropertyChanged += (s, e) =>
-            {
-                Log($"Config.PropertyChanged: {e.PropertyName}");
-                Dispatcher.Invoke(() => RenderPreview());
-            };
+            _configPropertyChangedHandler ??= OnConfigPropertyChanged;
+            _viewModel.Config.PropertyChanged -= _configPropertyChangedHandler;
+            _viewModel.Config.PropertyChanged += _configPropertyChangedHandler;
         }
 
-        Log($"ViewModel set - Config: {_viewModel.Config != null}, Size: {_viewModel.Config?.Size}");
-
         // 初始渲染
-        Dispatcher.BeginInvoke(() =>
+        Dispatcher.BeginInvoke(RenderPreview, System.Windows.Threading.DispatcherPriority.Loaded);
+    }
+
+    /// <summary>
+    /// Config.PropertyChanged 统一处理器：预览重绘。
+    /// 画板编辑已迁移至 BrushEditorDialog（弹窗内实时提交，经本页订阅链刷新预览）
+    /// </summary>
+    private void OnConfigPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        Dispatcher.Invoke(RenderPreview);
+    }
+
+    private void OnUnloaded(object sender, RoutedEventArgs e)
+    {
+        // 页面随标签导航重建被替换后即成死页面：退订单例 ViewModel/Config 上的订阅，
+        // 防止死页面处理器随导航次数堆积（每次配置变更都会触发死页面的重绘）
+        if (_viewModel != null)
         {
-            Log($"Rendering preview...");
-            RenderPreview();
-        }, System.Windows.Threading.DispatcherPriority.Loaded);
+            _viewModel.ConfigUpdated -= OnConfigUpdated;
+            if (_viewModel.Config != null && _configPropertyChangedHandler != null)
+            {
+                _viewModel.Config.PropertyChanged -= _configPropertyChangedHandler;
+            }
+            _viewModel = null;
+        }
     }
 
     private void OnConfigUpdated(object? sender, EventArgs e)
     {
-        Log($"OnConfigUpdated");
-        Dispatcher.Invoke(() => RenderPreview());
+        Dispatcher.Invoke(RenderPreview);
     }
 
     /// <summary>
@@ -123,27 +117,18 @@ public partial class CrosshairPage : UserControl
     /// </summary>
     private void RenderPreview()
     {
-        Log($"RenderPreview - _viewModel: {_viewModel != null}, Config: {_viewModel?.Config != null}");
-
         if (_viewModel?.Config == null)
-        {
-            Log($"RenderPreview ABORTED - no config");
             return;
-        }
 
         // 清空现有内容
         GridCanvas.Children.Clear();
         CrosshairCanvas.Children.Clear();
-
-        Log($"Canvas sizes - GridCanvas: {GridCanvas.ActualWidth}x{GridCanvas.ActualHeight}, CrosshairCanvas: {CrosshairCanvas.ActualWidth}x{CrosshairCanvas.ActualHeight}");
 
         // 渲染网格
         RenderGrid();
 
         // 渲染准心
         RenderCrosshair();
-
-        Log($"RenderPreview done - GridCanvas children: {GridCanvas.Children.Count}, CrosshairCanvas children: {CrosshairCanvas.Children.Count}");
     }
 
     /// <summary>
@@ -232,8 +217,10 @@ public partial class CrosshairPage : UserControl
         var halfSize = size / 2;
         var halfGap = gap / 2;
 
-        // 渲染中心点（非 Dot 样式时）
-        if (config.CenterSize > 0 && config.Style != CrosshairStyle.Dot)
+        // 渲染中心点（非 Dot/Custom 样式时；Custom 由图元自绘，不叠加强制中心点）
+        if (config.CenterSize > 0 &&
+            config.Style != CrosshairStyle.Dot &&
+            config.Style != CrosshairStyle.Custom)
         {
             var dot = new System.Windows.Shapes.Ellipse
             {
@@ -305,6 +292,11 @@ public partial class CrosshairPage : UserControl
                 DrawLine(canvas, cx, cy - halfSize, cx, cy - halfGap, brush, thick, opacity);
                 DrawLine(canvas, cx, cy + halfGap, cx, cy + halfSize, brush, thick, opacity);
                 break;
+
+            case CrosshairStyle.Custom:
+                // 渲染真实图元；空数据不渲染任何内容（与 OverlayWindow 行为一致，不回退十字）
+                DrawStrokes(canvas, config, cx, cy, brush, opacity);
+                break;
         }
     }
 
@@ -320,6 +312,259 @@ public partial class CrosshairPage : UserControl
             StrokeStartLineCap = PenLineCap.Round,
             StrokeEndLineCap = PenLineCap.Round
         });
+    }
+
+    /// <summary>
+    /// 绘制自定义图元预览（Style=Custom）。空/畸形数据不渲染且不抛异常
+    /// </summary>
+    private void DrawStrokes(Canvas canvas, CrosshairConfig config, double cx, double cy, Brush brush, double opacity)
+    {
+        var strokes = config.CustomStrokes;
+        if (strokes == null || strokes.Count == 0)
+            return;
+
+        var size = config.Size;
+        var hasOutline = config.Effects.Outline.Enabled;
+        var outlineThickness = config.Effects.Outline.Thickness;
+
+        foreach (var stroke in strokes)
+        {
+            if (stroke?.Points == null || stroke.Points.Count == 0)
+                continue;
+
+            // 归一化坐标 → 预览画布绝对坐标：过滤非有限值、截断到 0..1、丢弃末尾多余的奇数个值
+            var pairCount = stroke.Points.Count / 2;
+            var points = new List<Point>(pairCount);
+            for (var i = 0; i + 1 < pairCount * 2; i += 2)
+            {
+                var nx = stroke.Points[i];
+                var ny = stroke.Points[i + 1];
+                if (!double.IsFinite(nx) || !double.IsFinite(ny))
+                    continue;
+                points.Add(new Point(
+                    cx + (Math.Clamp(nx, 0, 1) - 0.5) * size,
+                    cy + (Math.Clamp(ny, 0, 1) - 0.5) * size));
+            }
+
+            if (points.Count == 0)
+                continue;
+
+            // 图元宽度钳制到编辑器写路径同款范围（畸形值 0/负数/±Infinity 静默归一，
+            // 防止 Shape 尺寸非法值在渲染中途抛异常）
+            var strokeWidth = double.IsFinite(stroke.Width) ? Math.Clamp(stroke.Width, 0.002, 0.25) : 0.02;
+            var thickness = Math.Max(strokeWidth * size, 0.75);
+
+            switch (stroke.ShapeType)
+            {
+                case CustomShapeType.Rectangle:
+                    DrawRectElement(canvas, points, thickness, brush, hasOutline, outlineThickness, opacity);
+                    continue;
+
+                case CustomShapeType.Ellipse:
+                    DrawEllipseElement(canvas, points, thickness, brush, hasOutline, outlineThickness, opacity);
+                    continue;
+
+                case CustomShapeType.Text:
+                    DrawTextElement(canvas, stroke, points, size, brush, opacity);
+                    continue;
+            }
+
+            // ==== Path（折线/单点圆点）：v1 逻辑保持不变 ====
+
+            // 单点笔画：绘制圆点（直径 = max(Width*Size, 1.5)），描边与覆盖层 AddDot 一致
+            if (points.Count == 1)
+            {
+                var radius = Math.Max(strokeWidth * size, 1.5) / 2;
+
+                if (hasOutline)
+                {
+                    var outline = new System.Windows.Shapes.Ellipse
+                    {
+                        Width = radius * 2 + outlineThickness * 2,
+                        Height = radius * 2 + outlineThickness * 2,
+                        Stroke = Brushes.Black,
+                        StrokeThickness = outlineThickness,
+                        Opacity = opacity
+                    };
+                    Canvas.SetLeft(outline, points[0].X - radius - outlineThickness);
+                    Canvas.SetTop(outline, points[0].Y - radius - outlineThickness);
+                    canvas.Children.Add(outline);
+                }
+
+                var dot = new System.Windows.Shapes.Ellipse
+                {
+                    Width = radius * 2,
+                    Height = radius * 2,
+                    Fill = brush,
+                    Opacity = opacity
+                };
+                Canvas.SetLeft(dot, points[0].X - radius);
+                Canvas.SetTop(dot, points[0].Y - radius);
+                canvas.Children.Add(dot);
+                continue;
+            }
+
+            var pointCollection = new PointCollection(points);
+            pointCollection.Freeze();
+
+            // 描边底层：先画加粗轮廓线（圆头端帽/圆角拐点与主线一致）
+            if (hasOutline)
+            {
+                canvas.Children.Add(new System.Windows.Shapes.Polyline
+                {
+                    Points = pointCollection,
+                    Stroke = Brushes.Black,
+                    StrokeThickness = thickness + outlineThickness * 2,
+                    StrokeStartLineCap = PenLineCap.Round,
+                    StrokeEndLineCap = PenLineCap.Round,
+                    StrokeLineJoin = PenLineJoin.Round,
+                    Opacity = opacity
+                });
+            }
+
+            // 主笔画
+            canvas.Children.Add(new System.Windows.Shapes.Polyline
+            {
+                Points = pointCollection,
+                Stroke = brush,
+                StrokeThickness = thickness,
+                StrokeStartLineCap = PenLineCap.Round,
+                StrokeEndLineCap = PenLineCap.Round,
+                StrokeLineJoin = PenLineJoin.Round,
+                Opacity = opacity
+            });
+        }
+    }
+
+    /// <summary>
+    /// 矩形图元：两点=包围盒对角，仅描边无填充。描边底层为同几何加粗描边（画在下层），与折线路径一致
+    /// </summary>
+    private static void DrawRectElement(Canvas canvas, List<Point> points, double thickness, Brush brush,
+        bool hasOutline, double outlineThickness, double opacity)
+    {
+        if (points.Count < 2) return;
+
+        var x = Math.Min(points[0].X, points[1].X);
+        var y = Math.Min(points[0].Y, points[1].Y);
+        var w = Math.Abs(points[0].X - points[1].X);
+        var h = Math.Abs(points[0].Y - points[1].Y);
+        // 退化（零尺寸）静默跳过
+        if (w <= 0 || h <= 0 || !double.IsFinite(w) || !double.IsFinite(h))
+            return;
+
+        if (hasOutline)
+        {
+            var outline = new System.Windows.Shapes.Rectangle
+            {
+                Width = w,
+                Height = h,
+                Stroke = Brushes.Black,
+                StrokeThickness = thickness + outlineThickness * 2,
+                Opacity = opacity
+            };
+            Canvas.SetLeft(outline, x);
+            Canvas.SetTop(outline, y);
+            canvas.Children.Add(outline);
+        }
+
+        var rect = new System.Windows.Shapes.Rectangle
+        {
+            Width = w,
+            Height = h,
+            Stroke = brush,
+            StrokeThickness = thickness,
+            Fill = null,
+            Opacity = opacity
+        };
+        Canvas.SetLeft(rect, x);
+        Canvas.SetTop(rect, y);
+        canvas.Children.Add(rect);
+    }
+
+    /// <summary>
+    /// 椭圆图元：两点=包围盒对角，仅描边无填充。WPF 描边居中于包围盒边缘，
+    /// StrokeThickness 大于半径时形状会溢出包围盒（可接受，见 Services/pitfalls.md）
+    /// </summary>
+    private static void DrawEllipseElement(Canvas canvas, List<Point> points, double thickness, Brush brush,
+        bool hasOutline, double outlineThickness, double opacity)
+    {
+        if (points.Count < 2) return;
+
+        var x = Math.Min(points[0].X, points[1].X);
+        var y = Math.Min(points[0].Y, points[1].Y);
+        var w = Math.Abs(points[0].X - points[1].X);
+        var h = Math.Abs(points[0].Y - points[1].Y);
+        // 退化（零尺寸）静默跳过
+        if (w <= 0 || h <= 0 || !double.IsFinite(w) || !double.IsFinite(h))
+            return;
+
+        if (hasOutline)
+        {
+            var outline = new System.Windows.Shapes.Ellipse
+            {
+                Width = w,
+                Height = h,
+                Stroke = Brushes.Black,
+                StrokeThickness = thickness + outlineThickness * 2,
+                Opacity = opacity
+            };
+            Canvas.SetLeft(outline, x);
+            Canvas.SetTop(outline, y);
+            canvas.Children.Add(outline);
+        }
+
+        var ellipse = new System.Windows.Shapes.Ellipse
+        {
+            Width = w,
+            Height = h,
+            Stroke = brush,
+            StrokeThickness = thickness,
+            Fill = null,
+            Opacity = opacity
+        };
+        Canvas.SetLeft(ellipse, x);
+        Canvas.SetTop(ellipse, y);
+        canvas.Children.Add(ellipse);
+    }
+
+    /// <summary>
+    /// 文字图元：1 个锚点 = 文字布局左上角。无描边底层（文字效果暂缓的既定决策）
+    /// </summary>
+    private static void DrawTextElement(Canvas canvas, CustomStroke stroke, List<Point> points, double size,
+        Brush brush, double opacity)
+    {
+        if (points.Count < 1) return;
+
+        // 单行防御：剥离换行；空文字静默跳过
+        var text = stroke.Text?.Replace("\r", "").Replace("\n", "");
+        if (string.IsNullOrEmpty(text))
+            return;
+
+        var fontSize = double.IsFinite(stroke.FontSize) ? Math.Clamp(stroke.FontSize, 0.005, 0.3) : 0.03;
+
+        var textBlock = new TextBlock
+        {
+            Text = text,
+            FontFamily = new FontFamily("Segoe UI"),
+            FontSize = Math.Max(fontSize * size, 8),   // 可读性下限 8px（三渲染路径一致的既定决策）
+            Foreground = brush,
+            Opacity = opacity
+        };
+        Canvas.SetLeft(textBlock, points[0].X);
+        Canvas.SetTop(textBlock, points[0].Y);
+        canvas.Children.Add(textBlock);
+    }
+
+    /// <summary>
+    /// 打开多工具画板编辑对话框（Style=Custom 面板按钮）。
+    /// 编辑实时提交到 Config；取消/X/Alt+F4 关闭由对话框自行恢复入口快照
+    /// </summary>
+    private void OpenCanvas_Click(object sender, RoutedEventArgs e)
+    {
+        if (_viewModel?.Config == null) return;
+
+        var dialog = new BrushEditorDialog(_viewModel.Config);
+        dialog.ShowDialog(Window.GetWindow(this));
     }
 
     /// <summary>

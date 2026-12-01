@@ -74,6 +74,7 @@ public partial class CrosshairViewModel : ObservableObject
                 {
                     SelectedPreset = targetPreset;
                     _configService.CopyConfig(targetPreset.Config, Config);
+                    SelectedStyleIndex = (int)Config.Style;
                     CurrentPresetName = targetPreset.Name;
                     ShowToast(LocalizationProvider.GetFormatted("Toast.PresetRestored", targetPreset.Name));
                 }
@@ -130,7 +131,8 @@ public partial class CrosshairViewModel : ObservableObject
         LocalizationProvider.Get("CrosshairStyle.Circle"),
         LocalizationProvider.Get("CrosshairStyle.TShape"),
         LocalizationProvider.Get("CrosshairStyle.XShape"),
-        LocalizationProvider.Get("CrosshairStyle.CustomImage")
+        LocalizationProvider.Get("CrosshairStyle.CustomImage"),
+        LocalizationProvider.Get("CrosshairStyle.Custom")
     };
 
     public string[] PresetColors { get; } = new[]
@@ -158,6 +160,7 @@ public partial class CrosshairViewModel : ObservableObject
         if (value == null || _updatingPresets) return;
         _lastSelectedPresetId = value.Id;
         _configService.CopyConfig(value.Config, Config);
+        SelectedStyleIndex = (int)Config.Style;
         CurrentPresetName = value.Name;
         _currentPresetId = value.Id;
 
@@ -207,7 +210,7 @@ public partial class CrosshairViewModel : ObservableObject
     {
         var defaultConfig = _configService.CreateDefaultConfig();
         _configService.CopyConfig(defaultConfig, Config);
-        SelectedStyleIndex = 0;
+        SelectedStyleIndex = (int)Config.Style;
         CurrentPresetName = LocalizationProvider.Get("Preset.Default");
         _currentPresetId = "default";
         SubscribeConfigEvents(Config);

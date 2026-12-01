@@ -44,6 +44,10 @@ public partial class CrosshairConfig : ObservableObject
     [ObservableProperty]
     private string? _customImagePath;
 
+    /// <summary>自定义图元（Style=Custom 时使用）</summary>
+    [ObservableProperty]
+    private List<CustomStroke> _customStrokes = new();
+
     [ObservableProperty]
     private EffectsConfig _effects = new();
 
@@ -69,6 +73,7 @@ public partial class CrosshairConfig : ObservableObject
             CenterSize = CenterSize,
             Rotation = Rotation,
             CustomImagePath = CustomImagePath,
+            CustomStrokes = CustomStrokes?.Where(s => s?.Points != null).Select(s => s.Clone()).ToList() ?? new List<CustomStroke>(),
             Effects = new EffectsConfig
             {
                 Outline = new OutlineConfig
@@ -120,6 +125,7 @@ public partial class CrosshairConfig : ObservableObject
         CenterSize = other.CenterSize;
         Rotation = other.Rotation;
         CustomImagePath = other.CustomImagePath;
+        CustomStrokes = other.CustomStrokes?.Where(s => s?.Points != null).Select(s => s.Clone()).ToList() ?? new List<CustomStroke>();
 
         Effects.Outline.Enabled = other.Effects.Outline.Enabled;
         Effects.Outline.Color = other.Effects.Outline.Color;
