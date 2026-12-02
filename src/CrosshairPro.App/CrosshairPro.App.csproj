@@ -9,6 +9,8 @@
     <RootNamespace>CrosshairPro.App</RootNamespace>
     <AssemblyName>CrosshairPro</AssemblyName>
     <Version>1.0.0</Version>
+    <!-- exe 文件图标（资源管理器/任务栏）：与窗口/托盘图标同源 Assets/app-icon.ico -->
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
     <NeutralLanguage>zh-CN</NeutralLanguage>
     <SupportedCultures>zh-CN;en</SupportedCultures>
   </PropertyGroup>

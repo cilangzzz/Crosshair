@@ -5,6 +5,68 @@
 
 ---
 
+## [2026-12-02] refactor: 游戏内设置分组去除重复手写表单，四子 Tab 目录直排
+
+**类型**: refactor
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Views/GamePages/ApexPage.xaml | 重构 | 分组 2 移除与游戏菜单目录重复的「游戏设置」手写表单（鼠标灵敏度/加速、瞄准镜灵敏度实况行——内容与目录 GAMEPLAY 页重复）；移除「游戏菜单目录 / IN-GAME MENU CATALOG」标题块与目录提示行；布局对齐画质分组范式：载入当前配置行顶置 → 四个子 Tab（GAMEPLAY / MOUSE·KEYBOARD / CONTROLLER / AUDIO）→ 目录内容 → 配置管理（settings.cfg）沉底 |
+
+### 影响范围
+- settings.cfg 通道的鼠标/瞄准镜编辑入口由手写实况行改为目录页（GAMEPLAY / MOUSE·KEYBOARD）承载；目录选项为暂存预览语义，「载入当前配置」回填实况值，SaveCommand 对 SettingsConfig 的写盘链路不变（模型仍随载入回读、保存原样写回）
+- `Apex.GameSettings` / `Apex.ScopeSection` resx 键暂无引用（保留不删）；`PerScopeSensitivityToggle` 父子级联挂接随表单一并移除
+- 验证：编译 0 错误；分组 2 子 Tab 条唯一、无残留绑定引用
+
+---
+
+## [2026-12-02] feat: 应用图标重绘（炭黑+红电压画风）+ Apex 页头游戏 Logo（猎杀者徽章）
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Assets/app-icon.ico | 替换 | 旧图标为 32×32 单尺寸像素风（霓虹绿主题遗留）→ 重绘为「炭黑三层底 + 红电压粗准星 + 45° 斜切八边形外框」，与全局 Apex 画风一致；6 级尺寸（16/32/48/64/128/256，AI 生成 1024 主图降采样）；MainWindow 窗口 Icon / 标题栏小图 / 托盘 NotifyIcon 三处引用同文件自动生效 |
+| CrosshairPro.App.csproj | +1 | `<ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>`——exe 文件图标此前缺失（资源管理器显示默认图标），现与窗口/托盘图标同源 |
+| Views/GamePages/ApexPage.xaml | 改 | 页头 36×36「S31」文字红章 → `Logos/predator-rank-icon.png` 猎杀者段位徽章（透明底 Height 40，HighQuality 缩放）；红色电压锚点改由徽章红承担，`Apex.AccentStampBrush` token 保留 |
+
+### 影响范围
+- 图标生成底稿与候选变体在 gitignored 的 `.claude/temp/icon-gen/`（app-icon-v_1..3.jpg，图一胜出：准星最粗壮、16px 任务栏尺寸可读性最佳）
+- `Apex.AccentStampBrush` 成为无引用 token（保留不删，后续可复用）
+- 验证：编译 0 错误（独立输出目录）；ico 多尺寸链 256→16 生成成功
+
+---
+
+## [2026-12-02] fix+feat: DiagonalLinePen 启动崩溃修复 + 画质二级 Tab 化（游戏内/游戏外）+ 外部选项 8→24 + 大表单 XAML 重建
+
+**类型**: fix+feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Themes/ControlStyles.xaml | fix | `DiagonalLinePen` 定义移至 `PanelTextureBrush` 之前——StaticResource 前向引用导致启动 XamlParseException（用户报告的启动崩溃根因）；斜线纹理加深 #04→#07/1.4px |
+| Themes/ApexStyle.xaml | feat+fix | 页级 `Apex.PanelTextureBrush`（卡片斜线纹理，底色+斜线一体 DrawingBrush）+ 页级 CardBorder 应用（修复 Apex 页卡片无斜线背景）；ApexOptionRowTpl 移除斑马纹（原型无此设计），保留分割线+悬浮；RowLine/HoverWash 加深 #1F/#14 |
+| Views/GamePages/ApexPage.xaml | 重构 | 画质分组二级 Tab 化：**[游戏内 \| 游戏外]** 两 Tab 各一表单——游戏内=实况读写行（视频/画质/性能组）+ 菜单补充项（VideoMenuExtra 20 项，configKey 与读写行不重叠）；游戏外=ExternalOptions 24 项（videoconfig 10 + settings.cfg 14）；启动项/游戏内两分组大表单 XAML 全量重建（修复多轮脚本叠加的结构破损） |
+| Catalog/ApexOptionMappings.json | +16 | 外部 convar 映射：mat_mip_linear/new_shadow_settings（videoconfig）+ 14 项 settings.cfg（gfx_amdUseLowLatency/lookspring/lookstrafe/miles_channels/sv_specaccelerate/sv_specnoclip/sv_specspeed/sv_voiceenable/voice_modenable/voice_scale/voice_vox/cc_linger_time/cc_predisplay_time/func_break_max_pieces），编码与默认值来自用户压缩包 CFG 注释与项目 settings.md |
+| Catalog/ApexSettingsCatalog.json | +1 组 | VideoExternal 新增 `ExternalSettingsConvars` 组（14 项）；Video tab 保持内部（显示/高级），外部独立成 Tab |
+| ViewModels/ApexConfigViewModel.cs | 重构 | QualityTabs 机制替换为 ExternalOptions（平铺 24）+ VideoMenuExtra（20）+ SelectedQualitySubIndex/SelectQualitySub（0..1）；ApplyLiveValues 返回回填计数；载入命令拆分 LoadQualityConfig/LoadGameConfig（Toast 带回填数量） |
+| Localization/Strings*.resx ×3 | +22 键 | 外部选项组名/选项名、画质内外 Tab 名、提示文案、Toast 计数格式（键数 511→547） |
+
+### 影响范围
+- **启动崩溃修复**：StaticResource 前向引用（Pen 定义在引用点之后）是用户报告「报错了没有跑起来」的根因
+- **画质语义**：游戏内 Tab 的实况读写行落盘（SaveCommand 原链路）；菜单补充项与外部 convar 为预览（不落盘，生成文件包含）
+- **验证**：编译 0 错误；控制台单测（GameTabs/ExternalOptions=24/VideoMenuExtra=20/Tab 切换/越界/外部实况 shadow_maxdynamic=4/生成 251 行）；截图核对画质页两 Tab/组头/按钮/斜线纹理
+
+---
+
 ## [2026-12-02] feat: ApexPage 大表单化重构 + 外部选项组 + 载入当前配置按钮
 
 **类型**: feat
