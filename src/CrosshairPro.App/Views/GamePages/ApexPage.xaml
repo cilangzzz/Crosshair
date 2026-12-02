@@ -848,7 +848,7 @@
                 </controls:SmoothScrollViewer>
             </Grid>
 
-            <!-- ══════════ 分组 2：游戏内设置（settings.cfg 通道 · 单一大表单 + 游戏菜单预演） ══════════ -->
+            <!-- ══════════ 分组 2：游戏内设置（settings.cfg 通道 · 四子 Tab 目录驱动 + 配置管理） ══════════ -->
             <Grid>
                 <Grid.Style>
                     <Style TargetType="Grid">
@@ -865,150 +865,79 @@
                         <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
                             <StackPanel>
 
-                                <Border Style="{StaticResource ApexFormHead}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{loc:Loc Key=Apex.GameSettings}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-                                        <TextBlock Text="GAME" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-                                    </StackPanel>
-                                </Border>
+                                <!-- 载入当前配置（与画质分组同款顶行：实况值回填目录选项） -->
+                                <Grid Margin="0,4,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding GameLoadStatus}"
+                                               VerticalAlignment="Center" FontSize="12"
+                                               Foreground="{StaticResource Apex.AccentHoverBrush}"/>
+                                    <Button Grid.Column="1" Content="{loc:Loc Key=Apex.LoadCurrentConfig}" Command="{Binding LoadGameConfigCommand}"
+                                            Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12"/>
+                                </Grid>
 
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MouseSensitivity}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseSensitivity, Mode=TwoWay}"
-                                                Minimum="0.2" Maximum="20" SmallChange="0.1" LargeChange="0.5"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseSensitivity, StringFormat={}{0:F2}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
 
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MouseAcceleration}" VerticalAlignment="Center"/>
-                                        <CheckBox Grid.Column="1"
-                                                  IsChecked="{Binding SettingsConfig.MAcceleration, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                                  Style="{StaticResource ToggleSwitch}"/>
-                                    </Grid>
-                                </Border>
 
-                                <Border Style="{StaticResource ApexFormHead}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{loc:Loc Key=Apex.ScopeSection}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-                                        <TextBlock Text="SCOPE SENSITIVITY" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-                                    </StackPanel>
-                                </Border>
+                                <StackPanel Orientation="Horizontal" Margin="12,6,12,4">
+                                    <Button Style="{StaticResource ApexGameSubTab0}" Command="{Binding SelectGameSubCommand}" CommandParameter="0">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.Gameplay"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="GAMEPLAY" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource ApexGameSubTab1}" Command="{Binding SelectGameSubCommand}" CommandParameter="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.MouseKeyboard"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="MOUSE · KEYBOARD" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource ApexGameSubTab2}" Command="{Binding SelectGameSubCommand}" CommandParameter="2">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.Controller"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="CONTROLLER" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource ApexGameSubTab3}" Command="{Binding SelectGameSubCommand}" CommandParameter="3">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.Audio"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="AUDIO" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
 
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.PerScopeSensitivity}" VerticalAlignment="Center"/>
-                                        <CheckBox x:Name="PerScopeSensitivityToggle" Grid.Column="1"
-                                                  IsChecked="{Binding SettingsConfig.MouseUsePerScopeSensitivityScalars, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                                  Style="{StaticResource ToggleSwitch}"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope1x}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar0, Mode=TwoWay}"
-                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar0, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope2x}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar1, Mode=TwoWay}"
-                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar1, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope3x}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar2, Mode=TwoWay}"
-                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar2, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope4x}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar3, Mode=TwoWay}"
-                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar3, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope6x}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar4, Mode=TwoWay}"
-                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar4, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
-
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="160"/>
-                                            <ColumnDefinition Width="64"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope8x10x}" VerticalAlignment="Center"/>
-                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar5, Mode=TwoWay}"
-                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar5, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                    </Grid>
-                                </Border>
+                                <ItemsControl ItemsSource="{Binding GameCurrentTab.Groups}"
+                                              ItemTemplate="{StaticResource ApexGroupTpl}"
+                                              Margin="0,8,0,0"/>
 
                                 <Border Style="{StaticResource ApexFormHead}">
                                     <StackPanel Orientation="Horizontal">
@@ -1093,88 +1022,6 @@
                                         </TextBlock>
                                     </StackPanel>
                                 </Border>
-
-                                <Border Style="{StaticResource ApexFormHead}">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="{loc:Loc Key=Apex.Set.GameCatalog}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-                                        <TextBlock Text="IN-GAME MENU CATALOG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-                                    </StackPanel>
-                                </Border>
-
-                                <TextBlock Text="{loc:Loc Key=Apex.Set.CatalogHint}"
-                                           Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,4,12,4" TextWrapping="Wrap"/>
-                                <Border Style="{StaticResource ApexFormRow}">
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*"/>
-                                            <ColumnDefinition Width="Auto"/>
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock Grid.Column="0" Text="{Binding GameLoadStatus}"
-                                                   VerticalAlignment="Center" FontSize="12"
-                                                   Foreground="{StaticResource Apex.AccentHoverBrush}"/>
-                                        <Button Grid.Column="1" Content="{loc:Loc Key=Apex.LoadCurrentConfig}" Command="{Binding LoadGameConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12"/>
-                                    </Grid>
-                                </Border>
-
-                                <StackPanel Orientation="Horizontal" Margin="12,6,12,4">
-                                    <Button Style="{StaticResource ApexGameSubTab0}" Command="{Binding SelectGameSubCommand}" CommandParameter="0">
-                                        <StackPanel>
-                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                                <TextBlock.Text>
-                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                        <Binding Source="Apex.Set.Tab.Gameplay"/>
-                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                    </MultiBinding>
-                                                </TextBlock.Text>
-                                            </TextBlock>
-                                            <TextBlock Text="GAMEPLAY" FontSize="7" HorizontalAlignment="Center"/>
-                                        </StackPanel>
-                                    </Button>
-                                    <Button Style="{StaticResource ApexGameSubTab1}" Command="{Binding SelectGameSubCommand}" CommandParameter="1">
-                                        <StackPanel>
-                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                                <TextBlock.Text>
-                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                        <Binding Source="Apex.Set.Tab.MouseKeyboard"/>
-                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                    </MultiBinding>
-                                                </TextBlock.Text>
-                                            </TextBlock>
-                                            <TextBlock Text="MOUSE · KEYBOARD" FontSize="7" HorizontalAlignment="Center"/>
-                                        </StackPanel>
-                                    </Button>
-                                    <Button Style="{StaticResource ApexGameSubTab2}" Command="{Binding SelectGameSubCommand}" CommandParameter="2">
-                                        <StackPanel>
-                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                                <TextBlock.Text>
-                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                        <Binding Source="Apex.Set.Tab.Controller"/>
-                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                    </MultiBinding>
-                                                </TextBlock.Text>
-                                            </TextBlock>
-                                            <TextBlock Text="CONTROLLER" FontSize="7" HorizontalAlignment="Center"/>
-                                        </StackPanel>
-                                    </Button>
-                                    <Button Style="{StaticResource ApexGameSubTab3}" Command="{Binding SelectGameSubCommand}" CommandParameter="3">
-                                        <StackPanel>
-                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                                <TextBlock.Text>
-                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                        <Binding Source="Apex.Set.Tab.Audio"/>
-                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                    </MultiBinding>
-                                                </TextBlock.Text>
-                                            </TextBlock>
-                                            <TextBlock Text="AUDIO" FontSize="7" HorizontalAlignment="Center"/>
-                                        </StackPanel>
-                                    </Button>
-                                </StackPanel>
-
-                                <ItemsControl ItemsSource="{Binding GameCurrentTab.Groups}"
-                                              ItemTemplate="{StaticResource ApexGroupTpl}"
-                                              Margin="0,8,0,0"/>
 
                             </StackPanel>
                         </Border>
