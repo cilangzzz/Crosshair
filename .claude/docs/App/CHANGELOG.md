@@ -5,6 +5,86 @@
 
 ---
 
+## [2026-12-02] feat: ApexPage 大表单化重构 + 外部选项组 + 载入当前配置按钮
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Views/GamePages/ApexPage.xaml | 三分组重构 | 分组 0/1 卡片消融为**单一大表单**（顶部 Tab 即分组标识）：`ApexFormHead` 红饰条组头（启动选项/性能/窗口/游戏参数/网络/调试/启动项文件；视频设置/画质设置/性能/预设/配置管理）+ 行包裹 `ApexFormRow`（底部分割线 + 悬浮高亮），全部绑定原样保留；**目录预演卡自分组 2 迁入分组 1 尾部**（菜单目录组）并新增「载入当前配置」按钮；分组 2 移除目录卡 |
+| Themes/ApexStyle.xaml | +3 样式 | `ApexFormHead`（红左饰条组头）/`ApexFormRow`（分割线+悬浮）/`ApexOptionRowTpl` 加隔行条纹（AlternationCount=2 + ContentPresenter.AlternationIndex 触发） |
+| Catalog/ApexSettingsCatalog.json | +1 组 | 视频目录新增 `Video.ExternalConvars`「外部选项（菜单外）」8 项（shadow_maxdynamic/mat_backbuffer_count/dynamic_streaming_budget/cl_particle_fallback_base/multiplier/fadeDistScale/r_createmodeldecals/cl_ragdoll_self_collision——游戏菜单不可调、videoconfig.txt 直写的 convar；m_f* 系列与 m_nWindowMode 经爬取证伪未收录） |
+| Catalog/ApexOptionMappings.json | +8 条 | 外部选项映射（file=videoconfig，kind=scalar/bool，confidence=medium），生成文件与载入回填直接可用 |
+| ViewModels/ApexConfigViewModel.cs | +命令 | `LoadCurrentConfigCommand`（ApplyLiveValues + Toast.LiveValuesLoaded） |
+| Localization/Strings*.resx ×3 | +12 键 | 外部选项组名 + 8 选项名 + 载入按钮 + 已载入 Toast（键数 511→523） |
+
+### 影响范围
+- **启动项/画质两分组背景统一**：内嵌 ControlBrush 参数面板消融，与卡片同底色，差异仅剩组头红饰条
+- **视频融合口径**：目录映射核查 videoconfig 项仅在 Video 目录（含 both 的 sound_volume 合理留存音频组），「融入」以外部选项组 + 目录预演卡迁入画质分组实现
+- **验证**：构建 0 错误；UIA 全树确认 配置管理/生成画质配置/载入当前配置 全部存在；截图核对 启动项大表单（红饰条组头+分割线+绑定无空白）
+- **遗留**：三个 resx 键集合需保持 523 对齐（后续加键沿用脚本）
+
+---
+
+## [2026-12-02] feat: 顶部导航栏（侧边栏迁移）+ 全局 Apex 滑条/氛围层 + 游戏配置载入回填与画质文件生成
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| MainWindow.xaml | 重构 | 48px 左图标栏 → **顶部 44px 导航栏**（平行四边形双语 Tab `MainNavTabCrosshair/Games`，DataTrigger 绑 IsCrosshairPage/IsGamesPage；语言按钮移导航右侧）；窗口背景换 `AtmoBaseBrush` 径向渐变 + 氛围层三件套（红角/斜光带/扫描线，RowSpan=2 IsHitTestVisible=False）；标题栏透明底让氛围透出 |
+| Themes/ControlStyles.xaml | +样式/改滑条 | 新增氛围层画刷（AtmoBase/AtmoRed/AtmoSweep/ScanLines）+ `NavUnderlineBrush` + MainNavTab 三样式（skew±12°+Tag 下划线触发，同 ApexSectionTabBase 结构）；**CustomSlider 模板重写为 Apex 式**（深灰轨道 + SliderFill 浅灰填充段 + 12×16 切角矩形滑块 hover 白，替换圆点滑块+红填充） |
+| Themes/DesignTokens.xaml | +4 token | SliderFillColor/ThumbColor（#C7C6C7/#E0E0E0）+ 双 Brush |
+| Catalog/ApexOptionMappings.json | 新增 | 爬取合成的映射表：156 项全覆盖（settings=106/videoconfig=20/both=1/none=29；enum=50/bool=27/scalar=36/composite=14/none=29；confidence high=90/medium=23/low=43），values.menu 逐字对齐目录 values；关键编码：抗锯齿 0=None/12=TSAA、纹理串流预算七档 0..3000000、受击反馈 0/2/1 非顺序、交流过滤 -1/0/1、FOV=cl_fovScale≈(FOV-70)×0.01375+1.0；EmbeddedResource+LogicalName（csproj +1） |
+| ViewModels/ApexConfigViewModel.cs | +载入/生成 | 注入 `IApexOptionMappings`；`ApplyLiveValues()` 把实时模型（游戏真实文件载入值+用户改动）经 convar→属性反射解析回填预演区（滑条直填+FOV 刻度换算、开关/下拉经编码表反查；载入不计 Touched），InitializeAsync/替换/恢复备份/Reset 四处调用；`GenerateQualityFileCommand` 导出带注释画质文件 |
+| Localization/Strings*.resx ×3 | +4 键 | Apex.GenerateQualityFile/Desc/Title + Toast.QualityConfigGenerated（键数 507→511） |
+
+### 影响范围
+- **导航回归**：TabNavItem 不再被 MainWindow 引用（控件保留）；导航链路纯 MVVM（NavigateTo*Command + Is*Page 通知）零 cs 改动；底部工具栏/状态栏仅准星页显示的触发不变
+- **预演区语义升级**：从「目录默认值预演」变为「**当前游戏配置实况**预演」——启动载入/替换/恢复备份后回填真实值；改动仍为预演暂存（不落盘），Save 跳过提示不变
+- **生成文件结构**：241 行/22 分组横幅（实测）；上层 `"setting.x" "值" // 中文名 (English) — 注释`，下层 `convar "值" // …`；composite 键拆行带「└ 同组伴生键」注释；未建模项注释占位保持分组完整；confidence=low 项标注【档位待真机验证】
+- **验证**：构建 0 错误；控制台端到端单测（真实游戏文件载入：gamma=1/picmip=1/vsync=0/streamMem=128000；FOV 刻度换算 1.0→70；生成 241 行/22 横幅/整数字面量）全绿；截图核对顶部导航/氛围层/滑条（6/6 检查点）
+- **跨模块**: Core +ApexOptionMapping 模型；Application +映射服务/取值解析器/文件生成器
+
+---
+
+## [2026-12-02] feat: Apex 风格全局换肤 + 游戏内设置目录预演区（156 项爬取数据驱动）
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: MEDIUM
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Themes/DesignTokens.xaml | 色值全换 | 全局 token 换血：背景三层 `#171519/#2D2F31/#373737`（原深空紫）、边框半透明白 `#29FFFFFF`、Accent 系 `#DA292A/#FF4747/#94161A`（原霓虹绿）、SecondaryAccent 紫→中性灰 `#5E5E60`、Grid 线换灰、RadiusSm/Md/Lg 4/6/8→**0**（切角承担形状）；FontFamilyPrimary/Mono 换嵌入字体 pack URI（Rajdhani / Share Tech Mono），新增 `FontFamilyDisplay`（Teko）；冻结画刷契约不变 |
+| Themes/ControlStyles.xaml | 模板改造 | 硬编码色字面量全部清零（#00FF00→#DA292A/#FFFFFF/#5E5E60 逐处定向、#262645 系→新灰阶）；形状换 45° 切角：CardBorder 对角双切 14、DialogBase 双切 14、ToolTip/ComboBox 弹层/TextBox/ContextMenu 切 6、SecondaryButton 切 8、ScrollBar 滑块/CheckBox 盒/开关切 4-6、TabNavItem 背景切 6；PrimaryButton 换平行四边形（skew ±12°+白字）；ToggleSwitch ON=红轨白滑块、CheckBox ON=红框红勾；ComboBox 弹层边框/展开态由 AccentBrush 改 BorderFocus（红纪律）；TitleBarCloseButton 的 Windows 红 #E81123 保留 |
+| Themes/ApexStyle.xaml | 新增 | ApexPage 页级字典（自包含 token/氛围层五件套/平行四边形 Tab 样式/二级 Tab 样式/目录数据模板 ApexGroupTpl+ApexOptionRowTpl+五控件模板）；由 ApexPage 合并，页内 StaticResource 就近命中实现三通道区零改动换皮 |
+| Helpers/ApexClip.cs | 新增 | 附加属性 45° 切角裁剪（WPF 无 clip-path 的等价实现）：CornerCut（右下单切）/TopLeftCut（左上）+ SizeChanged 重建冻结 PathGeometry，面板/控件/芯片四档复用 |
+| Assets/Fonts/ | 新增 | Teko/Rajdhani（各 Regular+Bold）+ ShareTechMono 五枚 TTF（OFL 许可随附），`Assets\**` Resource 通配自动嵌入；pack URI `#Teko/#Rajdhani/#Share Tech Mono` 与内部名逐字核对 |
+| Catalog/ApexSettingsCatalog.json | 新增 | 爬取目录（5 Tab/20 分组/156 选项）增补层级化稳定 id 后以 EmbeddedResource+LogicalName 嵌入（csproj +1 条） |
+| Views/GamePages/ApexPage.xaml | 重构头部 | 页头换红章（S31）+双语标题+目录摘要+CONFIG KEYS 开关；分组 Tab 换平行四边形双语（沿用 SelectSectionCommand/SelectedSectionIndex 机制）；根 Grid 加氛围层（vignette/红角/斜光带/扫描线，IsHitTestVisible=False）；分组 2 尾部新增目录预演卡（五个二级 Tab + `CurrentTab.Groups` ItemsControl） |
+| ViewModels/ApexConfigViewModel.cs | +预演区 | 注入 `IApexSettingsCatalog`：SubTabs/CurrentTab/SelectedSubSectionIndex（0..4 越界忽略）+ SelectSubSection/ToggleConfigKeys 命令；`_allMenuOptions` 平铺供 Save 统计预演改动数（Toast 追加 `Apex.Set.SkipToast`）与 Reset 清除 Touched |
+| ViewModels/ApexSettingsMenuVm.cs | 新增 | 目录 UI 包装树 ApexTabVm/ApexGroupVm/ApexOptionVm：下拉选中值/滑条值/开关态/预演 Touched 标记，初始值走字段赋值不触发钩子（不算用户改动） |
+| Localization/Strings*.resx ×3 | +186 键 | `Apex.Set.*`：5 Tab + 20 分组 + 156 选项名（zh/en）+ 5 个 UI 键（Subtitle/CatalogHint/ConfigKeys/OptionsCount/SkipToast）；键数 321→507；数据驱动文案经 LocalizedTextConverter 随语言切换刷新 |
+| App.xaml.cs | +注册 | `.AddSingleton<IApexSettingsCatalog>`（读 LogicalName 嵌入资源，缺失降级 `{}`）；VM 构造注入新参数 |
+
+### 影响范围
+- **范围升级**：原设计为 ApexPage 页级换肤（design/apex-style-migration-design.md），按用户要求升级为**全局主题替换**——DesignTokens 值直接换血，其余四页（Crosshair/Cs2/PcOptimize/MainWindow）经 token/BasedOn 链自动继承新画风；ApexStyle.xaml 保留为 ApexPage 专属附加层（平行四边形 Tab/目录模板/氛围层）
+- **行为**：三通道既有功能零改动（Save/Reset/预设令牌/备份历史/父子级联 Click 挂接点原样）；游戏内设置目录区为**预演暂存**语义——控件可交互但变更不写 settings.cfg，Save 时 Toast 提示跳过 N 项（P1 边界，convar 读写接入为 P2）
+- **设计决策**：① 全局换肤走 token 换值而非新键名（隐式样式 BasedOn 链零改动继承）② 圆角归零+切角=全局形状语言，ApexClip 附加属性统一四档尺寸 ③ 目录 JSON 用 EmbeddedResource+LogicalName（pack URI 需 WPF 依赖会污染 Application 层）④ 字体每族只嵌 Regular+Bold（RIBBI 命名保证 pack URI 族名稳定）
+- **坑点沉淀**：System.Text.Json 反射序列化**不支持 private 嵌套 DTO**（静默异常被降级 catch 吞掉导致 tabs=0）；目录 `defaultValue` 为混合类型（字符串+数字字面量）需 JsonElement 承接归一——见 Application/CHANGELOG 同日条目与 CLAUDE.md 坑点 11
+- **验证**：构建 0 错误；解析单测 5/20/156 全量通过；二级 Tab 切换/越界忽略/键位行拆分（前进→W）/滑条 0.2-20@5.0/预演 Touched 标记/一级 Tab 回归——控制台单测全绿；截图核对 CrosshairPage/ApexPage（平行四边形 Tab、红章、目录红饰条分组头）
+- **跨模块**：Core 新增 ApexSettingsCatalog 模型；Application 新增目录接口与服务；resx 三文件键集合同步 507/507/507
+
+---
+
 ## [2026-12-01] feat: Apex 设置页三分组 Tab 重构；顺带修复预设令牌匹配、Toast 退订与 MatPicmip 错位
 
 **类型**: feat

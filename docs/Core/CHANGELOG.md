@@ -5,6 +5,25 @@
 
 ---
 
+## [2026-12-02] feat: 新增 ApexSettingsCatalog 设置菜单目录模型
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Models/ApexOptionMapping.cs | 新增 | 选项↔convar 映射模型：`ApexConfigFile` 枚举（VideoConfig/Settings/Both/None）+ `ApexMappingValue`（菜单文本↔convar 值）+ `ApexOptionMappingDef`（file/convar/kind/values/confidence/note） |
+| Models/ApexSettingsCatalog.cs | 新增 | 纯数据模型：`ApexOptionType` 枚举（Dropdown/Slider/Toggle/Keybind/Button）+ `ApexKeybindRow`（标签+按键列表）+ `ApexOptionDef`（含 resx 键、取值、滑条 Min/Max/Step/Decimals/Percent、ConfigKey、Note、IsLocked、DefaultNumber 归一数值）+ `ApexGroupDef`/`ApexTabDef`/`ApexSettingsCatalog`；序列化在 Application 层（本层保持无依赖） |
+
+### 影响范围
+- **数据源**：Season 31 爬取目录（156 项），由 Application 层 `ApexSettingsCatalogService` 解析
+- **渲染语义**：目录区为预演暂存（P1 不写配置），见 design/apex-style-migration-design.md §5
+- **跨模块**: 无
+
+---
+
 ## [2026-11-09] feat: CustomStroke 扩展为多工具图元模型，新增 CustomShapeType 枚举
 
 **类型**: feat

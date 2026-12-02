@@ -20,7 +20,7 @@ src/
 │   ├── Interfaces/               # IConfigRepository+IAppStateRepository+IPresetRepository, ICrosshairRenderer, IHotkeyManager, IGameDetector（预留，暂无实现）
 │   └── Models/                   # CrosshairConfig, CustomStroke, EffectsConfig, Preset, AppPersistedState, HotkeyBinding,
 │                                 #   GameInfo, GameProfile, GameConfig, GameConfigStrategy,
-│                                 #   ApexVideoConfig, ApexSettingsConfig, ApexLaunchOptions
+│                                 #   ApexVideoConfig, ApexSettingsConfig, ApexLaunchOptions, ApexSettingsCatalog, ApexOptionMapping
 ├── CrosshairPro.Infrastructure/  # 基础层：Win32 P/Invoke、全局热键
 │   ├── Hotkey/                   # HotkeyManager (IHotkeyManager)
 │   └── Win32/                    # Win32Constants, Win32Methods
@@ -29,28 +29,28 @@ src/
 │   └── Crosshair/                # CrosshairRenderer（ICrosshairRenderer）
 ├── CrosshairPro.Application/     # 应用服务层：业务抽象、DI 注册
 │   ├── DI/                       # ServiceCollectionExtensions（AddCrosshairProServices）
-│   ├── Interfaces/               # IConfigurationService, IPresetService, IGameConfigService, IApexConfigService
-│   └── Services/                 # ConfigurationService, PresetService, GameConfigService, ApexConfigService
+│   ├── Interfaces/               # IConfigurationService, IPresetService, IGameConfigService, IApexConfigService, IApexSettingsCatalog, IApexOptionMappings
+│   └── Services/                 # ConfigurationService, PresetService, GameConfigService, ApexConfigService, ApexSettingsCatalogService, ApexOptionMappingsService, ApexSettingValueResolver, ApexQualityFileComposer
 └── CrosshairPro.App/             # 表现层：WPF UI
     ├── Localization/             # LocExtension, LocalizationProvider, Strings（resx 中英双语）
-    ├── Helpers/                  # ThemeHelper
+    ├── Helpers/                  # ThemeHelper, ApexClip
     ├── Controls/                 # DialogBase, ToastManager/ToastNotification, IconButton, TabNavItem, CrosshairPreview, SmoothScrollViewer, ScrollViewerBehavior, PageTemplateSelector
-    ├── Themes/                   # DesignTokens, ControlStyles, IconGeometries
-    ├── ViewModels/               # MainViewModel, CrosshairViewModel, GamesViewModel, ApexConfigViewModel, Cs2ConfigViewModel, PcOptimizeViewModel, ConfigItemWrapper
+    ├── Themes/                   # DesignTokens, ControlStyles, IconGeometries, ApexStyle（Apex 风格页级字典）
+    ├── ViewModels/               # MainViewModel, CrosshairViewModel, GamesViewModel, ApexConfigViewModel, Cs2ConfigViewModel, PcOptimizeViewModel, ConfigItemWrapper, ApexSettingsMenuVm
     └── Views/                    # OverlayWindow, CrosshairPage, BrushEditorDialog, GamesPage, GamePages/(ApexPage, Cs2Page, PcOptimizePage, GamePageSelector)
 ```
 
-（App 根目录另有 App.xaml(.cs)、MainWindow.xaml(.cs) 和 7 个值转换器）
+（App 根目录另有 App.xaml(.cs)、MainWindow.xaml(.cs) 和 7 个值转换器；Assets/Fonts 内嵌 Teko/Rajdhani/Share Tech Mono 字体，Catalog/ 内嵌 ApexSettingsCatalog.json + ApexOptionMappings.json）
 
 ## 模块索引
 
 | 层级 | 模块 | 描述 | 文件数 | 文档 |
 |------|------|------|--------|------|
-| 基础层 | Core | 核心模型、接口、枚举定义 | 21 | [README](docs/Core/README.md) |
+| 基础层 | Core | 核心模型、接口、枚举定义 | 23 | [README](docs/Core/README.md) |
 | 基础层 | Infrastructure | Win32 API 封装、热键管理 | 3 | [README](docs/Infrastructure/README.md) |
 | 数据层 | Services | 配置持久化、准心渲染实现 | 3 | [README](docs/Services/README.md) |
-| 应用层 | Application | 业务服务抽象、依赖注入 | 9 | [README](docs/Application/README.md) |
-| 表现层 | App | WPF 应用入口、UI 层 | 49 | [README](docs/App/README.md) |
+| 应用层 | Application | 业务服务抽象、依赖注入 | 15 | [README](docs/Application/README.md) |
+| 表现层 | App | WPF 应用入口、UI 层 | 52 | [README](docs/App/README.md) |
 | 配置层 | GameConfig | 游戏配置协议文档（无独立源码目录） | 16 | [README](docs/GameConfig/README.md) |
 
 文件数口径：代码模块 = `find src/CrosshairPro.{模块} -type f ( -name "*.cs" -o -name "*.xaml" ) ! -path "*/obj/*" ! -path "*/bin/*" | wc -l`；GameConfig = `.claude/docs/GameConfig` 下全部 .md 文件数。
@@ -118,6 +118,7 @@ csproj 物理引用比理想分层更宽（App 直接引用全部四层），见
 8. **CS2 配置写入时机**: 游戏运行时不得 patch video.txt/config.cfg（会冲突），仅在未运行时写入，见 [docs/GameConfig/CS2/pitfalls.md](docs/GameConfig/CS2/pitfalls.md)
 9. **配置文件编码**: 游戏配置文件需 UTF-8 无 BOM，否则可能被游戏拒绝解析
 10. **VAC 边界**: 不写入任何受 VAC 监控的命令，仅 patch 白名单字段，见 [docs/GameConfig/CS2/pitfalls.md](docs/GameConfig/CS2/pitfalls.md)
+11. **System.Text.Json 嵌入 JSON 解析**: 反射序列化不支持 private 嵌套 DTO（异常被降级 catch 吞掉，症状为集合空）；混合类型字段（如目录 defaultValue 字符串/数字并存）用 JsonElement 承接归一，见 Application/CHANGELOG 2026-12-02
 
 ## 模块变更日志
 
@@ -137,4 +138,4 @@ csproj 物理引用比理想分层更宽（App 直接引用全部四层），见
 | GameConfig | [README](docs/GameConfig/README.md) |
 | GameConfig/Apex | [README](docs/GameConfig/Apex/README.md) · [videoconfig](docs/GameConfig/Apex/videoconfig.md) · [settings](docs/GameConfig/Apex/settings.md) · [launch-options](docs/GameConfig/Apex/launch-options.md) · [data-model](docs/GameConfig/Apex/data-model.md) · [pitfalls](docs/GameConfig/Apex/pitfalls.md) · [CHANGELOG](docs/GameConfig/Apex/CHANGELOG.md) |
 | GameConfig/CS2 | [README](docs/GameConfig/CS2/README.md) · [video](docs/GameConfig/CS2/video.md) · [config](docs/GameConfig/CS2/config.md) · [launch-options](docs/GameConfig/CS2/launch-options.md) · [integration](docs/GameConfig/CS2/integration.md) · [data-model](docs/GameConfig/CS2/data-model.md) · [pitfalls](docs/GameConfig/CS2/pitfalls.md) · [CHANGELOG](docs/GameConfig/CS2/CHANGELOG.md) |
-| design | [tab-navigation-design](docs/design/tab-navigation-design.md) · [games-tab-overflow-design](docs/design/games-tab-overflow-design.md) · [pc-optimize-design](docs/design/pc-optimize-design.md) · [apex-settings-tabs-design](docs/design/apex-settings-tabs-design.md) |
+| design | [tab-navigation-design](docs/design/tab-navigation-design.md) · [games-tab-overflow-design](docs/design/games-tab-overflow-design.md) · [pc-optimize-design](docs/design/pc-optimize-design.md) · [apex-settings-tabs-design](docs/design/apex-settings-tabs-design.md) · [apex-style-migration-design](docs/design/apex-style-migration-design.md) · [thefinals-style-design](docs/design/thefinals-style-design.md) |

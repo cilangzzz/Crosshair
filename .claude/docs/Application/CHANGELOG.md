@@ -5,6 +5,44 @@
 
 ---
 
+## [2026-12-02] feat: 选项↔convar 映射服务 + 取值解析器 + 带注释画质文件生成器
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Services/ApexOptionMappingsService.cs | 新增 | 解析嵌入映射 JSON（156 项）：file 归一（videoconfig/settings/both/none）、values 编码表、LastError 诊断；DTO public（坑点 11） |
+| Services/ApexSettingValueResolver.cs | 新增 | convar→模型属性反射解析（Pascal 化 + IgnoreCase + 别名 m_nRefreshRate/m_nResolutionScale；属性缓存）；ReadNumber/ReadText（整数字面量去 .0 后缀） |
+| Services/ApexQualityFileComposer.cs | 新增 | 生成器：上 videoconfig 段（KeyValues）+ 下 settings 段，分组横幅保留目录归属（zh 名经 localize 委托取 resx，App 层传入避免 WPF 依赖），composite 伴生键拆行、未建模项注释占位、low 置信度标注 |
+
+### 影响范围
+- **映射口径**：见 App/CHANGELOG 同日条目；29 项 none 保留候选 convar 供真机验证
+- **层界**：三服务均纯逻辑（无 WPF 依赖），注册在 App.xaml.cs（资源在 App 程序集）
+
+---
+
+## [2026-12-02] feat: 新增 IApexSettingsCatalog 设置目录服务（解析爬取 JSON）
+
+**类型**: feat
+**提交**: 未提交（工作区）
+**风险**: LOW
+
+### 变更文件
+| 文件 | 变更 | 说明 |
+|------|------|------|
+| Interfaces/IApexSettingsCatalog.cs | 新增 | 只读目录快照接口（`Catalog` 属性），App 侧 DI 注册（嵌入资源读取留在 App 层，避免 pack URI 把 WPF 依赖拖进本层） |
+| Services/ApexSettingsCatalogService.cs | 新增 | JSON→Core 模型解析：type 归一化、滑条 range/default 解析（与网页原型 parseRange 同口径：无 range 时演示区间 0~默认×3）、键位行拆分（"标签 键1/键2"末空格切分）、锁定项识别（备注含「PC 无法关闭」）、解析异常降级空目录并暴露 `LastError` 诊断 |
+| DI/ServiceCollectionExtensions.cs | 未改动 | 目录服务在 App.xaml.cs 注册（资源在 App 程序集） |
+
+### 坑点（重要）
+1. **System.Text.Json 反射序列化不支持 private 嵌套 DTO**：DTO 声明为 private nested class 时 Deserialize 抛 JsonException 且被降级 catch 吞掉（症状：Tabs=0 无任何报错）——DTO 必须 public
+2. **目录 defaultValue 为混合类型**：多数为字符串（"关闭 (Off)"）但数值型选项是 JSON 数字字面量（5.0/4/3）——DTO 用 `JsonElement?` 承接并经 NormalizeScalar 归一（数字取 GetRawText 保原始精度）
+
+---
+
 ## [2026-10-14] feat: LoadAllPresetsAsync 用户预设按创建时间降序
 
 **类型**: feat
