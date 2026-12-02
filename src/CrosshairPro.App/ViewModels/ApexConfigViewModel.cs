@@ -129,6 +129,9 @@ public partial class ApexConfigViewModel : ObservableObject
     /// <summary>外部选项（菜单外 convar）平铺行集合——画质设置「外部」表单数据源</summary>
     public IReadOnlyList<ApexOptionVm> ExternalOptions { get; }
 
+    /// <summary>视频菜单中模型未建模的补充项（configKey 不与实况读写行重叠）——画质「游戏内」表单的菜单补充组</summary>
+    public IReadOnlyList<ApexOptionVm> VideoMenuExtra { get; }
+
     /// <summary>游戏内预演当前 Tab 渲染源</summary>
     [ObservableProperty]
     private ApexTabVm? _gameCurrentTab;
@@ -137,9 +140,21 @@ public partial class ApexConfigViewModel : ObservableObject
     [ObservableProperty]
     private int _selectedGameSubIndex = 0;
 
+    /// <summary>画质预演二级 Tab 索引：0=游戏内（菜单项实况读写）1=游戏外（菜单外 convars）</summary>
+    [ObservableProperty]
+    private int _selectedQualitySubIndex = 0;
+
     /// <summary>目录区 configKey 标注显隐（页头 CONFIG KEYS 按钮切换）</summary>
     [ObservableProperty]
     private bool _showConfigKeys = false;
+
+    /// <summary>画质「载入当前配置」的页面内提示语（随载入实时更新）</summary>
+    [ObservableProperty]
+    private string _qualityLoadStatus = string.Empty;
+
+    /// <summary>游戏内「载入当前配置」的页面内提示语</summary>
+    [ObservableProperty]
+    private string _gameLoadStatus = string.Empty;
 
     /// <summary>全部预演选项平铺（Save 统计跳过数 / Reset 清除标记用）</summary>
     private readonly List<ApexOptionVm> _allMenuOptions = new();
@@ -204,6 +219,17 @@ public partial class ApexConfigViewModel : ObservableObject
         GameTabs = new ObservableCollection<ApexTabVm>(SubTabs.Where(t => t.Id is not ("Video" or "VideoExternal")));
         ExternalOptions = SubTabs.Where(t => t.Id == "VideoExternal")
             .SelectMany(t => t.Groups).SelectMany(g => g.Options).ToList();
+        var realKeys = new HashSet<string>(StringComparer.Ordinal)
+        {
+            "setting.gamma", "setting.mat_picmip", "setting.mat_forceaniso", "setting.shadow_enable",
+            "setting.csm_enabled", "setting.particle_cpu_level", "setting.ssao_quality",
+            "setting.volumetric_lighting", "setting.volumetric_fog", "setting.mat_vsync_mode",
+            "setting.mat_antialias_mode", "setting.dvs_enable", "setting.cl_gib_allow"
+        };
+        VideoMenuExtra = SubTabs.Where(t => t.Id == "Video")
+            .SelectMany(t => t.Groups).SelectMany(g => g.Options)
+            .Where(o => o.Def.ConfigKey is null || !realKeys.Contains(o.Def.ConfigKey))
+            .ToList();
         _allMenuOptions.AddRange(SubTabs.SelectMany(t => t.Groups).SelectMany(g => g.Options));
         var optionCount = _allMenuOptions.Count;
         var tabCount = SubTabs.Count(t => t.Id != "VideoExternal");
@@ -486,15 +512,78 @@ public partial class ApexConfigViewModel : ObservableObject
         }
     }
 
+    /// <summary>画质预演 Tab 切换：0=游戏内（菜单项实况读写）1=游戏外（菜单外 convars，越界忽略）</summary>
+    [RelayCommand]
+    private void SelectQualitySub(string? parameter)
+    {
+        if (int.TryParse(parameter, out var index) && index >= 0 && index < 2)
+        {
+            SelectedQualitySubIndex = index;
+        }
+    }
+
     [RelayCommand]
     private void ToggleConfigKeys() => ShowConfigKeys = !ShowConfigKeys;
 
-    /// <summary>手动载入当前游戏配置到目录预演区（画质设置「载入当前配置」按钮）</summary>
+    /// <summary>从游戏配置文件重新载入当前配置（画质设置「载入当前配置」按钮）：
+    /// 重新读取 videoconfig.txt / settings.cfg → 刷新实况读写行 → 回填目录预演区 → 弹窗提示</summary>
     [RelayCommand]
-    private void LoadCurrentConfig()
+    private async Task LoadQualityConfig()
     {
-        ApplyLiveValues();
-        ShowToast(LocalizationProvider.Get("Toast.LiveValuesLoaded"));
+        if (!IsApexInstalled)
+        {
+            ShowToast(LocalizationProvider.Get("Toast.ApexNotInstalled"));
+            return;
+        }
+
+        try
+        {
+            VideoConfig = await _apexService.LoadVideoConfigAsync();
+            SettingsConfig = await _apexService.LoadSettingsConfigAsync();
+            var applied = ApplyLiveValues();
+            var msg = LocalizationProvider.GetFormatted("Toast.LiveValuesLoaded", applied)
+                + $"（{DateTime.Now:HH:mm:ss}）";
+            QualityLoadStatus = msg;
+            System.Windows.MessageBox.Show(msg, LocalizationProvider.Get("Apex.LoadCurrentConfig"),
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            System.Windows.MessageBox.Show(
+                LocalizationProvider.GetFormatted("Toast.SaveFailed", ex.Message),
+                LocalizationProvider.Get("Apex.LoadCurrentConfig"),
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    /// <summary>从游戏配置文件重新载入当前配置（游戏内设置「载入当前配置」按钮，独立入口）</summary>
+    [RelayCommand]
+    private async Task LoadGameConfig()
+    {
+        if (!IsApexInstalled)
+        {
+            ShowToast(LocalizationProvider.Get("Toast.ApexNotInstalled"));
+            return;
+        }
+
+        try
+        {
+            VideoConfig = await _apexService.LoadVideoConfigAsync();
+            SettingsConfig = await _apexService.LoadSettingsConfigAsync();
+            var applied = ApplyLiveValues();
+            var msg = LocalizationProvider.GetFormatted("Toast.LiveValuesLoaded", applied)
+                + $"（{DateTime.Now:HH:mm:ss}）";
+            GameLoadStatus = msg;
+            System.Windows.MessageBox.Show(msg, LocalizationProvider.Get("Apex.LoadCurrentConfig"),
+                MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+        catch (Exception ex)
+        {
+            System.Windows.MessageBox.Show(
+                LocalizationProvider.GetFormatted("Toast.SaveFailed", ex.Message),
+                LocalizationProvider.Get("Apex.LoadCurrentConfig"),
+                MessageBoxButton.OK, MessageBoxImage.Error);
+        }
     }
 
     // ═══════════════════════════════════════════════════════════
@@ -504,10 +593,11 @@ public partial class ApexConfigViewModel : ObservableObject
     /// <summary>
     /// 把当前实时模型（videoconfig.txt/settings.cfg 载入值 + 用户改动）经映射表回填到目录预演区：
     /// 滑条直填（FOV 做 convar↔菜单刻度换算）、开关/下拉经编码表反查菜单文本；载入不算用户改动。
-    /// 组合键（composite）与未建模 convar 保持目录默认。
+    /// 组合键（composite）与未建模 convar 保持目录默认。返回实际回填的选项数。
     /// </summary>
-    private void ApplyLiveValues()
+    private int ApplyLiveValues()
     {
+        var applied = 0;
         foreach (var opt in _allMenuOptions)
         {
             var map = _mappingsService.Find(opt.Def.Id);
@@ -529,7 +619,7 @@ public partial class ApexConfigViewModel : ObservableObject
                 continue; // 模型未建模该 convar
             }
 
-            if (opt.Type == ApexOptionType.Slider)
+            applied++;            if (opt.Type == ApexOptionType.Slider)
             {
                 var v = num.Value;
                 if (opt.Def.Id.EndsWith(".cl_fovScale") && v >= 1.0 && v <= 1.5)
@@ -565,6 +655,7 @@ public partial class ApexConfigViewModel : ObservableObject
         {
             o.ResetTouched();
         }
+        return applied;
     }
 
     /// <summary>

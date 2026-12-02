@@ -1693,7 +1693,7 @@
     <value>载入当前配置</value>
   </data>
   <data name="Toast.LiveValuesLoaded" xml:space="preserve">
-    <value>已载入当前游戏配置到预演区</value>
+    <value>已载入当前游戏配置，{0} 项预演值已更新</value>
   </data>
   <data name="Apex.Set.Video.ExternalConvars.shadow_maxdynamic.Name" xml:space="preserve">
     <value>外部：最大动态阴影数</value>
@@ -1724,5 +1724,68 @@
   </data>
   <data name="Apex.Set.GameCatalog" xml:space="preserve">
     <value>游戏菜单目录（预演）</value>
+  </data>
+  <data name="Apex.QualityInGame" xml:space="preserve">
+    <value>游戏内（菜单项）</value>
+  </data>
+  <data name="Apex.QualityExternal" xml:space="preserve">
+    <value>游戏外（菜单外 convars）</value>
+  </data>
+  <data name="Apex.Set.ExtraHint" xml:space="preserve">
+    <value>以下为游戏菜单中存在、但本工具尚未建模读写的选项（仅预览，不写入配置）</value>
+  </data>
+  <data name="Apex.Set.ExternalHint" xml:space="preserve">
+    <value>游戏菜单中不可调整、仅存在于 videoconfig.txt 的外部 convar（值随「载入当前配置」回填）</value>
+  </data>
+  <data name="Apex.Set.Group.Video.ExternalSettingsConvars" xml:space="preserve">
+    <value>外部：settings.cfg</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.mat_mip_linear.Name" xml:space="preserve">
+    <value>外部：纹理过滤模式</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.new_shadow_settings.Name" xml:space="preserve">
+    <value>外部：新阴影设置标记</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.gfx_amdUseLowLatency.Name" xml:space="preserve">
+    <value>外部：AMD 低延迟模式</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.lookspring.Name" xml:space="preserve">
+    <value>外部：自动回正</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.lookstrafe.Name" xml:space="preserve">
+    <value>外部：平视转向</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.miles_channels.Name" xml:space="preserve">
+    <value>外部：音频通道数</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_specaccelerate.Name" xml:space="preserve">
+    <value>外部：观战加速</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_specnoclip.Name" xml:space="preserve">
+    <value>外部：观战穿墙</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_specspeed.Name" xml:space="preserve">
+    <value>外部：观战速度</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_voiceenable.Name" xml:space="preserve">
+    <value>外部：语音启用</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.voice_modenable.Name" xml:space="preserve">
+    <value>外部：语音调制</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.voice_scale.Name" xml:space="preserve">
+    <value>外部：语音音量缩放</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.voice_vox.Name" xml:space="preserve">
+    <value>外部：声控传输 (VOX)</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.cc_linger_time.Name" xml:space="preserve">
+    <value>外部：字幕停留时间</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.cc_predisplay_time.Name" xml:space="preserve">
+    <value>外部：字幕预显示时间</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.func_break_max_pieces.Name" xml:space="preserve">
+    <value>外部：破碎碎片上限</value>
   </data>
 </root>

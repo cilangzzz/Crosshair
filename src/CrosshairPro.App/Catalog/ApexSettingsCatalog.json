@@ -2416,6 +2416,216 @@
        "range": null,
        "configKey": "setting.cl_ragdoll_self_collision",
        "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.mat_mip_linear",
+       "name": "外部：纹理过滤模式",
+       "nameEn": "Texture Filtering Mode",
+       "type": "toggle",
+       "values": [
+        "双线性 (Bilinear)",
+        "三线性 (Trilinear)"
+       ],
+       "defaultValue": "三线性 (Trilinear)",
+       "range": null,
+       "configKey": "mat_mip_linear",
+       "note": "①forceaniso 为双线性时本键=0，三线性及以上=1（压缩包 CFG 注释口径）"
+      },
+      {
+       "id": "Video.ExternalConvars.new_shadow_settings",
+       "name": "外部：新阴影设置标记",
+       "nameEn": "New Shadow Settings",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "new_shadow_settings",
+       "note": "引擎阴影管线标记；社区 CFG 常随阴影档位一并置 0"
+      }
+     ]
+    },
+    {
+     "id": "Video.ExternalSettingsConvars",
+     "group": "外部：settings.cfg",
+     "groupEn": "External (settings.cfg convars)",
+     "options": [
+      {
+       "id": "Video.ExternalSettingsConvars.gfx_amdUseLowLatency",
+       "name": "外部：AMD 低延迟模式",
+       "nameEn": "AMD Low Latency Mode",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "gfx_amdUseLowLatency",
+       "note": "AMD Anti-Lag 联动开关"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.lookspring",
+       "name": "外部：自动回正",
+       "nameEn": "Auto Centering",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "lookspring",
+       "note": "Quake 时代遗留的视角自动回正"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.lookstrafe",
+       "name": "外部：平视转向",
+       "nameEn": "Strafe Steering",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "lookstrafe",
+       "note": "Quake 时代遗留的平移转向"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.miles_channels",
+       "name": "外部：音频通道数",
+       "nameEn": "Audio Channels",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "0",
+       "range": "0-8",
+       "configKey": "miles_channels",
+       "note": "Miles 音频系统通道配置"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.sv_specaccelerate",
+       "name": "外部：观战加速",
+       "nameEn": "Spectator Accelerate",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "1000",
+       "range": "0-2000",
+       "configKey": "sv_specaccelerate",
+       "note": "观战者视角加速参数"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.sv_specnoclip",
+       "name": "外部：观战穿墙",
+       "nameEn": "Spectator No-Clip",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "sv_specnoclip",
+       "note": "观战者穿墙开关"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.sv_specspeed",
+       "name": "外部：观战速度",
+       "nameEn": "Spectator Speed",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "5",
+       "range": "0-20",
+       "configKey": "sv_specspeed",
+       "note": "观战者移动速度"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.sv_voiceenable",
+       "name": "外部：语音启用",
+       "nameEn": "Voice Chat Enable",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "sv_voiceenable",
+       "note": "语音聊天总开关"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.voice_modenable",
+       "name": "外部：语音调制",
+       "nameEn": "Voice Modulation",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "voice_modenable",
+       "note": "语音调制启用"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.voice_scale",
+       "name": "外部：语音音量缩放",
+       "nameEn": "Voice Scale",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "1",
+       "range": "0-1",
+       "configKey": "voice_scale",
+       "note": "语音音量缩放系数"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.voice_vox",
+       "name": "外部：声控传输 (VOX)",
+       "nameEn": "Voice Activation (VOX)",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "voice_vox",
+       "note": "声音激活传输"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.cc_linger_time",
+       "name": "外部：字幕停留时间",
+       "nameEn": "Subtitle Linger Time",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "1",
+       "range": "0-5",
+       "configKey": "cc_linger_time",
+       "note": "字幕消失前停留秒数"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.cc_predisplay_time",
+       "name": "外部：字幕预显示时间",
+       "nameEn": "Subtitle Pre-Display Time",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "0.25",
+       "range": "0-1",
+       "configKey": "cc_predisplay_time",
+       "note": "字幕提前显示秒数"
+      },
+      {
+       "id": "Video.ExternalSettingsConvars.func_break_max_pieces",
+       "name": "外部：破碎碎片上限",
+       "nameEn": "Break Max Pieces",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "15",
+       "range": "0-30",
+       "configKey": "func_break_max_pieces",
+       "note": "可破碎物体产生的碎片上限"
       }
      ]
     }

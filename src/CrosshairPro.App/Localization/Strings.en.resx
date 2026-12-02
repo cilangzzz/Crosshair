@@ -1667,7 +1667,7 @@
     <value>Load Current Config</value>
   </data>
   <data name="Toast.LiveValuesLoaded" xml:space="preserve">
-    <value>Current game configuration loaded into preview</value>
+    <value>Current game config loaded — {0} preview values updated</value>
   </data>
   <data name="Apex.Set.Video.ExternalConvars.shadow_maxdynamic.Name" xml:space="preserve">
     <value>Max Dynamic Shadows</value>
@@ -1698,5 +1698,68 @@
   </data>
   <data name="Apex.Set.GameCatalog" xml:space="preserve">
     <value>In-game menu catalog (preview)</value>
+  </data>
+  <data name="Apex.QualityInGame" xml:space="preserve">
+    <value>In-game (menu options)</value>
+  </data>
+  <data name="Apex.QualityExternal" xml:space="preserve">
+    <value>External (menu-hidden convars)</value>
+  </data>
+  <data name="Apex.Set.ExtraHint" xml:space="preserve">
+    <value>Options present in the game menu but not yet modeled for read/write (preview only, not written to config)</value>
+  </data>
+  <data name="Apex.Set.ExternalHint" xml:space="preserve">
+    <value>Menu-hidden convars that only exist in videoconfig.txt (values load via Load Current Config)</value>
+  </data>
+  <data name="Apex.Set.Group.Video.ExternalSettingsConvars" xml:space="preserve">
+    <value>External (settings.cfg convars)</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.mat_mip_linear.Name" xml:space="preserve">
+    <value>Texture Filtering Mode</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.new_shadow_settings.Name" xml:space="preserve">
+    <value>New Shadow Settings</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.gfx_amdUseLowLatency.Name" xml:space="preserve">
+    <value>AMD Low Latency Mode</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.lookspring.Name" xml:space="preserve">
+    <value>Auto Centering</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.lookstrafe.Name" xml:space="preserve">
+    <value>Strafe Steering</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.miles_channels.Name" xml:space="preserve">
+    <value>Audio Channels</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_specaccelerate.Name" xml:space="preserve">
+    <value>Spectator Accelerate</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_specnoclip.Name" xml:space="preserve">
+    <value>Spectator No-Clip</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_specspeed.Name" xml:space="preserve">
+    <value>Spectator Speed</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.sv_voiceenable.Name" xml:space="preserve">
+    <value>Voice Chat Enable</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.voice_modenable.Name" xml:space="preserve">
+    <value>Voice Modulation</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.voice_scale.Name" xml:space="preserve">
+    <value>Voice Scale</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.voice_vox.Name" xml:space="preserve">
+    <value>Voice Activation (VOX)</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.cc_linger_time.Name" xml:space="preserve">
+    <value>Subtitle Linger Time</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.cc_predisplay_time.Name" xml:space="preserve">
+    <value>Subtitle Pre-Display Time</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalSettingsConvars.func_break_max_pieces.Name" xml:space="preserve">
+    <value>Break Max Pieces</value>
   </data>
 </root>

@@ -2646,6 +2646,231 @@
    ],
    "confidence": "medium",
    "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.mat_mip_linear",
+   "file": "videoconfig",
+   "convar": "setting.mat_mip_linear",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "双线性 (Bilinear)",
+     "value": "0"
+    },
+    {
+     "menu": "三线性 (Trilinear)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalConvars.new_shadow_settings",
+   "file": "videoconfig",
+   "convar": "setting.new_shadow_settings",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.gfx_amdUseLowLatency",
+   "file": "settings",
+   "convar": "gfx_amdUseLowLatency",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.lookspring",
+   "file": "settings",
+   "convar": "lookspring",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.lookstrafe",
+   "file": "settings",
+   "convar": "lookstrafe",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.miles_channels",
+   "file": "settings",
+   "convar": "miles_channels",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.sv_specaccelerate",
+   "file": "settings",
+   "convar": "sv_specaccelerate",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.sv_specnoclip",
+   "file": "settings",
+   "convar": "sv_specnoclip",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.sv_specspeed",
+   "file": "settings",
+   "convar": "sv_specspeed",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.sv_voiceenable",
+   "file": "settings",
+   "convar": "sv_voiceenable",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.voice_modenable",
+   "file": "settings",
+   "convar": "voice_modenable",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.voice_scale",
+   "file": "settings",
+   "convar": "voice_scale",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.voice_vox",
+   "file": "settings",
+   "convar": "voice_vox",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.cc_linger_time",
+   "file": "settings",
+   "convar": "cc_linger_time",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.cc_predisplay_time",
+   "file": "settings",
+   "convar": "cc_predisplay_time",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
+  },
+  {
+   "id": "Video.ExternalSettingsConvars.func_break_max_pieces",
+   "file": "settings",
+   "convar": "func_break_max_pieces",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "外部 convar（菜单外直写）；编码与默认值来自压缩包 CFG 注释/项目 settings.md 口径"
   }
  ]
 }

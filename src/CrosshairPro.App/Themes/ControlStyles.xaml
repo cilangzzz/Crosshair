@@ -41,8 +41,9 @@
     </DrawingBrush>
 
     <!-- ── 大表单行构件（全局）：分割线 + 悬浮；斜线纹理面板画刷 ── -->
-    <SolidColorBrush po:Freeze="True" x:Key="RowLineBrush" Color="#0DFFFFFF"/>
-    <SolidColorBrush po:Freeze="True" x:Key="HoverWashBrush" Color="#0DFFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="RowLineBrush" Color="#1FFFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="HoverWashBrush" Color="#14FFFFFF"/>
+    <Pen po:Freeze="True" x:Key="DiagonalLinePen" Thickness="1.4" Brush="#07FFFFFF"/>
     <DrawingBrush po:Freeze="True" x:Key="PanelTextureBrush" Viewport="0,0,6,6" TileMode="Tile"
                   Viewbox="0,0,6,6" ViewboxUnits="Absolute" ViewportUnits="Absolute">
         <DrawingBrush.Drawing>
@@ -52,7 +53,6 @@
             </DrawingGroup>
         </DrawingBrush.Drawing>
     </DrawingBrush>
-    <Pen po:Freeze="True" x:Key="DiagonalLinePen" Thickness="1.1" Brush="#04FFFFFF"/>
     <Style x:Key="ApexFormRow" TargetType="Border">
         <Setter Property="MinHeight" Value="42"/>
         <Setter Property="Padding" Value="12,5"/>

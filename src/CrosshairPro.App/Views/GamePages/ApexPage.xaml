@@ -9,17 +9,6 @@
       mc:Ignorable="d"
       d:DesignHeight="900" d:DesignWidth="800">
 
-    <!--
-      Apex 风格页（炭黑三层 + Apex 红电压 + 45° 斜切；视觉基线 docs/design/apex-style-migration-design.md）。
-      全部视觉 token/控件换肤/二级 Tab/目录模板在 Themes/ApexStyle.xaml（仅本页合并，全局霓虹绿不受影响）。
-
-      行排版规格：
-      - 既有三通道卡片沿用原页头注释约定（开关行 */Auto、下拉行 160、滑杆行 */160/64），样式经页级字典换皮
-      - 游戏内设置二级 Tab：0=游戏 1=鼠标·键盘 2=控制器 3=视频 4=音频（SelectedSubSectionIndex 驱动）
-      - 目录预演区为数据驱动渲染（ApexGroupTpl/ApexOptionRowTpl 按选项 Type 换模板），变更不写 settings.cfg
-      - 页内分组 Tab（0=启动项设置 / 1=画质设置 / 2=游戏内设置）：SelectedSectionIndex + SelectSectionCommand，
-        内容区 Visibility 切换（保留各分组滚动位置与输入中间态）
-    -->
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -36,12 +25,10 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- 氛围层：右上红角 / 115° 斜光带 / 扫描线（不参与命中，对应 OverlayWindow 鼠标穿透同款思路） -->
         <Border Grid.RowSpan="4" Background="{StaticResource Apex.AtmoRedBrush}" IsHitTestVisible="False"/>
         <Border Grid.RowSpan="4" Background="{StaticResource Apex.AtmoSweepBrush}" IsHitTestVisible="False"/>
         <Border Grid.RowSpan="4" Background="{StaticResource Apex.ScanLinesBrush}" IsHitTestVisible="False"/>
 
-        <!-- 页头：红章 + 双语标题 + 目录摘要 + CONFIG KEYS -->
         <Grid Grid.Row="0" Margin="0,0,0,16">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto"/>
@@ -49,12 +36,9 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Width="36" Height="36" Background="{StaticResource Apex.AccentStampBrush}"
-                    VerticalAlignment="Center" apex:ApexClip.CornerCut="{StaticResource Apex.CutBtn}">
-                <TextBlock Text="S31" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="14" FontWeight="Bold"
-                           Foreground="{StaticResource Apex.TextStrongBrush}"
-                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
-            </Border>
+            <Image Grid.Column="0" Source="pack://application:,,,/CrosshairPro;component/Assets/Logos/predator-rank-icon.png"
+                   Height="40" RenderOptions.BitmapScalingMode="HighQuality"
+                   VerticalAlignment="Center"/>
             <StackPanel Grid.Column="1" Orientation="Vertical" Margin="14,0,0,0" VerticalAlignment="Center">
                 <TextBlock Text="{loc:Loc Key=Apex.Title}" FontSize="{StaticResource Apex.FsPageTitle}" FontWeight="Bold"
                            Foreground="{StaticResource Apex.TextStrongBrush}"/>
@@ -72,7 +56,6 @@
             </StackPanel>
         </Grid>
 
-        <!-- 分组 Tab（平行四边形 + 双语文案；选中态由 SelectedSectionIndex 经派生样式驱动） -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
             <Button Command="{Binding SelectSectionCommand}" CommandParameter="0"
                     Style="{StaticResource ApexSectionTabLaunch}">
@@ -100,762 +83,971 @@
             </Button>
         </StackPanel>
 
-        <!-- 配置内容（三分组重叠，Visibility 切换） -->
         <Grid Grid.Row="2">
 
-            <!-- ══════════ 分组 0：启动项设置（launch_options.txt 通道 · 单一大表单，Tab 即分组标识） ══════════ -->
-        <Grid>
-            <Grid.Style>
-                <Style TargetType="Grid">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="0">
-                            <Setter Property="Visibility" Value="Visible"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Grid.Style>
-            <controls:SmoothScrollViewer Style="{StaticResource SmoothScrollViewer}">
-                <StackPanel>
-                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
-                        <StackPanel>
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="0">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <controls:SmoothScrollViewer Style="{StaticResource SmoothScrollViewer}">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                            <StackPanel>
 
-<Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.LaunchOptions}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="LAUNCH OPTIONS" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border>
-                            <TextBlock Text="{loc:Loc Key=Apex.LaunchOptionsDesc}"
-                                       Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,6,12,4" TextWrapping="Wrap"/>
-<Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Preset}" VerticalAlignment="Center"/>
-                                    <ComboBox Grid.Column="1" Width="160"
-                                              ItemsSource="{Binding LaunchOptionPresets}"
-                                              SelectedIndex="{Binding SelectedLaunchPresetIndex, Mode=TwoWay}"
-                                              Style="{StaticResource CustomComboBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<StackPanel>
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.LaunchOptions}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="LAUNCH OPTIONS" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="{loc:Loc Key=Apex.LaunchOptionsDesc}"
+                                           Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,6,12,4" TextWrapping="Wrap"/>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Preset}" VerticalAlignment="Center"/>
+                                        <ComboBox Grid.Column="1" Width="160"
+                                                  ItemsSource="{Binding LaunchOptionPresets}"
+                                                  SelectedIndex="{Binding SelectedLaunchPresetIndex, Mode=TwoWay}"
+                                                  Style="{StaticResource CustomComboBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
                                     <TextBox Text="{Binding LaunchOptions, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                              LostFocus="OnLaunchOptionsBoxLostFocus"
                                              Style="{StaticResource CustomTextBox}"
                                              AcceptsReturn="True" Height="60" TextWrapping="Wrap"
                                              VerticalScrollBarVisibility="Auto"
-                                             FontFamily="{StaticResource FontFamilyMono}" FontSize="12"
+                                             FontFamily="{StaticResource Apex.FontMono}" FontSize="12"
                                              IsReadOnly="{Binding UseCustomLaunchOptions}"/>
-                                </StackPanel>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.Performance}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="PERFORMANCE" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.HighPriority}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.High, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Threads}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Threads, Mode=TwoWay}"
-                                            Minimum="0" Maximum="16"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Threads, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.RefreshRate}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Freq, Mode=TwoWay}"
-                                            Minimum="0" Maximum="500"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Freq, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.SkipIntro}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Novid, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.DisableJoystick}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Nojoy, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.Window}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="WINDOW" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.WindowedMode}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Windowed, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.BorderlessWindow}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Noborder, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.WindowWidth}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Width, Mode=TwoWay}"
-                                            Minimum="0" Maximum="3840"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Width, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.WindowHeight}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Height, Mode=TwoWay}"
-                                            Minimum="0" Maximum="2160"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Height, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.LetterboxAspect}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.MatLetterboxAspectMin, Mode=TwoWay}"
-                                            Minimum="0" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.MatLetterboxAspectMin, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.GameParams}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="GAME PARAMETERS" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.FieldOfView}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.ClFovScale, Mode=TwoWay}"
-                                            Minimum="0" Maximum="3.0" SmallChange="0.05" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.ClFovScale, StringFormat={}{0:F2}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MaxFPS}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.FpsMax, Mode=TwoWay}"
-                                            Minimum="0" Maximum="600"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.FpsMax, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.ShowFPS}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1"
-                                              IsChecked="{Binding CustomLaunchOptions.ClShowfps, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.ShowPosition}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.ClShowpos, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.Network}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="NETWORK" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Interp}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.ClInterp, Mode=TwoWay}"
-                                            Minimum="0" Maximum="0.1" SmallChange="0.001" LargeChange="0.01"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.ClInterp, StringFormat={}{0:F3}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.InterpRatio}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.ClInterpRatio, Mode=TwoWay}"
-                                            Minimum="0" Maximum="10"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.ClInterpRatio, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.Debug}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="DEBUG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.DevMode}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Dev, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.EnableConsole}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Console, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <Button Grid.Column="1" Content="{loc:Loc Key=Action.CopyToClipboard}" Command="{Binding CopyLaunchOptionsCommand}"
-                                            Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.LaunchOptionsFile}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="LAUNCH OPTIONS FILE" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<StackPanel>
-                                    <TextBlock Text="{loc:Loc Key=Apex.GenerateLaunchOptionsDesc}"
-                                               Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="0,2,0,8" TextWrapping="Wrap"/>
-                                    <Button Content="{loc:Loc Key=Game.GenerateConfig}" Command="{Binding GenerateLaunchOptionsFileCommand}"
-                                            Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Padding="12,4" FontSize="12"/>
-                                </StackPanel>
-</Border>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </controls:SmoothScrollViewer>
-        </Grid>
+                                </Border>
 
-        <!-- ══════════ 分组 1：画质设置（videoconfig.txt 通道 · 单一大表单 + 菜单目录预演） ══════════ -->
-        <Grid>
-            <Grid.Style>
-                <Style TargetType="Grid">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="1">
-                            <Setter Property="Visibility" Value="Visible"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Grid.Style>
-            <controls:SmoothScrollViewer Style="{StaticResource SmoothScrollViewer}">
-                <StackPanel>
-                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
-                        <StackPanel>
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.Performance}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="PERFORMANCE" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
 
-<Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.VideoSettings}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="VIDEO" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border>
-                            <!-- 分辨率/刷新率已并入启动选项卡（-w/-h/-freq 启动参数通道），此处仅保留 videoconfig.txt 专属项 -->
-<Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Gamma}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding VideoConfig.Gamma, Mode=TwoWay}"
-                                            Minimum="0.5" Maximum="2.5" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding VideoConfig.Gamma, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.QualitySettings}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="QUALITY" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.HighPriority}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.High, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Threads}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Threads, Mode=TwoWay}"
+                                                Minimum="0" Maximum="16" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Threads, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.RefreshRate}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Freq, Mode=TwoWay}"
+                                                Minimum="0" Maximum="500" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Freq, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.SkipIntro}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Novid, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.DisableJoystick}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Nojoy, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.Window}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="WINDOW" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.WindowedMode}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Windowed, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.BorderlessWindow}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Noborder, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.WindowWidth}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Width, Mode=TwoWay}"
+                                                Minimum="0" Maximum="3840" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Width, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.WindowHeight}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.Height, Mode=TwoWay}"
+                                                Minimum="0" Maximum="2160" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.Height, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.LetterboxAspect}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.MatLetterboxAspectMin, Mode=TwoWay}"
+                                                Minimum="0" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.MatLetterboxAspectMin, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.GameParams}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="GAME PARAMETERS" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.FieldOfView}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.ClFovScale, Mode=TwoWay}"
+                                                Minimum="0" Maximum="3.0" SmallChange="0.05" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.ClFovScale, StringFormat={}{0:F2}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MaxFPS}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.FpsMax, Mode=TwoWay}"
+                                                Minimum="0" Maximum="600" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.FpsMax, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.ShowFPS}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1"
+                                                  IsChecked="{Binding CustomLaunchOptions.ClShowfps, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                  Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.ShowPosition}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.ClShowpos, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.Network}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="NETWORK" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Interp}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.ClInterp, Mode=TwoWay}"
+                                                Minimum="0" Maximum="0.1" SmallChange="0.001" LargeChange="0.01"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.ClInterp, StringFormat={}{0:F3}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.InterpRatio}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding CustomLaunchOptions.ClInterpRatio, Mode=TwoWay}"
+                                                Minimum="0" Maximum="10" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding CustomLaunchOptions.ClInterpRatio, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.Debug}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="DEBUG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.DevMode}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Dev, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.EnableConsole}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1" IsChecked="{Binding CustomLaunchOptions.Console, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Button Grid.Column="1" Content="{loc:Loc Key=Action.CopyToClipboard}" Command="{Binding CopyLaunchOptionsCommand}"
+                                                Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.LaunchOptionsFile}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="LAUNCH OPTIONS FILE" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:Loc Key=Apex.GenerateLaunchOptionsDesc}"
+                                                   Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="0,2,0,8" TextWrapping="Wrap"/>
+                                        <Button Content="{loc:Loc Key=Game.GenerateConfig}" Command="{Binding GenerateLaunchOptionsFileCommand}"
+                                                Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Padding="12,4" FontSize="12"/>
+                                    </StackPanel>
+                                </Border>
+
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </controls:SmoothScrollViewer>
+            </Grid>
+            <!-- ══════════ 分组 1：画质设置（videoconfig.txt 通道 · 二级 Tab = 游戏内 / 游戏外） ══════════ -->
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="1">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <controls:SmoothScrollViewer Style="{StaticResource SmoothScrollViewer}">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                            <StackPanel>
+
+                                <Grid>
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.TextureQuality}" VerticalAlignment="Center"/>
-                                    <ComboBox Grid.Column="1" Width="160"
-                                              SelectedIndex="{Binding VideoConfig.MatPicmip, Converter={StaticResource PicmipIndexConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource CustomComboBox}">
-                                        <ComboBoxItem Content="{loc:Loc Key=Quality.Highest}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.High}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.Medium}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.Low}"/>
-                                    </ComboBox>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.AnisotropicFiltering}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding VideoConfig.MatForceaniso, Mode=TwoWay}"
-                                            Minimum="1" Maximum="16"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding VideoConfig.MatForceaniso, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.EnableShadows}" VerticalAlignment="Center"/>
-                                    <CheckBox x:Name="EnableShadowsToggle" Grid.Column="1" Click="OnEnableShadowsClick"
-                                              IsChecked="{Binding VideoConfig.ShadowEnable, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=EnableShadowsToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.CascadeShadowMaps}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1"
-                                              IsChecked="{Binding VideoConfig.CsmEnabled, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.ParticleEffects}" VerticalAlignment="Center"/>
-                                    <ComboBox Grid.Column="1" Width="160"
-                                              SelectedIndex="{Binding VideoConfig.ParticleCpuLevel, Mode=TwoWay}"
-                                              Style="{StaticResource CustomComboBox}">
-                                        <ComboBoxItem Content="{loc:Loc Key=Quality.Low}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.Medium}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.High}"/>
-                                    </ComboBox>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.AmbientOcclusion}" VerticalAlignment="Center"/>
-                                    <ComboBox Grid.Column="1" Width="160"
-                                              SelectedIndex="{Binding VideoConfig.SsaoQuality, Mode=TwoWay}"
-                                              Style="{StaticResource CustomComboBox}">
-                                        <ComboBoxItem Content="{loc:Loc Key=Quality.Off}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.Low}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.High}"/>
-                                    </ComboBox>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.VolumetricLighting}" VerticalAlignment="Center"/>
-                                    <CheckBox x:Name="VolumetricLightingToggle" Grid.Column="1" Click="OnVolumetricLightingClick"
-                                              IsChecked="{Binding VideoConfig.VolumetricLighting, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=VolumetricLightingToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.VolumetricFog}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1"
-                                              IsChecked="{Binding VideoConfig.VolumetricFog, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.RagdollPhysics}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1"
-                                              IsChecked="{Binding VideoConfig.ClGibAllow, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.PerformanceSection}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="PERFORMANCE" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.VSync}" VerticalAlignment="Center"/>
-                                    <ComboBox Grid.Column="1" Width="160"
-                                              SelectedIndex="{Binding VideoConfig.MatVsyncMode, Mode=TwoWay}"
-                                              Style="{StaticResource CustomComboBox}">
-                                        <ComboBoxItem Content="{loc:Loc Key=Quality.Off}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.On}"/>
-                                            <ComboBoxItem Content="{loc:Loc Key=Quality.TripleBuffered}"/>
-                                    </ComboBox>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.AntiAliasing}" VerticalAlignment="Center"/>
-                                    <ComboBox Grid.Column="1" Width="160"
-                                              SelectedIndex="{Binding VideoConfig.MatAntialiasMode, Mode=TwoWay}"
-                                              Style="{StaticResource CustomComboBox}">
-                                        <ComboBoxItem Content="{loc:Loc Key=Quality.Off}"/>
-                                            <ComboBoxItem Content="FXAA"/>
-                                            <ComboBoxItem Content="TXAA"/>
-                                            <ComboBoxItem Content="MSAA 2x"/>
-                                            <ComboBoxItem Content="MSAA 4x"/>
-                                    </ComboBox>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.DynamicResolution}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1"
-                                              IsChecked="{Binding VideoConfig.DvsEnable, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.Presets}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="PRESETS" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button Content="{loc:Loc Key=Apex.Preset.Competitive}" Command="{Binding ApplyPresetCommand}" CommandParameter="Competitive"
-                                            Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Padding="12,6"/>
-                                    <Button Content="{loc:Loc Key=Apex.Preset.HighQuality}" Command="{Binding ApplyPresetCommand}" CommandParameter="HighQuality"
-                                            Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Padding="12,6"/>
-                                    <Button Content="{loc:Loc Key=Apex.Preset.Default}" Command="{Binding ApplyPresetCommand}" CommandParameter="Default"
-                                            Style="{StaticResource SecondaryButton}" Padding="12,6"/>
-                                </StackPanel>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Game.ConfigManagement}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="CONFIG MANAGEMENT" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" MinWidth="120"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="videoconfig.txt"
-                                               VerticalAlignment="Center"
-                                               Foreground="{StaticResource Apex.TextPrimaryBrush}"
-                                               FontFamily="{StaticResource Apex.FontMono}"/>
-                                    <TextBlock Grid.Column="1"
-                                               Text="{Binding VideoConfigPath}"
-                                               Foreground="{StaticResource Apex.TextSecondaryBrush}"
-                                               FontSize="12"
-                                               VerticalAlignment="Center"
-                                               Margin="12,0,12,0"
-                                               TextTrimming="CharacterEllipsis"/>
-                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                        <Button Content="{loc:Loc Key=Action.Replace}" Command="{Binding ReplaceVideoConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
-                                        <Button Content="{loc:Loc Key=Action.Backup}" Command="{Binding BackupVideoConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
-                                        <Button Content="{loc:Loc Key=Action.Export}" Command="{Binding ExportVideoConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
-                                        <Button Content="{loc:Loc Key=Action.History}" Command="{Binding ToggleVideoConfigHistoryCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12"/>
+                                    <TextBlock Grid.Column="0" Text="{Binding QualityLoadStatus}"
+                                               VerticalAlignment="Center" FontSize="12"
+                                               Foreground="{StaticResource Apex.AccentHoverBrush}"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                        <Button Content="{loc:Loc Key=Apex.LoadCurrentConfig}" Command="{Binding LoadQualityConfigCommand}"
+                                                Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12" Margin="0,0,8,0"/>
+                                        <Button Content="{loc:Loc Key=Apex.GenerateQualityFile}" Command="{Binding GenerateQualityFileCommand}"
+                                                Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12"/>
                                     </StackPanel>
                                 </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<StackPanel>
-                                    <TextBlock Text="{loc:Loc Key=Apex.GenerateQualityFileDesc}"
-                                               Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="0,2,0,8" TextWrapping="Wrap"/>
-                                    <Button Content="{loc:Loc Key=Apex.GenerateQualityFile}" Command="{Binding GenerateQualityFileCommand}"
-                                            Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Padding="12,4" FontSize="12"/>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,4">
+                                    <Button Style="{StaticResource ApexQualitySubTab0}" Command="{Binding SelectQualitySubCommand}" CommandParameter="0">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.QualityInGame"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="IN-GAME" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Style="{StaticResource ApexQualitySubTab1}" Command="{Binding SelectQualitySubCommand}" CommandParameter="1">
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.QualityExternal"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="EXTERNAL" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                 </StackPanel>
-</Border>
-                        </StackPanel>
-                    </Border>
 
-                    <!-- 外部选项表单（菜单外 convar，videoconfig.txt 直写；值随「载入当前配置」回填） -->
-                    <Border Style="{StaticResource ApexFormHead}">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{loc:Loc Key=Apex.QualityExternal}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-                            <TextBlock Text="EXTERNAL (MENU-HIDDEN CONVARS)" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-                        </StackPanel>
-                    </Border>
-                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
-                        <StackPanel>
-                            <Button Content="{loc:Loc Key=Apex.LoadCurrentConfig}" Command="{Binding LoadCurrentConfigCommand}"
-                                    Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Padding="12,4" FontSize="12" Margin="0,0,0,8"/>
-                            <ItemsControl ItemsSource="{Binding ExternalOptions}" ItemTemplate="{StaticResource ApexOptionRowTpl}"/>
-                            <TextBlock Text="{loc:Loc Key=Apex.GenerateQualityFileDesc}"
-                                       Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,8,12,6" TextWrapping="Wrap"/>
-                            <Button Content="{loc:Loc Key=Apex.GenerateQualityFile}" Command="{Binding GenerateQualityFileCommand}"
-                                    Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Padding="12,4" FontSize="12" Margin="0,0,12,4"/>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
-            </controls:SmoothScrollViewer>
-        </Grid>
+                                <Grid>
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedQualitySubIndex}" Value="0">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+                                    <StackPanel>
 
-        <!-- ══════════ 分组 2：游戏内设置（settings.cfg 通道 · 单一大表单） ══════════ -->
-        <Grid>
-            <Grid.Style>
-                <Style TargetType="Grid">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="2">
-                            <Setter Property="Visibility" Value="Visible"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Grid.Style>
-            <controls:SmoothScrollViewer Style="{StaticResource SmoothScrollViewer}">
-                <StackPanel>
-                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
-                        <StackPanel>
-                    <Border Style="{StaticResource ApexFormRow}">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="160"/>
-                                <ColumnDefinition Width="64"/>
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MouseSensitivity}" VerticalAlignment="Center"/>
-                            <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseSensitivity, Mode=TwoWay}"
-                                    Minimum="0.2" Maximum="20" SmallChange="0.1" LargeChange="0.5"
-                                    Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseSensitivity, StringFormat={}{0:F2}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MouseAcceleration}" VerticalAlignment="Center"/>
-                                    <CheckBox Grid.Column="1" IsChecked="{Binding SettingsConfig.MAcceleration, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.ScopeSection}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="SCOPE SENSITIVITY" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.PerScopeSensitivity}" VerticalAlignment="Center"/>
-                                    <CheckBox x:Name="PerScopeSensitivityToggle" Grid.Column="1"
-                                              IsChecked="{Binding SettingsConfig.MouseUsePerScopeSensitivityScalars, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
-                                              Style="{StaticResource ToggleSwitch}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope1x}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar0, Mode=TwoWay}"
-                                            Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar0, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope2x}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar1, Mode=TwoWay}"
-                                            Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar1, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope3x}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar2, Mode=TwoWay}"
-                                            Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar2, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope4x}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar3, Mode=TwoWay}"
-                                            Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar3, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope6x}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar4, Mode=TwoWay}"
-                                            Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar4, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="160"/>
-                                        <ColumnDefinition Width="64"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope8x10x}" VerticalAlignment="Center"/>
-                                    <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar5, Mode=TwoWay}"
-                                            Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
-                                            Style="{StaticResource CustomSlider}" Margin="8,0"/>
-                                    <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar5, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
-                                </Grid>
-</Border><Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Game.ConfigManagement}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="SETTINGS.CFG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" MinWidth="120"/>
-                                        <ColumnDefinition Width="*"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock Grid.Column="0" Text="settings.cfg"
-                                               VerticalAlignment="Center"
-                                               Foreground="{StaticResource Apex.TextPrimaryBrush}"
-                                               FontFamily="{StaticResource Apex.FontMono}"/>
-                                    <TextBlock Grid.Column="1"
-                                               Text="{Binding SettingsConfigPath}"
-                                               Foreground="{StaticResource Apex.TextSecondaryBrush}"
-                                               FontSize="12"
-                                               VerticalAlignment="Center"
-                                               Margin="12,0,12,0"
-                                               TextTrimming="CharacterEllipsis"/>
-                                    <StackPanel Grid.Column="2" Orientation="Horizontal">
-                                        <Button Content="{loc:Loc Key=Action.Replace}" Command="{Binding ReplaceSettingsConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
-                                        <Button Content="{loc:Loc Key=Action.Backup}" Command="{Binding BackupSettingsConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
-                                        <Button Content="{loc:Loc Key=Action.Export}" Command="{Binding ExportSettingsConfigCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
-                                        <Button Content="{loc:Loc Key=Action.History}" Command="{Binding ToggleSettingsConfigHistoryCommand}"
-                                                Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12"/>
+                                        <Border Style="{StaticResource ApexFormHead}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{loc:Loc Key=Apex.VideoSettings}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                                <TextBlock Text="VIDEO" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="160"/>
+                                                    <ColumnDefinition Width="64"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Gamma}" VerticalAlignment="Center"/>
+                                                <Slider Grid.Column="1" Value="{Binding VideoConfig.Gamma, Mode=TwoWay}"
+                                                        Minimum="0.5" Maximum="2.5" SmallChange="0.1" LargeChange="0.1"
+                                                        Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                                <TextBox Grid.Column="2" Text="{Binding VideoConfig.Gamma, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormHead}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{loc:Loc Key=Apex.QualitySettings}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                                <TextBlock Text="QUALITY" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.TextureQuality}" VerticalAlignment="Center"/>
+                                                <ComboBox Grid.Column="1" Width="160"
+                                                          SelectedIndex="{Binding VideoConfig.MatPicmip, Converter={StaticResource PicmipIndexConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource CustomComboBox}">
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Highest}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.High}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Medium}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Low}"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="160"/>
+                                                    <ColumnDefinition Width="64"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.AnisotropicFiltering}" VerticalAlignment="Center"/>
+                                                <Slider Grid.Column="1" Value="{Binding VideoConfig.MatForceaniso, Mode=TwoWay}"
+                                                        Minimum="1" Maximum="16" Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                                <TextBox Grid.Column="2" Text="{Binding VideoConfig.MatForceaniso, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.EnableShadows}" VerticalAlignment="Center"/>
+                                                <CheckBox x:Name="EnableShadowsToggle" Grid.Column="1" Click="OnEnableShadowsClick"
+                                                          IsChecked="{Binding VideoConfig.ShadowEnable, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource ToggleSwitch}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid IsEnabled="{Binding IsChecked, ElementName=EnableShadowsToggle}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.CascadeShadowMaps}" VerticalAlignment="Center"/>
+                                                <CheckBox Grid.Column="1"
+                                                          IsChecked="{Binding VideoConfig.CsmEnabled, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource ToggleSwitch}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.ParticleEffects}" VerticalAlignment="Center"/>
+                                                <ComboBox Grid.Column="1" Width="160"
+                                                          SelectedIndex="{Binding VideoConfig.ParticleCpuLevel, Mode=TwoWay}"
+                                                          Style="{StaticResource CustomComboBox}">
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Low}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Medium}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.High}"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.AmbientOcclusion}" VerticalAlignment="Center"/>
+                                                <ComboBox Grid.Column="1" Width="160"
+                                                          SelectedIndex="{Binding VideoConfig.SsaoQuality, Mode=TwoWay}"
+                                                          Style="{StaticResource CustomComboBox}">
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Off}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Low}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.High}"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.VolumetricLighting}" VerticalAlignment="Center"/>
+                                                <CheckBox x:Name="VolumetricLightingToggle" Grid.Column="1" Click="OnVolumetricLightingClick"
+                                                          IsChecked="{Binding VideoConfig.VolumetricLighting, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource ToggleSwitch}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid IsEnabled="{Binding IsChecked, ElementName=VolumetricLightingToggle}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.VolumetricFog}" VerticalAlignment="Center"/>
+                                                <CheckBox Grid.Column="1"
+                                                          IsChecked="{Binding VideoConfig.VolumetricFog, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource ToggleSwitch}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.RagdollPhysics}" VerticalAlignment="Center"/>
+                                                <CheckBox Grid.Column="1"
+                                                          IsChecked="{Binding VideoConfig.ClGibAllow, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource ToggleSwitch}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormHead}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{loc:Loc Key=Apex.PerformanceSection}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                                <TextBlock Text="PERFORMANCE" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.VSync}" VerticalAlignment="Center"/>
+                                                <ComboBox Grid.Column="1" Width="160"
+                                                          SelectedIndex="{Binding VideoConfig.MatVsyncMode, Mode=TwoWay}"
+                                                          Style="{StaticResource CustomComboBox}">
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Off}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.On}"/>
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.TripleBuffered}"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.AntiAliasing}" VerticalAlignment="Center"/>
+                                                <ComboBox Grid.Column="1" Width="160"
+                                                          SelectedIndex="{Binding VideoConfig.MatAntialiasMode, Mode=TwoWay}"
+                                                          Style="{StaticResource CustomComboBox}">
+                                                    <ComboBoxItem Content="{loc:Loc Key=Quality.Off}"/>
+                                                    <ComboBoxItem Content="FXAA"/>
+                                                    <ComboBoxItem Content="TXAA"/>
+                                                    <ComboBoxItem Content="MSAA 2x"/>
+                                                    <ComboBoxItem Content="MSAA 4x"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormRow}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.DynamicResolution}" VerticalAlignment="Center"/>
+                                                <CheckBox Grid.Column="1"
+                                                          IsChecked="{Binding VideoConfig.DvsEnable, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                          Style="{StaticResource ToggleSwitch}"/>
+                                            </Grid>
+                                        </Border>
+
+                                        <Border Style="{StaticResource ApexFormHead}">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="{loc:Loc Key=Apex.Set.GameCatalog}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                                <TextBlock Text="MENU EXTRAS (PREVIEW)" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <TextBlock Text="{loc:Loc Key=Apex.Set.ExtraHint}"
+                                                   Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,4,12,4" TextWrapping="Wrap"/>
+                                        <ItemsControl ItemsSource="{Binding VideoMenuExtra}" ItemTemplate="{StaticResource ApexOptionRowTpl}"/>
+
                                     </StackPanel>
                                 </Grid>
-</Border>
-                                <!-- settings.cfg 历史记录 -->
+
+                                <Grid>
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding SelectedQualitySubIndex}" Value="1">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:Loc Key=Apex.Set.ExternalHint}"
+                                                   Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,4,12,4" TextWrapping="Wrap"/>
+                                        <ItemsControl ItemsSource="{Binding ExternalOptions}" ItemTemplate="{StaticResource ApexOptionRowTpl}"/>
+                                    </StackPanel>
+                                </Grid>
+
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                            <StackPanel>
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Game.ConfigManagement}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="CONFIG MANAGEMENT" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" MinWidth="120"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="videoconfig.txt"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{StaticResource Apex.TextPrimaryBrush}"
+                                                   FontFamily="{StaticResource Apex.FontMono}"/>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding VideoConfigPath}"
+                                                   Foreground="{StaticResource Apex.TextSecondaryBrush}"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center"
+                                                   Margin="12,0,12,0"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                            <Button Content="{loc:Loc Key=Action.Replace}" Command="{Binding ReplaceVideoConfigCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
+                                            <Button Content="{loc:Loc Key=Action.Backup}" Command="{Binding BackupVideoConfigCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
+                                            <Button Content="{loc:Loc Key=Action.Export}" Command="{Binding ExportVideoConfigCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
+                                            <Button Content="{loc:Loc Key=Action.History}" Command="{Binding ToggleVideoConfigHistoryCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Background="{StaticResource Apex.BgSunkenBrush}"
+                                        Padding="8" Margin="0,8,0,0"
+                                        Visibility="{Binding ShowVideoConfigHistory, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:Loc Key=History.BackupHistory}" Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="0,0,0,8"/>
+                                        <ItemsControl ItemsSource="{Binding VideoConfigBackups}" MaxHeight="150">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,0,0,4">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel Grid.Column="0" Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding DisplayTime}" FontSize="12" VerticalAlignment="Center"/>
+                                                            <TextBlock Text=" — " FontSize="12" Foreground="{StaticResource Apex.TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="{Binding DisplaySize}" FontSize="12" Foreground="{StaticResource Apex.TextSecondaryBrush}" VerticalAlignment="Center"/>
+                                                        </StackPanel>
+                                                        <Button Grid.Column="1" Content="{loc:Loc Key=Action.Restore}"
+                                                                Command="{Binding DataContext.RestoreVideoConfigBackupCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource SecondaryButton}" Padding="8,2" FontSize="11" Margin="0,0,4,0"/>
+                                                        <Button Grid.Column="2" Content="×"
+                                                                Command="{Binding DataContext.DeleteBackupCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                                CommandParameter="{Binding}"
+                                                                Style="{StaticResource SecondaryButton}" Padding="8,2" FontSize="11"/>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="{loc:Loc Key=History.NoBackups}" Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="12">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding VideoConfigBackups.Count}" Value="0">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </controls:SmoothScrollViewer>
+            </Grid>
+
+            <!-- ══════════ 分组 2：游戏内设置（settings.cfg 通道 · 单一大表单 + 游戏菜单预演） ══════════ -->
+            <Grid>
+                <Grid.Style>
+                    <Style TargetType="Grid">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="2">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Grid.Style>
+                <controls:SmoothScrollViewer Style="{StaticResource SmoothScrollViewer}">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardBorder}" Margin="0,0,0,16">
+                            <StackPanel>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.GameSettings}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="GAME" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MouseSensitivity}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseSensitivity, Mode=TwoWay}"
+                                                Minimum="0.2" Maximum="20" SmallChange="0.1" LargeChange="0.5"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseSensitivity, StringFormat={}{0:F2}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.MouseAcceleration}" VerticalAlignment="Center"/>
+                                        <CheckBox Grid.Column="1"
+                                                  IsChecked="{Binding SettingsConfig.MAcceleration, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                  Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.ScopeSection}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="SCOPE SENSITIVITY" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.PerScopeSensitivity}" VerticalAlignment="Center"/>
+                                        <CheckBox x:Name="PerScopeSensitivityToggle" Grid.Column="1"
+                                                  IsChecked="{Binding SettingsConfig.MouseUsePerScopeSensitivityScalars, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay}"
+                                                  Style="{StaticResource ToggleSwitch}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope1x}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar0, Mode=TwoWay}"
+                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar0, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope2x}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar1, Mode=TwoWay}"
+                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar1, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope3x}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar2, Mode=TwoWay}"
+                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar2, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope4x}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar3, Mode=TwoWay}"
+                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar3, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope6x}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar4, Mode=TwoWay}"
+                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar4, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid IsEnabled="{Binding IsChecked, ElementName=PerScopeSensitivityToggle}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="160"/>
+                                            <ColumnDefinition Width="64"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{loc:Loc Key=Apex.Scope8x10x}" VerticalAlignment="Center"/>
+                                        <Slider Grid.Column="1" Value="{Binding SettingsConfig.MouseZoomedSensitivityScalar5, Mode=TwoWay}"
+                                                Minimum="0.1" Maximum="2.0" SmallChange="0.1" LargeChange="0.1"
+                                                Style="{StaticResource CustomSlider}" Margin="8,0"/>
+                                        <TextBox Grid.Column="2" Text="{Binding SettingsConfig.MouseZoomedSensitivityScalar5, StringFormat={}{0:F1}, Mode=TwoWay}" Style="{StaticResource NumericTextBox}"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Game.ConfigManagement}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="SETTINGS.CFG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" MinWidth="120"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="settings.cfg"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="{StaticResource Apex.TextPrimaryBrush}"
+                                                   FontFamily="{StaticResource Apex.FontMono}"/>
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding SettingsConfigPath}"
+                                                   Foreground="{StaticResource Apex.TextSecondaryBrush}"
+                                                   FontSize="12"
+                                                   VerticalAlignment="Center"
+                                                   Margin="12,0,12,0"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                            <Button Content="{loc:Loc Key=Action.Replace}" Command="{Binding ReplaceSettingsConfigCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
+                                            <Button Content="{loc:Loc Key=Action.Backup}" Command="{Binding BackupSettingsConfigCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
+                                            <Button Content="{loc:Loc Key=Action.Export}" Command="{Binding ExportSettingsConfigCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12" Margin="0,0,4,0"/>
+                                            <Button Content="{loc:Loc Key=Action.History}" Command="{Binding ToggleSettingsConfigHistoryCommand}"
+                                                    Style="{StaticResource SecondaryButton}" Padding="10,4" FontSize="12"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
                                 <Border Background="{StaticResource Apex.BgSunkenBrush}"
                                         Padding="8" Margin="0,8,0,0"
                                         Visibility="{Binding ShowSettingsConfigHistory, Converter={StaticResource BoolToVisibilityConverter}}">
@@ -901,84 +1093,97 @@
                                         </TextBlock>
                                     </StackPanel>
                                 </Border>
-<Border Style="{StaticResource ApexFormHead}">
-    <StackPanel Orientation="Horizontal">
-        <TextBlock Text="{loc:Loc Key=Apex.Set.GameCatalog}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
-        <TextBlock Text="IN-GAME MENU CATALOG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
-    </StackPanel>
-</Border><Border Style="{StaticResource ApexFormRow}">
-<StackPanel>
-                                    <TextBlock Text="{loc:Loc Key=Apex.Set.CatalogHint}"
-                                               Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="0,2,0,8" TextWrapping="Wrap"/>
-                                    <Button Content="{loc:Loc Key=Apex.LoadCurrentConfig}" Command="{Binding LoadCurrentConfigCommand}"
-                                            Style="{StaticResource SecondaryButton}" HorizontalAlignment="Right" Padding="12,4" FontSize="12" Margin="0,0,0,8"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+
+                                <Border Style="{StaticResource ApexFormHead}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{loc:Loc Key=Apex.Set.GameCatalog}" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                                        <TextBlock Text="IN-GAME MENU CATALOG" FontSize="9" Foreground="{StaticResource Apex.TextSecondaryBrush}" Margin="10,0,0,0" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <TextBlock Text="{loc:Loc Key=Apex.Set.CatalogHint}"
+                                           Foreground="{StaticResource Apex.TextSecondaryBrush}" FontSize="11" Margin="12,4,12,4" TextWrapping="Wrap"/>
+                                <Border Style="{StaticResource ApexFormRow}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding GameLoadStatus}"
+                                                   VerticalAlignment="Center" FontSize="12"
+                                                   Foreground="{StaticResource Apex.AccentHoverBrush}"/>
+                                        <Button Grid.Column="1" Content="{loc:Loc Key=Apex.LoadCurrentConfig}" Command="{Binding LoadGameConfigCommand}"
+                                                Style="{StaticResource SecondaryButton}" Padding="12,4" FontSize="12"/>
+                                    </Grid>
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal" Margin="12,6,12,4">
                                     <Button Style="{StaticResource ApexGameSubTab0}" Command="{Binding SelectGameSubCommand}" CommandParameter="0">
-                                    <StackPanel>
-                                        <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                            <TextBlock.Text>
-                                                <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                    <Binding Source="Apex.Set.Tab.Gameplay"/>
-                                                    <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                        <TextBlock Text="GAMEPLAY" FontSize="7" HorizontalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.Gameplay"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="GAMEPLAY" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                     <Button Style="{StaticResource ApexGameSubTab1}" Command="{Binding SelectGameSubCommand}" CommandParameter="1">
-                                    <StackPanel>
-                                        <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                            <TextBlock.Text>
-                                                <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                    <Binding Source="Apex.Set.Tab.MouseKeyboard"/>
-                                                    <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                        <TextBlock Text="MOUSE · KEYBOARD" FontSize="7" HorizontalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.MouseKeyboard"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="MOUSE · KEYBOARD" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                     <Button Style="{StaticResource ApexGameSubTab2}" Command="{Binding SelectGameSubCommand}" CommandParameter="2">
-                                    <StackPanel>
-                                        <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                            <TextBlock.Text>
-                                                <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                    <Binding Source="Apex.Set.Tab.Controller"/>
-                                                    <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                        <TextBlock Text="CONTROLLER" FontSize="7" HorizontalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.Controller"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="CONTROLLER" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                     <Button Style="{StaticResource ApexGameSubTab3}" Command="{Binding SelectGameSubCommand}" CommandParameter="3">
-                                    <StackPanel>
-                                        <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
-                                            <TextBlock.Text>
-                                                <MultiBinding Converter="{StaticResource Apex.Loc}">
-                                                    <Binding Source="Apex.Set.Tab.Audio"/>
-                                                    <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
-                                                </MultiBinding>
-                                            </TextBlock.Text>
-                                        </TextBlock>
-                                        <TextBlock Text="AUDIO" FontSize="7" HorizontalAlignment="Center"/>
-                                    </StackPanel>
-                                </Button>
-                                    </StackPanel>
-                                    <ItemsControl ItemsSource="{Binding GameCurrentTab.Groups}"
-                                                  ItemTemplate="{StaticResource ApexGroupTpl}"
-                                                  Margin="0,8,0,0"/>
+                                        <StackPanel>
+                                            <TextBlock FontSize="12" FontWeight="Bold" HorizontalAlignment="Center">
+                                                <TextBlock.Text>
+                                                    <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                                        <Binding Source="Apex.Set.Tab.Audio"/>
+                                                        <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                                                    </MultiBinding>
+                                                </TextBlock.Text>
+                                            </TextBlock>
+                                            <TextBlock Text="AUDIO" FontSize="7" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
                                 </StackPanel>
-</Border>
-                </StackPanel>
-                    </Border>
-                </StackPanel>
-            </controls:SmoothScrollViewer>
-        </Grid>
+
+                                <ItemsControl ItemsSource="{Binding GameCurrentTab.Groups}"
+                                              ItemTemplate="{StaticResource ApexGroupTpl}"
+                                              Margin="0,8,0,0"/>
+
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </controls:SmoothScrollViewer>
+            </Grid>
+
         </Grid>
 
-        <!-- 底部按钮（页面级：Save/Reset 跨三条通道，不挂在单个分组内） -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,16">
             <Button Content="{loc:Loc Key=Apex.ResetToDefault}" Command="{Binding ResetCommand}"
                     Style="{StaticResource SecondaryButton}" Margin="0,0,8,0"/>
