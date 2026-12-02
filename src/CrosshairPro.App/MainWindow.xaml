@@ -12,7 +12,7 @@
         Title="Crosshair Pro" Height="600" Width="900"
         Icon="Assets/app-icon.ico"
         WindowStartupLocation="CenterScreen"
-        Background="{DynamicResource BackgroundBrush}"
+        Background="{DynamicResource AtmoBaseBrush}"
         WindowStyle="None"
         ResizeMode="CanResizeWithGrip"
         MinWidth="800" MinHeight="550">
@@ -25,7 +25,7 @@
                             UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
-    <!-- 主布局：2行 - 标题栏、内容区 -->
+    <!-- 主布局：2行 - 标题栏、内容区；氛围层叠于全部行之下（Apex 全局主题） -->
     <Grid x:Name="RootGrid">
         <Grid.RowDefinitions>
             <RowDefinition Height="36"/>
@@ -34,8 +34,13 @@
             <!-- 内容区自动填充 -->
         </Grid.RowDefinitions>
 
-        <!-- ══ Row 0: 标题栏 ══ -->
-        <DockPanel Grid.Row="0" Background="{DynamicResource BackgroundBrush}">
+        <!-- 氛围层：右上红角 / 115° 斜光带 / 扫描线（不参与命中，vignette 由窗口背景径向渐变承担） -->
+        <Border Grid.RowSpan="2" Background="{DynamicResource AtmoRedBrush}" IsHitTestVisible="False"/>
+        <Border Grid.RowSpan="2" Background="{DynamicResource AtmoSweepBrush}" IsHitTestVisible="False"/>
+        <Border Grid.RowSpan="2" Background="{DynamicResource ScanLinesBrush}" IsHitTestVisible="False"/>
+
+        <!-- ══ Row 0: 标题栏（透明底，让氛围层透出） ══ -->
+        <DockPanel Grid.Row="0" Background="Transparent">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                 <Button x:Name="MinimizeButton" Content="&#x2013;"
                         FontSize="14" FontWeight="Bold"
@@ -62,33 +67,44 @@
             </Grid>
         </DockPanel>
 
-        <!-- ══ Row 1: 主内容区（左侧导航 + 右侧页面） ══ -->
+        <!-- ══ Row 1: 主内容区（顶部导航栏 + 页面内容，参考 Apex 设置菜单的横向 Tab 形态） ══ -->
         <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="48"/>
-                <!-- 导航栏固定宽度 -->
-                <ColumnDefinition Width="*"/>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="44"/>
+                <!-- 顶部导航栏固定高度 -->
+                <RowDefinition Height="*"/>
                 <!-- 内容区填充 -->
-            </Grid.ColumnDefinitions>
+            </Grid.RowDefinitions>
 
-            <!-- 左侧导航栏 - 始终全高显示 -->
-            <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
-                <Grid>
-                    <StackPanel VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,4">
-                        <controls:TabNavItem IconGeometry="Crosshair" IsSelected="{Binding IsCrosshairPage, Mode=OneWay}" Command="{Binding NavigateToCrosshairCommand}" ToolTip="{loc:Loc Key=Nav.Crosshair}" Margin="4"/>
-                        <controls:TabNavItem IconGeometry="Settings" IsSelected="{Binding IsGamesPage, Mode=OneWay}" Command="{Binding NavigateToGamesCommand}" ToolTip="{loc:Loc Key=Nav.Games}" Margin="4"/>
-                    </StackPanel>
-                    <!-- 语言切换按钮 -->
-                    <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,8">
-                        <Button x:Name="LanguageButton" Content="🌐" FontSize="16" Width="36" Height="36"
+            <!-- 顶部导航栏：平行四边形 Tab（选中=提亮底+红字+红色下划线）+ 右侧语言切换（透明底让氛围层透出） -->
+            <Border Grid.Row="0" Background="Transparent" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Button x:Name="LanguageButton" Content="🌐" FontSize="15" Width="32" Height="32"
                                 Style="{StaticResource TitleBarButton}" Padding="0"
                                 ToolTip="{loc:Loc Key=Nav.Language}" Click="LanguageButton_Click"/>
                     </StackPanel>
-                </Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                        <Button Command="{Binding NavigateToCrosshairCommand}"
+                                Style="{StaticResource MainNavTabCrosshair}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Loc Key=Nav.Crosshair}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="CROSSHAIR" FontSize="8" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding NavigateToGamesCommand}"
+                                Style="{StaticResource MainNavTabGames}">
+                            <StackPanel>
+                                <TextBlock Text="{loc:Loc Key=Nav.Games}" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                <TextBlock Text="GAMES" FontSize="8" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
             </Border>
 
-            <!-- 右侧内容区 - 包含页面内容 + 底部工具栏/状态栏 -->
-            <Grid Grid.Column="1">
+            <!-- 内容区 - 包含页面内容 + 底部工具栏/状态栏 -->
+            <Grid Grid.Row="1">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <!-- 页面内容 -->

@@ -1,6 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:controls="clr-namespace:CrosshairPro.App.Controls">
+                    xmlns:controls="clr-namespace:CrosshairPro.App.Controls"
+                    xmlns:apex="clr-namespace:CrosshairPro.App.Helpers"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="DesignTokens.xaml"/>
@@ -15,6 +17,132 @@
 
     <!-- Shared easing for snappy gaming feel -->
     <CubicEase x:Key="SnappyEase" EasingMode="EaseOut"/>
+
+    <!-- ── 氛围层画刷（Apex 全局主题：vignette / 红角 / 斜光带 / 扫描线） ── -->
+    <RadialGradientBrush po:Freeze="True" x:Key="AtmoBaseBrush" Center="0.68,0.18" RadiusX="0.95" RadiusY="0.85">
+        <GradientStop Color="#FF201D22" Offset="0"/>
+        <GradientStop Color="#FF171519" Offset="0.52"/>
+        <GradientStop Color="#FF0F0E11" Offset="1"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush po:Freeze="True" x:Key="AtmoRedBrush" Center="1,0" RadiusX="0.55" RadiusY="0.45">
+        <GradientStop Color="#1ADA292A" Offset="0"/>
+        <GradientStop Color="#00DA292A" Offset="0.68"/>
+    </RadialGradientBrush>
+    <LinearGradientBrush po:Freeze="True" x:Key="AtmoSweepBrush" StartPoint="0.1,0" EndPoint="0.9,1">
+        <GradientStop Color="#00FFFFFF" Offset="0.30"/>
+        <GradientStop Color="#0DFFFFFF" Offset="0.46"/>
+        <GradientStop Color="#00FFFFFF" Offset="0.62"/>
+    </LinearGradientBrush>
+    <DrawingBrush po:Freeze="True" x:Key="ScanLinesBrush" Viewport="0,0,3,3" TileMode="Tile"
+                  Viewbox="0,0,3,3" ViewboxUnits="Absolute" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Geometry="M 0,0 H 3 V 1 H 0 Z" Brush="#05FFFFFF"/>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- ── 大表单行构件（全局）：分割线 + 悬浮；斜线纹理面板画刷 ── -->
+    <SolidColorBrush po:Freeze="True" x:Key="RowLineBrush" Color="#0DFFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="HoverWashBrush" Color="#0DFFFFFF"/>
+    <DrawingBrush po:Freeze="True" x:Key="PanelTextureBrush" Viewport="0,0,6,6" TileMode="Tile"
+                  Viewbox="0,0,6,6" ViewboxUnits="Absolute" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Geometry="M 0,0 H 6 V 6 H 0 Z" Brush="{StaticResource SurfaceBrush}"/>
+                <GeometryDrawing Geometry="M 0,6 L 6,0" Pen="{StaticResource DiagonalLinePen}"/>
+            </DrawingGroup>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <Pen po:Freeze="True" x:Key="DiagonalLinePen" Thickness="1.1" Brush="#04FFFFFF"/>
+    <Style x:Key="ApexFormRow" TargetType="Border">
+        <Setter Property="MinHeight" Value="42"/>
+        <Setter Property="Padding" Value="12,5"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{StaticResource RowLineBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource HoverWashBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexFormHead" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource ControlHoverBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+        <Setter Property="BorderThickness" Value="3,0,0,0"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="Margin" Value="0,18,0,2"/>
+    </Style>
+
+    <!-- ── 主导航（顶部横排平行四边形 Tab，替代左侧图标栏） ── -->
+    <LinearGradientBrush po:Freeze="True" x:Key="NavUnderlineBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#94161A" Offset="0"/>
+        <GradientStop Color="#DA292A" Offset="1"/>
+    </LinearGradientBrush>
+    <Style x:Key="MainNavTabBase" TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FontFamilyPrimary}"/>
+        <Setter Property="Padding" Value="22,5"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Tag" Value=""/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <SkewTransform AngleX="-12"/>
+                            </Border.RenderTransform>
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextBlock.Foreground="{TemplateBinding Foreground}">
+                                <ContentPresenter.RenderTransform>
+                                    <SkewTransform AngleX="12"/>
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
+                        </Border>
+                        <Border x:Name="Underline" Height="2" VerticalAlignment="Bottom" Margin="12,0"
+                                Background="{StaticResource NavUnderlineBrush}" Visibility="Collapsed"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="sel">
+                            <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="Tag" Value=""/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Bg" Property="Background" Value="{StaticResource ControlPressedBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="MainNavTabCrosshair" TargetType="Button" BasedOn="{StaticResource MainNavTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsCrosshairPage}" Value="True">
+                <Setter Property="Background" Value="{StaticResource ControlHoverBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="MainNavTabGames" TargetType="Button" BasedOn="{StaticResource MainNavTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsGamesPage}" Value="True">
+                <Setter Property="Background" Value="{StaticResource ControlHoverBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 
     <!-- ── SECTION HEADER ── -->
     <!-- All-caps label style for control group titles -->
@@ -44,7 +172,7 @@
 
     <Style x:Key="PrimaryButton" TargetType="Button">
         <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="Foreground" Value="#FF000000"/>
+        <Setter Property="Foreground" Value="#FFFFFFFF"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
         <Setter Property="Padding" Value="16,8"/>
@@ -54,13 +182,21 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="border"
-                            Background="{TemplateBinding Background}"
-                            CornerRadius="{StaticResource RadiusSm}"
-                            Padding="{TemplateBinding Padding}"
-                            SnapsToDevicePixels="True">
-                        <ContentPresenter x:Name="content" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
+                    <Grid Background="Transparent">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <SkewTransform AngleX="-12"/>
+                            </Border.RenderTransform>
+                            <ContentPresenter x:Name="content" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <ContentPresenter.RenderTransform>
+                                    <SkewTransform AngleX="12"/>
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
+                        </Border>
+                    </Grid>
                     <ControlTemplate.Triggers>
                         <!-- Hover: smooth green → darker green -->
                         <Trigger Property="IsMouseOver" Value="True">
@@ -69,7 +205,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#00CC00" Duration="0:0:0.15">
+                                                        To="#FF4747" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -82,7 +218,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15">
+                                                        To="#DA292A" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -125,9 +261,9 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource RadiusSm}"
                             Padding="{TemplateBinding Padding}"
-                            SnapsToDevicePixels="True">
+                            SnapsToDevicePixels="True"
+                            apex:ApexClip.CornerCut="8">
                         <ContentPresenter x:Name="content" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -138,14 +274,14 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#262645" Duration="0:0:0.15">
+                                                        To="#3E3F43" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
                                         </ColorAnimation>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#3D3D60" Duration="0:0:0.15">
+                                                        To="#5E5E60" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -158,14 +294,14 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#1E1E36" Duration="0:0:0.15">
+                                                        To="#373737" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
                                         </ColorAnimation>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.15">
+                                                        To="#29FFFFFF" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -217,7 +353,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#9580FF" Duration="0:0:0.15">
+                                                        To="#6E7072" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -259,16 +395,15 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Slider">
                     <Grid VerticalAlignment="Center" Margin="0,4">
-                        <!-- Track rail -->
+                        <!-- Apex 式：深灰轨道 + 浅灰已填充段（Track Decrease 天然按 Value 分配宽度） -->
                         <Border x:Name="trackBg" Height="4" VerticalAlignment="Center"
-                                Background="{StaticResource ControlBrush}" CornerRadius="2"/>
-                        <!-- Track element (handles thumb positioning and value changes) -->
+                                Background="{StaticResource BorderFocusBrush}"/>
                         <Track x:Name="PART_Track" VerticalAlignment="Center">
                             <Track.DecreaseRepeatButton>
                                 <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
                                     <RepeatButton.Template>
                                         <ControlTemplate TargetType="RepeatButton">
-                                            <Rectangle Fill="{StaticResource AccentBrush}" RadiusX="2" RadiusY="2"/>
+                                            <Rectangle Fill="{StaticResource SliderFillBrush}" Height="4"/>
                                         </ControlTemplate>
                                     </RepeatButton.Template>
                                 </RepeatButton>
@@ -277,55 +412,25 @@
                                 <RepeatButton Command="{x:Static Slider.IncreaseLarge}">
                                     <RepeatButton.Template>
                                         <ControlTemplate TargetType="RepeatButton">
-                                            <Rectangle Fill="Transparent"/>
+                                            <Rectangle Fill="Transparent" Height="4"/>
                                         </ControlTemplate>
                                     </RepeatButton.Template>
                                 </RepeatButton>
                             </Track.IncreaseRepeatButton>
                             <Track.Thumb>
                                 <Thumb Cursor="Hand">
-                                    <Thumb.Style>
-                                        <Style TargetType="Thumb">
-                                            <Setter Property="Template">
-                                                <Setter.Value>
-                                                    <ControlTemplate TargetType="Thumb">
-                                                        <Ellipse x:Name="thumbDot" Width="14" Height="14"
-                                                                 Fill="{StaticResource AccentBrush}"
-                                                                 Stroke="{StaticResource BackgroundBrush}"
-                                                                 StrokeThickness="2"/>
-                                                        <ControlTemplate.Triggers>
-                                                            <Trigger Property="IsMouseOver" Value="True">
-                                                                <Trigger.EnterActions>
-                                                                    <BeginStoryboard>
-                                                                        <Storyboard>
-                                                                            <DoubleAnimation Storyboard.TargetName="thumbDot"
-                                                                                             Storyboard.TargetProperty="Width"
-                                                                                             To="18" Duration="0:0:0.12"/>
-                                                                            <DoubleAnimation Storyboard.TargetName="thumbDot"
-                                                                                             Storyboard.TargetProperty="Height"
-                                                                                             To="18" Duration="0:0:0.12"/>
-                                                                        </Storyboard>
-                                                                    </BeginStoryboard>
-                                                                </Trigger.EnterActions>
-                                                                <Trigger.ExitActions>
-                                                                    <BeginStoryboard>
-                                                                        <Storyboard>
-                                                                            <DoubleAnimation Storyboard.TargetName="thumbDot"
-                                                                                             Storyboard.TargetProperty="Width"
-                                                                                             To="14" Duration="0:0:0.12"/>
-                                                                            <DoubleAnimation Storyboard.TargetName="thumbDot"
-                                                                                             Storyboard.TargetProperty="Height"
-                                                                                             To="14" Duration="0:0:0.12"/>
-                                                                        </Storyboard>
-                                                                    </BeginStoryboard>
-                                                                </Trigger.ExitActions>
-                                                            </Trigger>
-                                                        </ControlTemplate.Triggers>
-                                                    </ControlTemplate>
-                                                </Setter.Value>
-                                            </Setter>
-                                        </Style>
-                                    </Thumb.Style>
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Path x:Name="thumbShape"
+                                                  Data="M 0,0 L 12,0 L 12,12 L 8,16 L 0,16 Z"
+                                                  Fill="{StaticResource SliderThumbBrush}"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="thumbShape" Property="Fill" Value="#FFFFFF"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
                                 </Thumb>
                             </Track.Thumb>
                         </Track>
@@ -346,7 +451,7 @@
         <Setter Property="Padding" Value="8,5"/>
         <Setter Property="FontSize" Value="{StaticResource FontSizeBody}"/>
         <Setter Property="CaretBrush" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="SelectionBrush" Value="{StaticResource SecondaryAccentBrush}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource AccentDimBrush}"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
@@ -354,8 +459,8 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="{StaticResource RadiusSm}"
-                            SnapsToDevicePixels="True">
+                            SnapsToDevicePixels="True"
+                            apex:ApexClip.CornerCut="6">
                         <ScrollViewer x:Name="PART_ContentHost"
                                       Focusable="False"
                                       Margin="{TemplateBinding Padding}"/>
@@ -368,7 +473,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.2">
+                                                        To="#5E5E60" Duration="0:0:0.2">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -381,7 +486,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.2">
+                                                        To="#29FFFFFF" Duration="0:0:0.2">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -401,7 +506,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#3D3D60" Duration="0:0:0.15"/>
+                                                        To="#5E5E60" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.EnterActions>
@@ -410,7 +515,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.15"/>
+                                                        To="#29FFFFFF" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </MultiTrigger.ExitActions>
@@ -504,9 +609,9 @@
                             <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
                                     MaxHeight="{Binding MaxDropDownHeight, RelativeSource={RelativeSource TemplatedParent}}"
                                     Background="{StaticResource ControlBrush}"
-                                    BorderBrush="{StaticResource AccentBrush}"
+                                    BorderBrush="{StaticResource BorderFocusBrush}"
                                     BorderThickness="1"
-                                    CornerRadius="{StaticResource RadiusSm}">
+                                    apex:ApexClip.CornerCut="6">
                                 <ScrollViewer MaxHeight="{Binding MaxDropDownHeight, RelativeSource={RelativeSource TemplatedParent}}">
                                     <ItemsPresenter/>
                                 </ScrollViewer>
@@ -515,8 +620,8 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsDropDownOpen" Value="True">
-                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
-                            <Setter TargetName="arrow" Property="Stroke" Value="{StaticResource AccentBrush}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource BorderFocusBrush}"/>
+                            <Setter TargetName="arrow" Property="Stroke" Value="{StaticResource TextPrimaryBrush}"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="border" Property="Opacity" Value="0.4"/>
@@ -542,7 +647,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="4"
+                            apex:ApexClip.CornerCut="6"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter/>
                     </Border>
@@ -567,7 +672,7 @@
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="6"
+                            
                             Padding="{TemplateBinding Padding}"
                             MinWidth="{TemplateBinding MinWidth}">
                         <!-- No ScrollViewer = no scrollbar -->
@@ -589,7 +694,7 @@
                 <ControlTemplate TargetType="MenuItem">
                     <Border x:Name="menuItemBorder"
                             Background="Transparent"
-                            CornerRadius="4"
+                            
                             Padding="{TemplateBinding Padding}"
                             Margin="0,1,0,1">
                         <ContentControl Content="{TemplateBinding Header}"
@@ -696,7 +801,7 @@
                                 Background="{StaticResource ControlBrush}"
                                 BorderBrush="{StaticResource BorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="{StaticResource RadiusSm}"
+                                    apex:ApexClip.CornerCut="4"
                                 Margin="0,0,8,0"
                                 VerticalAlignment="Center">
                             <Path x:Name="checkMark"
@@ -718,10 +823,10 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="checkBorder"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15"/>
+                                                        To="#DA292A" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="checkBorder"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#0D260D" Duration="0:0:0.15"/>
+                                                        To="#94161A" Duration="0:0:0.15"/>
                                         <DoubleAnimation Storyboard.TargetName="checkMark"
                                                          Storyboard.TargetProperty="Opacity"
                                                          To="1" Duration="0:0:0.2">
@@ -731,7 +836,7 @@
                                         </DoubleAnimation>
                                         <ColorAnimation Storyboard.TargetName="checkMark"
                                                         Storyboard.TargetProperty="(Path.Stroke).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15"/>
+                                                        To="#FF4747" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -740,10 +845,10 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="checkBorder"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.15"/>
+                                                        To="#29FFFFFF" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="checkBorder"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#1E1E36" Duration="0:0:0.15"/>
+                                                        To="#373737" Duration="0:0:0.15"/>
                                         <DoubleAnimation Storyboard.TargetName="checkMark"
                                                          Storyboard.TargetProperty="Opacity"
                                                          To="0" Duration="0:0:0.1"/>
@@ -758,7 +863,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="checkBorder"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#3D3D60" Duration="0:0:0.12"/>
+                                                        To="#5E5E60" Duration="0:0:0.12"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -767,7 +872,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="checkBorder"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.12"/>
+                                                        To="#29FFFFFF" Duration="0:0:0.12"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
@@ -793,14 +898,14 @@
                                 Background="{StaticResource ControlBrush}"
                                 BorderBrush="{StaticResource BorderBrush}"
                                 BorderThickness="1"
-                                CornerRadius="{StaticResource RadiusSm}"/>
+                                apex:ApexClip.CornerCut="6"/>
                         <Border x:Name="thumb"
                                 Width="16" Height="16"
                                 HorizontalAlignment="Left"
                                 VerticalAlignment="Center"
                                 Margin="3,0,0,0"
-                                Background="{StaticResource TextSecondaryBrush}"
-                                CornerRadius="{StaticResource RadiusSm}">
+                                Background="{StaticResource SuccessBrush}"
+                                apex:ApexClip.CornerCut="4">
                             <Border.RenderTransform>
                                 <TranslateTransform x:Name="thumbShift" X="0"/>
                             </Border.RenderTransform>
@@ -821,13 +926,13 @@
                                         </DoubleAnimation>
                                         <ColorAnimation Storyboard.TargetName="track"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#0D260D" Duration="0:0:0.15"/>
+                                                        To="#94161A" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="track"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15"/>
+                                                        To="#DA292A" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="thumb"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15"/>
+                                                        To="#FFFFFF" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -843,13 +948,13 @@
                                         </DoubleAnimation>
                                         <ColorAnimation Storyboard.TargetName="track"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#1E1E36" Duration="0:0:0.15"/>
+                                                        To="#373737" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="track"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.15"/>
+                                                        To="#29FFFFFF" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="thumb"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#9898B0" Duration="0:0:0.15"/>
+                                                        To="#E0E0E0" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.ExitActions>
@@ -1005,7 +1110,7 @@
                                                          To="1" Duration="0:0:0.15"/>
                                         <ColorAnimation Storyboard.TargetName="selectionRing"
                                                         Storyboard.TargetProperty="(Ellipse.Stroke).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15"/>
+                                                        To="#DA292A" Duration="0:0:0.15"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </Trigger.EnterActions>
@@ -1050,10 +1155,11 @@
     <!-- Reusable card surface style -->
 
     <Style x:Key="CardBorder" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+        <Setter Property="Background" Value="{StaticResource PanelTextureBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="{StaticResource RadiusLg}"/>
+        <Setter Property="apex:ApexClip.CornerCut" Value="14"/>
+        <Setter Property="apex:ApexClip.TopLeftCut" Value="14"/>
         <Setter Property="Padding" Value="16"/>
     </Style>
 
@@ -1071,7 +1177,7 @@
                     <BeginStoryboard>
                         <Storyboard>
                             <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                            To="#3D3D60" Duration="0:0:0.25">
+                                            To="#5E5E60" Duration="0:0:0.25">
                                 <ColorAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut"/>
                                 </ColorAnimation.EasingFunction>
@@ -1083,7 +1189,7 @@
                     <BeginStoryboard>
                         <Storyboard>
                             <ColorAnimation Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                            To="#2A2A4A" Duration="0:0:0.25">
+                                            To="#29FFFFFF" Duration="0:0:0.25">
                                 <ColorAnimation.EasingFunction>
                                     <CubicEase EasingMode="EaseOut"/>
                                 </ColorAnimation.EasingFunction>
@@ -1123,7 +1229,8 @@
                                         <ControlTemplate TargetType="Thumb">
                                             <Border x:Name="thumbBorder"
                                                     Background="{StaticResource BorderFocusBrush}"
-                                                    CornerRadius="4"
+                                                    
+                                                    apex:ApexClip.CornerCut="4"
                                                     Margin="1,4"/>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
@@ -1132,7 +1239,7 @@
                                                             <Storyboard>
                                                                 <ColorAnimation Storyboard.TargetName="thumbBorder"
                                                                                 Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                                                To="#5A5A80" Duration="0:0:0.15"/>
+                                                                                To="#C7C6C7" Duration="0:0:0.15"/>
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </Trigger.EnterActions>
@@ -1141,7 +1248,7 @@
                                                             <Storyboard>
                                                                 <ColorAnimation Storyboard.TargetName="thumbBorder"
                                                                                 Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                                                To="#3D3D60" Duration="0:0:0.15"/>
+                                                                                To="#5E5E60" Duration="0:0:0.15"/>
                                                             </Storyboard>
                                                         </BeginStoryboard>
                                                     </Trigger.ExitActions>
@@ -1247,9 +1354,10 @@
                             Background="{StaticResource BackgroundBrush}"
                             BorderBrush="{StaticResource BorderBrush}"
                             BorderThickness="1"
-                            CornerRadius="{StaticResource RadiusLg}"
                             Margin="6"
-                            Effect="{StaticResource DialogShadowEffect}">
+                            Effect="{StaticResource DialogShadowEffect}"
+                            apex:ApexClip.CornerCut="14"
+                            apex:ApexClip.TopLeftCut="14">
 
                         <DockPanel>
                             <!-- 标题栏 -->
@@ -1318,7 +1426,7 @@
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
         <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="CornerRadius" Value="0"/>
         <Setter Property="Padding" Value="12,8"/>
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontFamily" Value="{StaticResource FontFamilyMono}"/>
@@ -1465,14 +1573,14 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#262645" Duration="0:0:0.15">
+                                                        To="#3E3F43" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
                                         </ColorAnimation>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#3D3D60" Duration="0:0:0.15">
+                                                        To="#5E5E60" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -1485,14 +1593,14 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#1E1E36" Duration="0:0:0.15">
+                                                        To="#373737" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
                                         </ColorAnimation>
                                         <ColorAnimation Storyboard.TargetName="border"
                                                         Storyboard.TargetProperty="(Border.BorderBrush).(SolidColorBrush.Color)"
-                                                        To="#2A2A4A" Duration="0:0:0.15">
+                                                        To="#29FFFFFF" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -1522,7 +1630,7 @@
     <!-- Primary Icon Button (Accent color) -->
     <Style x:Key="PrimaryIconButton" TargetType="{x:Type controls:IconButton}" BasedOn="{StaticResource {x:Type controls:IconButton}}">
         <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="Foreground" Value="#FF000000"/>
+        <Setter Property="Foreground" Value="#FFFFFFFF"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="FontWeight" Value="Bold"/>
     </Style>
@@ -1603,7 +1711,8 @@
                         <!-- 背景 -->
                         <Border x:Name="BackgroundBorder"
                                 Background="Transparent"
-                                CornerRadius="{StaticResource RadiusSm}"
+                                
+                                apex:ApexClip.CornerCut="6"
                                 Margin="4,2"/>
 
                         <!-- 图标 -->
@@ -1628,7 +1737,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="BackgroundBorder"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#262645" Duration="0:0:0.15">
+                                                        To="#3E3F43" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -1641,7 +1750,7 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="BackgroundBorder"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#1E1E36" Duration="0:0:0.15">
+                                                        To="#373737" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
@@ -1659,14 +1768,14 @@
                                     <Storyboard>
                                         <ColorAnimation Storyboard.TargetName="Indicator"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#00FF00" Duration="0:0:0.15">
+                                                        To="#DA292A" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>
                                         </ColorAnimation>
                                         <ColorAnimation Storyboard.TargetName="BackgroundBorder"
                                                         Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
-                                                        To="#1E1E36" Duration="0:0:0.15">
+                                                        To="#373737" Duration="0:0:0.15">
                                             <ColorAnimation.EasingFunction>
                                                 <CubicEase EasingMode="EaseOut"/>
                                             </ColorAnimation.EasingFunction>

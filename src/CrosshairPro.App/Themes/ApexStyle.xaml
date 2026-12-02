@@ -1,0 +1,1143 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:po="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options"
+                    xmlns:apex="clr-namespace:CrosshairPro.App.Helpers"
+                    xmlns:controls="clr-namespace:CrosshairPro.App.Controls"
+                    xmlns:loc="clr-namespace:CrosshairPro.App.Localization"
+                    xmlns:vm="clr-namespace:CrosshairPro.App.ViewModels">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         APEX STYLE — 页级主题字典（仅 ApexPage 合并，全局霓虹绿不受影响）
+         视觉基线：.claude/temp/apex-settings/design-spec.md（炭黑三层 + Apex 红电压 + 45° 斜切）
+         纪律：零硬编码颜色（一律 Apex.* token）；红仅允许出现在激活 Tab / 分组左饰条 /
+         toggle ON / 主按钮 / 下拉选中项 / 红章；画刷全部 Freeze（沿用 DesignTokens 契约）
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ── 背景三层明度阶梯 ── -->
+    <Color x:Key="Apex.BgDeepColor">#171519</Color>
+    <Color x:Key="Apex.BgPanelColor">#2D2F31</Color>
+    <Color x:Key="Apex.BgRaisedColor">#3E3F43</Color>
+    <Color x:Key="Apex.BgControlColor">#373737</Color>
+    <Color x:Key="Apex.BgSunkenColor">#262228</Color>
+    <Color x:Key="Apex.BgGrooveColor">#1B1A1F</Color>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.BgDeepBrush" Color="{StaticResource Apex.BgDeepColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.BgPanelBrush" Color="{StaticResource Apex.BgPanelColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.BgRaisedBrush" Color="{StaticResource Apex.BgRaisedColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.BgControlBrush" Color="{StaticResource Apex.BgControlColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.BgSunkenBrush" Color="{StaticResource Apex.BgSunkenColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.BgGrooveBrush" Color="{StaticResource Apex.BgGrooveColor}"/>
+
+    <!-- ── 线与描边（Alpha 表达，不用 Shape.Opacity） ── -->
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.LineBrush" Color="#29FFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.LineSoftBrush" Color="#1AFFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.LineStrongBrush" Color="#59FFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.RowLineBrush" Color="#0DFFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.HoverWashBrush" Color="#0DFFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TopLightBrush" Color="#0DFFFFFF"/>
+
+    <!-- ── Apex 红电压 ── -->
+    <Color x:Key="Apex.AccentColor">#DA292A</Color>
+    <Color x:Key="Apex.AccentHoverColor">#FF4747</Color>
+    <Color x:Key="Apex.AccentDeepColor">#94161A</Color>
+    <Color x:Key="Apex.AccentStampColor">#B21C27</Color>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.AccentBrush" Color="{StaticResource Apex.AccentColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.AccentHoverBrush" Color="{StaticResource Apex.AccentHoverColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.AccentDeepBrush" Color="{StaticResource Apex.AccentDeepColor}"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.AccentStampBrush" Color="{StaticResource Apex.AccentStampColor}"/>
+    <LinearGradientBrush po:Freeze="True" x:Key="Apex.TabUnderlineBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource Apex.AccentDeepColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource Apex.AccentColor}" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush po:Freeze="True" x:Key="Apex.ToggleOnBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{StaticResource Apex.AccentDeepColor}" Offset="0"/>
+        <GradientStop Color="{StaticResource Apex.AccentColor}" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush po:Freeze="True" x:Key="Apex.BtnRedBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#99A30606" Offset="0"/>
+        <GradientStop Color="#FFA30606" Offset="0.71"/>
+        <GradientStop Color="#00A30606" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush po:Freeze="True" x:Key="Apex.BtnRedHoverBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#99BD0A0A" Offset="0"/>
+        <GradientStop Color="#FFBD0A0A" Offset="0.71"/>
+        <GradientStop Color="#00BD0A0A" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ── 文字四阶 ── -->
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TextStrongBrush" Color="#FFFFFF"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TextPrimaryBrush" Color="#D6D7DB"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TextSecondaryBrush" Color="#959595"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TextDisabledBrush" Color="#6D6B6D"/>
+
+    <!-- ── 滑条三件套 ── -->
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TrackBrush" Color="#5E5E60"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.TrackHoverBrush" Color="#6A6C6E"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.FillBrush" Color="#C7C6C7"/>
+    <SolidColorBrush po:Freeze="True" x:Key="Apex.HandleBrush" Color="#E0E0E0"/>
+
+    <!-- ── 分组头渐变 ── -->
+    <LinearGradientBrush po:Freeze="True" x:Key="Apex.GroupHeadBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#14FFFFFF" Offset="0"/>
+        <GradientStop Color="#05FFFFFF" Offset="0.7"/>
+        <GradientStop Color="#00FFFFFF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- ── 氛围层画刷 ── -->
+    <RadialGradientBrush po:Freeze="True" x:Key="Apex.AtmoBaseBrush" Center="0.68,0.18" RadiusX="0.95" RadiusY="0.85">
+        <GradientStop Color="#FF201D22" Offset="0"/>
+        <GradientStop Color="#FF171519" Offset="0.52"/>
+        <GradientStop Color="#FF0F0E11" Offset="1"/>
+    </RadialGradientBrush>
+    <RadialGradientBrush po:Freeze="True" x:Key="Apex.AtmoRedBrush" Center="1,0" RadiusX="0.55" RadiusY="0.45">
+        <GradientStop Color="#1ADA292A" Offset="0"/>
+        <GradientStop Color="#00DA292A" Offset="0.68"/>
+    </RadialGradientBrush>
+    <LinearGradientBrush po:Freeze="True" x:Key="Apex.AtmoSweepBrush" StartPoint="0.1,0" EndPoint="0.9,1">
+        <GradientStop Color="#00FFFFFF" Offset="0.30"/>
+        <GradientStop Color="#0DFFFFFF" Offset="0.46"/>
+        <GradientStop Color="#00FFFFFF" Offset="0.62"/>
+    </LinearGradientBrush>
+    <DrawingBrush po:Freeze="True" x:Key="Apex.ScanLinesBrush" Viewport="0,0,3,3" TileMode="Tile"
+                  Viewbox="0,0,3,3" ViewboxUnits="Absolute" ViewportUnits="Absolute">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Geometry="M 0,0 H 3 V 1 H 0 Z" Brush="#05FFFFFF"/>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <!-- ── 字体（嵌入 OFL 字体 + 雅黑回退；pack URI 指向 Assets/Fonts 资源目录） ── -->
+    <FontFamily x:Key="Apex.FontDisplay">pack://application:,,,/CrosshairPro;component/Assets/Fonts/#Teko, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="Apex.FontUi">pack://application:,,,/CrosshairPro;component/Assets/Fonts/#Rajdhani, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="Apex.FontMono">pack://application:,,,/CrosshairPro;component/Assets/Fonts/#Share Tech Mono, Cascadia Code, Consolas</FontFamily>
+
+    <!-- ── 字号 / 切角尺寸 ── -->
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.FsPageTitle">22</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.FsTab">15</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.FsGroup">16</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.FsLabel">14</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.FsEnSub">10</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.FsMono">11</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.CutPanel">14</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.CutBtn">8</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.CutCtl">6</sys:Double>
+    <sys:Double xmlns:sys="clr-namespace:System;assembly=mscorlib" x:Key="Apex.CutChip">4</sys:Double>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         页级隐式样式（覆盖 App 级隐式样式的 Apex 版本）
+         ═══════════════════════════════════════════════════════════ -->
+    <Style TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Apex.FontUi}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+    </Style>
+
+    <Style TargetType="ToolTip">
+        <Setter Property="Background" Value="{StaticResource Apex.BgPanelBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Apex.LineBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="1"
+                            Padding="{TemplateBinding Padding}"
+                            apex:ApexClip.CornerCut="6">
+                        <ContentPresenter/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         既有键位换肤（页内 StaticResource 优先命中本字典 → 三通道区零改动换皮）
+         ═══════════════════════════════════════════════════════════ -->
+    <Style x:Key="SectionHeader" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextSecondaryBrush}"/>
+        <Setter Property="FontSize" Value="{StaticResource Apex.FsMono}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontFamily" Value="{StaticResource Apex.FontMono}"/>
+        <Setter Property="Margin" Value="0,0,0,8"/>
+        <Style.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="CardBorder" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Apex.BgPanelBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Apex.LineSoftBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="apex:ApexClip.CornerCut" Value="14"/>
+        <Setter Property="apex:ApexClip.TopLeftCut" Value="14"/>
+    </Style>
+
+    <!-- 主按钮：红渐变平行四边形（skew ±12°，红章外的唯一大面积红） -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Apex.BtnRedBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextStrongBrush}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="{StaticResource Apex.FsLabel}"/>
+        <Setter Property="Padding" Value="26,8"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <SkewTransform AngleX="-12"/>
+                            </Border.RenderTransform>
+                            <ContentPresenter x:Name="content"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center">
+                                <ContentPresenter.RenderTransform>
+                                    <SkewTransform AngleX="12"/>
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Apex.BtnRedHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Apex.AccentDeepBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 次级按钮：灰盒右下切角 -->
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Apex.BgControlBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+        <Setter Property="FontSize" Value="{StaticResource Apex.FsLabel}"/>
+        <Setter Property="Padding" Value="18,7"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True"
+                            apex:ApexClip.CornerCut="{StaticResource Apex.CutBtn}">
+                        <ContentPresenter x:Name="content"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          TextBlock.Foreground="{TemplateBinding Foreground}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Apex.TextStrongBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Apex.BgSunkenBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="CustomTextBox" TargetType="TextBox">
+        <Setter Property="Background" Value="{StaticResource Apex.BgControlBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextStrongBrush}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource Apex.AccentDeepBrush}"/>
+        <Setter Property="FontSize" Value="{StaticResource Apex.FsLabel}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="border"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True"
+                            apex:ApexClip.CornerCut="{StaticResource Apex.CutCtl}">
+                        <ScrollViewer x:Name="PART_ContentHost" Focusable="False" Margin="0"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsFocused" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="NumericTextBox" TargetType="TextBox" BasedOn="{StaticResource CustomTextBox}">
+        <Setter Property="Padding" Value="4,3"/>
+        <Setter Property="TextAlignment" Value="Center"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <!-- 下拉：沿用防冻结三件套结构（ClickMode=Press + Focusable=False + AllowsTransparency），Apex 换皮 -->
+    <Style x:Key="CustomComboBox" TargetType="ComboBox">
+        <Setter Property="Background" Value="{StaticResource Apex.BgControlBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextStrongBrush}"/>
+        <Setter Property="FontSize" Value="{StaticResource Apex.FsLabel}"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Border x:Name="border"
+                                Grid.ColumnSpan="2"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True"
+                                apex:ApexClip.CornerCut="{StaticResource Apex.CutCtl}"/>
+                        <ToggleButton x:Name="toggleButton"
+                                      Grid.ColumnSpan="2"
+                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      Focusable="False"
+                                      ClickMode="Press">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="Transparent" BorderThickness="0"/>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="contentPresenter"
+                                          Grid.Column="0"
+                                          Margin="{TemplateBinding Padding}"
+                                          HorizontalAlignment="Left"
+                                          VerticalAlignment="Center"
+                                          IsHitTestVisible="False"
+                                          Content="{TemplateBinding SelectionBoxItem}"
+                                          ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"
+                                          TextBlock.Foreground="{StaticResource Apex.TextStrongBrush}"/>
+                        <Border Grid.Column="1" Width="24" Margin="0,0,4,0"
+                                Background="Transparent" IsHitTestVisible="False"
+                                HorizontalAlignment="Right">
+                            <Path x:Name="arrow" Data="M 0,0 L 4,4 L 8,0"
+                                  Stroke="{StaticResource Apex.TextSecondaryBrush}"
+                                  StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Width="8" Height="6"/>
+                        </Border>
+                        <Popup x:Name="Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen}"
+                               Placement="Bottom"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               PopupAnimation="Slide"
+                               HorizontalOffset="-1" VerticalOffset="2">
+                            <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                    MaxHeight="{Binding MaxDropDownHeight, RelativeSource={RelativeSource TemplatedParent}}"
+                                    Background="{StaticResource Apex.BgSunkenBrush}"
+                                    BorderBrush="{StaticResource Apex.LineStrongBrush}"
+                                    BorderThickness="1"
+                                    apex:ApexClip.CornerCut="{StaticResource Apex.CutCtl}">
+                                <ScrollViewer MaxHeight="{Binding MaxDropDownHeight, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ItemsPresenter/>
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsDropDownOpen" Value="True">
+                            <Setter TargetName="arrow" Property="Stroke" Value="{StaticResource Apex.TextStrongBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 下拉项：悬停提亮，选中红字+红短条（红色纪律第⑥处） -->
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Grid Background="Transparent">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Rectangle x:Name="selBar" Grid.Column="0" Width="2" Height="12"
+                                   Fill="{StaticResource Apex.AccentBrush}" Margin="8,0,6,0" Visibility="Collapsed"/>
+                        <Border x:Name="bd" Grid.Column="1" Background="Transparent" Padding="2,5">
+                            <ContentPresenter x:Name="content"/>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Apex.TextStrongBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="selBar" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="content" Property="TextBlock.Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 滑条：浅灰填充段压深灰轨道（Track DecreaseRepeatButton 天然按 Value 分配宽度） -->
+    <Style x:Key="CustomSlider" TargetType="Slider">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Height" Value="28"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid VerticalAlignment="Center" Margin="0,4">
+                        <Border Height="4" VerticalAlignment="Center" Background="{StaticResource Apex.TrackBrush}"/>
+                        <Track x:Name="PART_Track" VerticalAlignment="Center">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.DecreaseLarge}">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Rectangle Fill="{StaticResource Apex.FillBrush}" Height="4"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="{x:Static Slider.IncreaseLarge}">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Rectangle Fill="Transparent" Height="4"/>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.IncreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb Cursor="Hand">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Path x:Name="thumbShape"
+                                                  Data="M 0,0 L 12,0 L 12,12 L 8,16 L 0,16 Z"
+                                                  Fill="{StaticResource Apex.HandleBrush}"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="thumbShape" Property="Fill" Value="#FFFFFF"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 开关：40×18 矩形切角拨杆，ON=红渐变（红色纪律第③处）；保持 CheckBox 类型以兼容 Click 级联与 ElementName 绑定 -->
+    <Style x:Key="ToggleSwitch" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Grid Background="Transparent" Width="40" Height="18" VerticalAlignment="Center">
+                        <Border x:Name="track" Background="{StaticResource Apex.TrackBrush}"
+                                apex:ApexClip.CornerCut="{StaticResource Apex.CutCtl}"/>
+                        <Border x:Name="thumb" Width="14" Height="14"
+                                HorizontalAlignment="Left" VerticalAlignment="Center" Margin="2,0,0,0"
+                                Background="{StaticResource Apex.HandleBrush}"
+                                apex:ApexClip.CornerCut="{StaticResource Apex.CutChip}">
+                            <Border.RenderTransform>
+                                <TranslateTransform x:Name="thumbShift" X="0"/>
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="thumbShift"
+                                                         Storyboard.TargetProperty="X"
+                                                         To="22" Duration="0:0:0.15">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="thumbShift"
+                                                         Storyboard.TargetProperty="X"
+                                                         To="0" Duration="0:0:0.15">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                            <Setter TargetName="track" Property="Background" Value="{StaticResource Apex.ToggleOnBrush}"/>
+                            <Setter TargetName="thumb" Property="Background" Value="{StaticResource Apex.TextStrongBrush}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="IsChecked" Value="False"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="track" Property="Background" Value="{StaticResource Apex.TrackHoverBrush}"/>
+                            <Setter TargetName="thumb" Property="Background" Value="#FFFFFF"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 滚动条：细凹槽 + 浅灰滑块 -->
+    <Style x:Key="CustomScrollBar" TargetType="ScrollBar">
+        <Setter Property="Width" Value="10"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Grid.Row="1" Background="{StaticResource Apex.BgGrooveBrush}" Margin="1,0"/>
+                        <Track x:Name="PART_Track" Grid.Row="1" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb Cursor="Hand">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border x:Name="thumbBorder" Background="{StaticResource Apex.FillBrush}"
+                                                    Margin="2,4" apex:ApexClip.CornerCut="{StaticResource Apex.CutChip}"/>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="thumbBorder" Property="Background" Value="{StaticResource Apex.HandleBrush}"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SmoothScrollViewer" TargetType="{x:Type controls:SmoothScrollViewer}">
+        <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+        <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+        <Setter Property="ScrollDuration" Value="250"/>
+        <Setter Property="ScrollStep" Value="120"/>
+        <Setter Property="EasingMode" Value="EaseOut"/>
+        <Setter Property="IsSmoothScrollEnabled" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:SmoothScrollViewer}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ScrollContentPresenter Grid.Column="0"
+                                                CanContentScroll="False"
+                                                CanHorizontallyScroll="False"
+                                                CanVerticallyScroll="True"
+                                                Content="{TemplateBinding Content}"
+                                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                Margin="0,0,8,0"/>
+                        <ScrollBar x:Name="PART_VerticalScrollBar"
+                                   Grid.Column="1"
+                                   Orientation="Vertical"
+                                   Value="{TemplateBinding VerticalOffset}"
+                                   ViewportSize="{TemplateBinding ViewportHeight}"
+                                   Maximum="{TemplateBinding ScrollableHeight}"
+                                   Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                   Style="{StaticResource CustomScrollBar}"/>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 键位绑定手风琴（沿用全局 Expander 模板结构，Apex 换皮） -->
+    <Style x:Key="CustomExpander" TargetType="Expander">
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <ToggleButton x:Name="HeaderSite"
+                                      Grid.Row="0"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      Cursor="Hand"
+                                      Padding="0,6">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Grid Background="Transparent">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Path x:Name="arrow"
+                                              Grid.Column="0"
+                                              Data="M 0,0 L 4,4 L 0,8"
+                                              Stroke="{StaticResource Apex.TextSecondaryBrush}"
+                                              StrokeThickness="1.5"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"
+                                              VerticalAlignment="Center"
+                                              Margin="0,0,10,0"
+                                              RenderTransformOrigin="0.5,0.5">
+                                            <Path.RenderTransform>
+                                                <RotateTransform x:Name="arrowRotation" Angle="0"/>
+                                            </Path.RenderTransform>
+                                        </Path>
+                                        <ContentPresenter Grid.Column="1"
+                                                          Content="{Binding Header, RelativeSource={RelativeSource AncestorType=Expander}}"
+                                                          VerticalAlignment="Center"/>
+                                    </Grid>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ExpandSite" Grid.Row="1" Margin="0,4,0,0" Visibility="Collapsed"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="arrowRotation"
+                                                         Storyboard.TargetProperty="Angle"
+                                                         To="90" Duration="0:0:0.2">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="arrowRotation"
+                                                         Storyboard.TargetProperty="Angle"
+                                                         To="0" Duration="0:0:0.2">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                            <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 键位芯片 -->
+    <Style x:Key="ApexKeyChip" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Apex.BgControlBrush}"/>
+        <Setter Property="Padding" Value="10,4"/>
+        <Setter Property="Margin" Value="0,0,6,4"/>
+        <Setter Property="apex:ApexClip.CornerCut" Value="{StaticResource Apex.CutChip}"/>
+    </Style>
+
+    <!-- ═══ 大表单构件：组头（红左饰条）与选项行（分割线+悬浮） ═══ -->
+    <Style x:Key="ApexFormHead" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Apex.GroupHeadBrush}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Apex.AccentBrush}"/>
+        <Setter Property="BorderThickness" Value="3,0,0,0"/>
+        <Setter Property="Padding" Value="10,6"/>
+        <Setter Property="Margin" Value="0,18,0,2"/>
+    </Style>
+    <Style x:Key="ApexFormRow" TargetType="Border">
+        <Setter Property="MinHeight" Value="42"/>
+        <Setter Property="Padding" Value="12,5"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Apex.RowLineBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="SnapsToDevicePixels" Value="True"/>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="{StaticResource Apex.HoverWashBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         页内分组 Tab（平行四边形 + 双语文案；DataTrigger 选中态由派生样式驱动）
+         ═══════════════════════════════════════════════════════════ -->
+    <Style x:Key="ApexSectionTabBase" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource Apex.HoverWashBrush}"/>
+        <Setter Property="Foreground" Value="{StaticResource Apex.TextSecondaryBrush}"/>
+        <Setter Property="Tag" Value=""/>
+        <Setter Property="FontFamily" Value="{StaticResource Apex.FontDisplay}"/>
+        <Setter Property="Padding" Value="24,6"/>
+        <Setter Property="Margin" Value="0,0,4,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Bg" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                            <Border.RenderTransform>
+                                <SkewTransform AngleX="-12"/>
+                            </Border.RenderTransform>
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              TextBlock.Foreground="{TemplateBinding Foreground}">
+                                <ContentPresenter.RenderTransform>
+                                    <SkewTransform AngleX="12"/>
+                                </ContentPresenter.RenderTransform>
+                            </ContentPresenter>
+                        </Border>
+                        <Border x:Name="Underline" Height="2" VerticalAlignment="Bottom" Margin="14,0"
+                                Background="{StaticResource Apex.TabUnderlineBrush}" Visibility="Collapsed"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="sel">
+                            <Setter TargetName="Underline" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="Tag" Value=""/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="Bg" Property="Background" Value="#14FFFFFF"/>
+                            <Setter Property="Foreground" Value="{StaticResource Apex.TextPrimaryBrush}"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ApexSectionTabLaunch" TargetType="Button" BasedOn="{StaticResource ApexSectionTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="0">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSectionTabVideo" TargetType="Button" BasedOn="{StaticResource ApexSectionTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="1">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSectionTabGame" TargetType="Button" BasedOn="{StaticResource ApexSectionTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSectionIndex}" Value="2">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- 游戏内设置二级 Tab（同模板，小号） -->
+    <Style x:Key="ApexSubTabBase" TargetType="Button" BasedOn="{StaticResource ApexSectionTabBase}">
+        <Setter Property="Padding" Value="16,4"/>
+        <Setter Property="Margin" Value="0,0,3,0"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style x:Key="ApexQualitySubTab0" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedQualitySubIndex}" Value="0">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexQualitySubTab1" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedQualitySubIndex}" Value="1">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexGameSubTab0" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedGameSubIndex}" Value="0">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexGameSubTab1" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedGameSubIndex}" Value="1">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexGameSubTab2" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedGameSubIndex}" Value="2">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexGameSubTab3" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedGameSubIndex}" Value="3">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSubTab0" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSubSectionIndex}" Value="0">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSubTab1" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSubSectionIndex}" Value="1">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSubTab2" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSubSectionIndex}" Value="2">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSubTab3" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSubSectionIndex}" Value="3">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ApexSubTab4" TargetType="Button" BasedOn="{StaticResource ApexSubTabBase}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding SelectedSubSectionIndex}" Value="4">
+                <Setter Property="Background" Value="{StaticResource Apex.BgRaisedBrush}"/>
+                <Setter Property="Foreground" Value="{StaticResource Apex.AccentHoverBrush}"/>
+                <Setter Property="Tag" Value="sel"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         游戏内设置目录（数据驱动）模板：Tab → 分组 → 选项行（按 Type 换 ControlTemplate）
+         ═══════════════════════════════════════════════════════════ -->
+    <DataTemplate x:Key="OptDropdownTpl">
+        <ComboBox Width="230" MinWidth="180"
+                  ItemsSource="{Binding Values}"
+                  SelectedItem="{Binding SelectedValue, Mode=TwoWay}"
+                  Style="{StaticResource CustomComboBox}"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="OptToggleTpl">
+        <CheckBox IsChecked="{Binding IsOn, Mode=TwoWay}" Style="{StaticResource ToggleSwitch}"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="OptSliderTpl">
+        <StackPanel Orientation="Horizontal">
+            <Slider Width="220" Margin="0,0,12,0"
+                    Minimum="{Binding Min}" Maximum="{Binding Max}"
+                    SmallChange="{Binding Step}" LargeChange="{Binding Step}"
+                    Value="{Binding SliderValue, Mode=TwoWay}"
+                    Style="{StaticResource CustomSlider}"/>
+            <TextBlock Text="{Binding SliderText}"
+                       FontFamily="{StaticResource Apex.FontDisplay}" FontSize="16" FontWeight="Bold"
+                       Foreground="{StaticResource Apex.TextStrongBrush}"
+                       MinWidth="52" TextAlignment="Right" VerticalAlignment="Center"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- 本地化转换器实例（Apex 字典自持一份，键在数据模型中随语言切换刷新） -->
+    <local:LocalizedTextConverter x:Key="Apex.Loc" xmlns:local="clr-namespace:CrosshairPro.App"/>
+
+    <DataTemplate x:Key="OptButtonTpl">
+        <Button Style="{StaticResource SecondaryButton}" ContentStringFormat="{}{0} ›">
+            <Button.Content>
+                <MultiBinding Converter="{StaticResource Apex.Loc}">
+                    <Binding Path="NameResKey"/>
+                    <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                </MultiBinding>
+            </Button.Content>
+        </Button>
+    </DataTemplate>
+
+    <DataTemplate x:Key="OptKeybindTpl">
+        <Expander Style="{StaticResource CustomExpander}">
+            <Expander.Header>
+                <TextBlock Text="{Binding KeybindRows.Count, StringFormat={}{0} BINDINGS}"
+                           FontFamily="{StaticResource Apex.FontMono}" FontSize="{StaticResource Apex.FsMono}"
+                           Foreground="{StaticResource Apex.TextSecondaryBrush}" VerticalAlignment="Center"/>
+            </Expander.Header>
+            <ItemsControl ItemsSource="{Binding KeybindRows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,0,2" MinHeight="34" Padding="10,4"
+                                Background="{StaticResource Apex.BgSunkenBrush}"
+                                apex:ApexClip.CornerCut="{StaticResource Apex.CutChip}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Label}" VerticalAlignment="Center"
+                                       FontSize="13" Foreground="{StaticResource Apex.TextPrimaryBrush}"/>
+                            <ContentControl Grid.Column="1" Content="{Binding}"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center">
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ContentControl">
+                                                    <ItemsControl ItemsSource="{Binding Keys}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <StackPanel Orientation="Horizontal"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border Style="{StaticResource ApexKeyChip}">
+                                                                    <TextBlock Text="{Binding}"
+                                                                               FontFamily="{StaticResource Apex.FontMono}"
+                                                                               FontSize="{StaticResource Apex.FsMono}"
+                                                                               Foreground="{StaticResource Apex.TextPrimaryBrush}"/>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <!-- 无默认绑定行：显示 — 占位芯片 -->
+                                            <DataTrigger Binding="{Binding Keys.Count}" Value="0">
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ContentControl">
+                                                            <Border Style="{StaticResource ApexKeyChip}">
+                                                                <TextBlock Text="—"
+                                                                           FontFamily="{StaticResource Apex.FontMono}"
+                                                                           FontSize="{StaticResource Apex.FsMono}"
+                                                                           FontStyle="Italic"
+                                                                           Foreground="{StaticResource Apex.TextDisabledBrush}"/>
+                                                            </Border>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
+                        </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Expander>
+    </DataTemplate>
+
+    <!-- 选项行：标签（zh 名 + EN 副标 + 可选 configKey）居左，控件按 Type 右侧切换；隔行条纹 + 悬浮 -->
+    <DataTemplate x:Key="ApexOptionRowTpl">
+        <Border x:Name="row" MinHeight="44" Padding="12,4"
+                BorderBrush="{StaticResource Apex.RowLineBrush}" BorderThickness="0,0,0,1"
+                ToolTip="{Binding Note}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="{StaticResource Apex.HoverWashBrush}"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock FontSize="{StaticResource Apex.FsLabel}">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                <Binding Path="NameResKey"/>
+                                <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Text="{Binding NameEnUpper}"
+                               FontSize="9" Foreground="{StaticResource Apex.TextDisabledBrush}"
+                               Margin="0,1,0,0"/>
+                    <TextBlock Text="{Binding ConfigKey}"
+                               FontFamily="{StaticResource Apex.FontMono}" FontSize="{StaticResource Apex.FsMono}"
+                               Foreground="{StaticResource Apex.TextDisabledBrush}" Margin="0,2,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.ShowConfigKeys, RelativeSource={RelativeSource AncestorType=UserControl}}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+                <ContentControl Grid.Column="1" Content="{Binding}" VerticalAlignment="Center">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Setter Property="ContentTemplate" Value="{StaticResource OptDropdownTpl}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Type}" Value="Slider">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource OptSliderTpl}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Type}" Value="Toggle">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource OptToggleTpl}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Type}" Value="Keybind">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource OptKeybindTpl}"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Type}" Value="Button">
+                                    <Setter Property="ContentTemplate" Value="{StaticResource OptButtonTpl}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
+            </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding IsLocked}" Value="True">
+                <Setter TargetName="row" Property="Opacity" Value="0.55"/>
+                <Setter TargetName="row" Property="IsHitTestVisible" Value="False"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- 分组模板：红色左饰条分组头 + 选项行列表 -->
+    <DataTemplate x:Key="ApexGroupTpl">
+        <StackPanel Margin="0,12,0,0">
+            <Border Background="{StaticResource Apex.GroupHeadBrush}"
+                    BorderBrush="{StaticResource Apex.AccentBrush}"
+                    BorderThickness="3,0,0,0"
+                    Padding="10,6" Margin="0,0,0,2">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" FontFamily="{StaticResource Apex.FontDisplay}" FontSize="{StaticResource Apex.FsGroup}"
+                               FontWeight="Bold" Foreground="{StaticResource Apex.TextStrongBrush}" VerticalAlignment="Bottom">
+                        <TextBlock.Text>
+                            <MultiBinding Converter="{StaticResource Apex.Loc}">
+                                <Binding Path="NameResKey"/>
+                                <Binding Path="CurrentCulture" Source="{x:Static loc:LocalizationProvider.Instance}"/>
+                            </MultiBinding>
+                        </TextBlock.Text>
+                    </TextBlock>
+                    <TextBlock Grid.Column="1" Text="{Binding NameEnUpper}"
+                               FontSize="{StaticResource Apex.FsEnSub}" Foreground="{StaticResource Apex.TextSecondaryBrush}"
+                               VerticalAlignment="Bottom" Margin="10,0,0,2"/>
+                    <TextBlock Grid.Column="2" Text="{Binding OptionCount, StringFormat={}{0} OPTIONS}"
+                               FontFamily="{StaticResource Apex.FontMono}" FontSize="{StaticResource Apex.FsMono}"
+                               Foreground="{StaticResource Apex.TextDisabledBrush}" HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom"/>
+                </Grid>
+            </Border>
+            <ItemsControl ItemsSource="{Binding Options}" ItemTemplate="{StaticResource ApexOptionRowTpl}"/>
+        </StackPanel>
+    </DataTemplate>
+
+</ResourceDictionary>

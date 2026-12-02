@@ -16,7 +16,8 @@
         <game:ConfigItemTemplateSelector x:Key="ConfigItemSelector">
             <game:ConfigItemTemplateSelector.BoolTemplate>
                 <DataTemplate>
-                    <Grid Margin="0,10,0,0">
+                    <Border Style="{StaticResource ApexFormRow}">
+<Grid Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -27,11 +28,13 @@
                                   IsChecked="{Binding Value, Mode=TwoWay}"
                                   Style="{StaticResource ToggleSwitch}"/>
                     </Grid>
+                                        </Border>
                 </DataTemplate>
             </game:ConfigItemTemplateSelector.BoolTemplate>
             <game:ConfigItemTemplateSelector.IntTemplate>
                 <DataTemplate>
-                    <Grid Margin="0,10,0,0">
+                    <Border Style="{StaticResource ApexFormRow}">
+<Grid Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="160"/>
@@ -48,11 +51,13 @@
                                  Text="{Binding Value, Mode=TwoWay}"
                                  Style="{StaticResource NumericTextBox}"/>
                     </Grid>
+                                        </Border>
                 </DataTemplate>
             </game:ConfigItemTemplateSelector.IntTemplate>
             <game:ConfigItemTemplateSelector.EnumTemplate>
                 <DataTemplate>
-                    <Grid Margin="0,10,0,0">
+                    <Border Style="{StaticResource ApexFormRow}">
+<Grid Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -64,11 +69,13 @@
                                   SelectedItem="{Binding Value, Mode=TwoWay}"
                                   Style="{StaticResource CustomComboBox}"/>
                     </Grid>
+                                        </Border>
                 </DataTemplate>
             </game:ConfigItemTemplateSelector.EnumTemplate>
             <game:ConfigItemTemplateSelector.StringTemplate>
                 <DataTemplate>
-                    <Grid Margin="0,10,0,0">
+                    <Border Style="{StaticResource ApexFormRow}">
+<Grid Margin="0,10,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -79,6 +86,7 @@
                                  Text="{Binding Value, Mode=TwoWay}"
                                  Style="{StaticResource CustomTextBox}"/>
                     </Grid>
+                                        </Border>
                 </DataTemplate>
             </game:ConfigItemTemplateSelector.StringTemplate>
         </game:ConfigItemTemplateSelector>
@@ -148,7 +156,8 @@
                                  FontSize="12"/>
 
                         <!-- 字符计数 -->
-                        <Grid Margin="0,6,0,0">
+                        <Border Style="{StaticResource ApexFormRow}">
+<Grid Margin="0,6,0,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
                                 <ColumnDefinition Width="Auto"/>
@@ -158,6 +167,7 @@
                                        Foreground="{DynamicResource TextSecondaryBrush}"
                                        FontSize="11"/>
                         </Grid>
+                                        </Border>
 
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
                             <Button Content="{loc:Loc Key=Cs2.CopyToClipboard}"

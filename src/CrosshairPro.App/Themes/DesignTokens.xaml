@@ -4,7 +4,7 @@
 
     <!-- ═══════════════════════════════════════════════════════════
          DESIGN TOKENS — CrosshairPro
-         Gaming-precision dark UI: deep space purple + neon accent
+         Gaming-precision dark UI: Apex charcoal 3-tier ladder + red voltage (#DA292A family), 45-degree cut corners
          画笔全部冻结（PresentationOptions:Freeze）：主题令牌运行时不可变；
          冻结后模板内属性路径动画（如 ToggleSwitch/按钮悬停的 ColorAnimation）
          会在元素实例上自动克隆画笔，避免原地改写全局共享资源污染全应用颜色
@@ -13,37 +13,37 @@
     <!-- ── COLOR SYSTEM ── -->
 
     <!-- Backgrounds (3-level depth) -->
-    <Color x:Key="BackgroundColor">#0D0D1A</Color>
-    <Color x:Key="SurfaceColor">#161628</Color>
-    <Color x:Key="ControlColor">#1E1E36</Color>
-    <Color x:Key="ControlHoverColor">#262645</Color>
-    <Color x:Key="ControlPressedColor">#1A1A30</Color>
+    <Color x:Key="BackgroundColor">#171519</Color>
+    <Color x:Key="SurfaceColor">#2D2F31</Color>
+    <Color x:Key="ControlColor">#373737</Color>
+    <Color x:Key="ControlHoverColor">#3E3F43</Color>
+    <Color x:Key="ControlPressedColor">#262228</Color>
 
     <!-- Borders -->
-    <Color x:Key="BorderColor">#2A2A4A</Color>
-    <Color x:Key="BorderFocusColor">#3D3D60</Color>
+    <Color x:Key="BorderColor">#29FFFFFF</Color>
+    <Color x:Key="BorderFocusColor">#5E5E60</Color>
 
     <!-- Text -->
-    <Color x:Key="TextPrimaryColor">#F0F0F5</Color>
-    <Color x:Key="TextSecondaryColor">#9898B0</Color>
-    <Color x:Key="TextDisabledColor">#5A5A78</Color>
+    <Color x:Key="TextPrimaryColor">#D6D7DB</Color>
+    <Color x:Key="TextSecondaryColor">#959595</Color>
+    <Color x:Key="TextDisabledColor">#6D6B6D</Color>
 
     <!-- Accent: Neon Green (signal = active / on / enabled) -->
-    <Color x:Key="AccentColor">#00FF00</Color>
-    <Color x:Key="AccentHoverColor">#00CC00</Color>
-    <Color x:Key="AccentDimColor">#009900</Color>
-    <Color x:Key="AccentGlowColor">#33FF33</Color>
-    <Color x:Key="AccentTintColor">#0D260D</Color>
+    <Color x:Key="AccentColor">#DA292A</Color>
+    <Color x:Key="AccentHoverColor">#FF4747</Color>
+    <Color x:Key="AccentDimColor">#94161A</Color>
+    <Color x:Key="AccentGlowColor">#DA292A</Color>
+    <Color x:Key="AccentTintColor">#2694161A</Color>
 
     <!-- Secondary Accent: Purple (info / decorative / non-active states) -->
-    <Color x:Key="SecondaryAccentColor">#7B61FF</Color>
-    <Color x:Key="SecondaryAccentHoverColor">#9580FF</Color>
-    <Color x:Key="SecondaryAccentTintColor">#1A1433</Color>
+    <Color x:Key="SecondaryAccentColor">#5E5E60</Color>
+    <Color x:Key="SecondaryAccentHoverColor">#6E7072</Color>
+    <Color x:Key="SecondaryAccentTintColor">#14FFFFFF</Color>
 
     <!-- Semantic Colors -->
-    <Color x:Key="SuccessColor">#00FF00</Color>
+    <Color x:Key="SuccessColor">#C7C6C7</Color>
     <Color x:Key="WarningColor">#FFB800</Color>
-    <Color x:Key="ErrorColor">#FF3366</Color>
+    <Color x:Key="ErrorColor">#FF4747</Color>
 
     <!-- ── SOLID BRUSHES（全部冻结） ── -->
 
@@ -76,8 +76,9 @@
     <!-- ── TYPOGRAPHY ── -->
     <!-- Font: Microsoft YaHei UI / Segoe UI (system default, loaded in App.xaml) -->
 
-    <FontFamily x:Key="FontFamilyPrimary">Microsoft YaHei UI, Segoe UI</FontFamily>
-    <FontFamily x:Key="FontFamilyMono">Cascadia Code, Consolas, Courier New</FontFamily>
+    <FontFamily x:Key="FontFamilyPrimary">pack://application:,,,/CrosshairPro;component/Assets/Fonts/#Rajdhani, Microsoft YaHei UI</FontFamily>
+    <FontFamily x:Key="FontFamilyMono">pack://application:,,,/CrosshairPro;component/Assets/Fonts/#Share Tech Mono, Cascadia Code, Consolas</FontFamily>
+    <FontFamily x:Key="FontFamilyDisplay">pack://application:,,,/CrosshairPro;component/Assets/Fonts/#Teko, Microsoft YaHei UI</FontFamily>
 
     <!-- Size tokens (reference only, applied directly in styles) -->
     <sys:Double x:Key="FontSizeDisplay" xmlns:sys="clr-namespace:System;assembly=mscorlib">24</sys:Double>
@@ -96,9 +97,15 @@
 
     <!-- ── RADII ── -->
 
-    <CornerRadius x:Key="RadiusSm">4</CornerRadius>
-    <CornerRadius x:Key="RadiusMd">6</CornerRadius>
-    <CornerRadius x:Key="RadiusLg">8</CornerRadius>
+    <CornerRadius x:Key="RadiusSm">0</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">0</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">0</CornerRadius>
+
+    <!-- ── SLIDER（Apex 式滑条：浅灰填充段压深灰轨道 + 矩形切角滑块） ── -->
+    <Color x:Key="SliderFillColor">#C7C6C7</Color>
+    <Color x:Key="SliderThumbColor">#E0E0E0</Color>
+    <SolidColorBrush x:Key="SliderFillBrush" Color="{StaticResource SliderFillColor}" presentationoptions:Freeze="True"/>
+    <SolidColorBrush x:Key="SliderThumbBrush" Color="{StaticResource SliderThumbColor}" presentationoptions:Freeze="True"/>
 
     <!-- ── EFFECTS ── -->
 
@@ -120,8 +127,8 @@
     <Color x:Key="ShadowColor">#000000</Color>
 
     <!-- Grid Colors (用于预览网格线) -->
-    <Color x:Key="GridLineColor">#3C3C50</Color>
-    <Color x:Key="GridCenterLineColor">#505064</Color>
+    <Color x:Key="GridLineColor">#3E3F43</Color>
+    <Color x:Key="GridCenterLineColor">#5E5E60</Color>
 
     <!-- Dialog Colors -->
     <Color x:Key="DialogShadowColor">#000000</Color>
