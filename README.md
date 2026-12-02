@@ -8,10 +8,8 @@ A customizable **crosshair overlay & game-config toolkit** for FPS gamers on Win
 [![.NET](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-0078D6?logo=windows11&logoColor=white)](https://www.microsoft.com/windows)
 
-<!-- Uncomment after the first GitHub release is published:
 [![Release](https://img.shields.io/github/v/release/cilangzzz/Crosshair)](https://github.com/cilangzzz/Crosshair/releases)
 [![Downloads](https://img.shields.io/github/downloads/cilangzzz/Crosshair/total)](https://github.com/cilangzzz/Crosshair/releases)
--->
 
 English | [简体中文](./README.zh-CN.md)
 
@@ -38,6 +36,7 @@ English | [简体中文](./README.zh-CN.md)
 **Crosshair overlay**
 
 - 🎯 Six styles: **Cross · Dot · Circle · T-shape · X-shape · Custom image** (PNG / JPG / BMP)
+- 🖌 **Brush canvas**: paint fully custom crosshairs in a multi-tool editor (freehand strokes, shapes, images)
 - 🎨 Fine control: size, gap, thickness, color (8 presets + custom picker), opacity, brightness, rotation, center dot
 - ✨ Effects: **outline** with adjustable thickness, toggleable **drop shadow**
 - 🪟 Click-through topmost overlay — never intercepts your mouse, hidden from the taskbar and Alt-Tab
@@ -67,13 +66,12 @@ English | [简体中文](./README.zh-CN.md)
 
 ### 🟢 Download a build
 
-No binaries are published yet — the first build will land on the [Releases](https://github.com/cilangzzz/Crosshair/releases) page. Until then, [build from source](#-build-from-source) below.
+Grab `CrosshairPro-v1.0.0-win-x64.zip` from the [Releases](https://github.com/cilangzzz/Crosshair/releases) page, extract anywhere and run `CrosshairPro.exe` — portable, no installer, no admin rights needed. Prefer building yourself? See [build from source](#-build-from-source) below.
 
 > [!NOTE]
 > Builds are not code-signed, so Windows SmartScreen may show a warning. Choose **More info → Run anyway**.
 
 ### 🟠 Build from source
-
 The app targets .NET 8 — requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). Building the `CrosshairPro.slnx` solution additionally needs **.NET SDK 9.0.200+** (earlier CLIs cannot parse `.slnx`); with only the .NET 8 SDK, build the app project directly:
 
 ```bash
@@ -113,6 +111,9 @@ The **Games** tab bundles per-game configuration channels behind a single select
 - **videoconfig.txt**: gamma, texture / shadow / particle / volumetric quality, SSAO, anti-aliasing, vsync, dynamic resolution
 - **One-click presets**: 竞技优化 (competitive) · 高画质 (high quality) · 默认 (default)
 - **Safety net**: per-file backup / restore / export with backup history; Replace and Restore always back the game file up first. Note: the in-app **Save** button writes `videoconfig.txt` / `settings.cfg` **without** creating a backup — run **Backup** first if you want a safety copy.
+- **In-game settings catalog**: all 180 in-game options (5 tabs · 20 groups) rendered data-driven from an embedded catalog — rows backed by live config read/write persist via the normal save flow, menu-only extras show as preview and are included when generating config files
+
+<img src="docs/images/apex-config.png" alt="Apex Legends config page" width="720"/>
 
 ### 🔫 Counter-Strike 2
 

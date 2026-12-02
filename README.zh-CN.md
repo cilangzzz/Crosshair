@@ -8,10 +8,8 @@
 [![.NET](https://img.shields.io/badge/.NET-8.0%20WPF-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![OS](https://img.shields.io/badge/OS-Windows%2010%2F11-0078D6?logo=windows11&logoColor=white)](https://www.microsoft.com/windows)
 
-<!-- 首个 GitHub Release 发布后取消注释：
 [![Release](https://img.shields.io/github/v/release/cilangzzz/Crosshair)](https://github.com/cilangzzz/Crosshair/releases)
 [![Downloads](https://img.shields.io/github/downloads/cilangzzz/Crosshair/total)](https://github.com/cilangzzz/Crosshair/releases)
--->
 
 [English](./README.md) | 简体中文
 
@@ -38,6 +36,7 @@
 **准心覆盖**
 
 - 🎯 六种样式：**十字 · 点 · 圆 · T形 · X形 · 自定义图片**（支持 PNG / JPG / BMP）
+- 🖌 **画板自定义**：多工具画板（自由画笔、形状、图片）绘制专属准心
 - 🎨 精细调节：大小、间隙、厚度、颜色（8 种预设色 + 自定义取色器）、透明度、亮度、旋转、中心点
 - ✨ 效果增强：粗细可调的**描边**、可开关的**阴影**
 - 🪟 鼠标穿透置顶覆盖 —— 不拦截任何鼠标操作，任务栏与 Alt-Tab 中不可见
@@ -67,7 +66,7 @@
 
 ### 🟢 下载安装包
 
-暂未发布任何二进制版本 —— 首个版本将发布在 [Releases](https://github.com/cilangzzz/Crosshair/releases) 页面，在此之前请参考下文[从源码构建](#-从源码构建)。
+从 [Releases](https://github.com/cilangzzz/Crosshair/releases) 页面下载 `CrosshairPro-v1.0.0-win-x64.zip`，解压到任意目录运行 `CrosshairPro.exe` 即可——绿色免安装，无需管理员权限。想自己构建请参考下文[从源码构建](#-从源码构建)。
 
 > [!NOTE]
 > 程序暂未做代码签名，Windows SmartScreen 可能弹出警告。选择 **更多信息 → 仍要运行** 即可。
@@ -113,6 +112,9 @@ dotnet publish src/CrosshairPro.App -c Release -r win-x64 --self-contained
 - **videoconfig.txt**：伽马、纹理 / 阴影 / 粒子 / 体积光质量、SSAO、抗锯齿、垂直同步、动态分辨率
 - **一键预设**：竞技优化 · 高画质 · 默认
 - **安全网**：逐文件备份 / 恢复 / 导出与备份历史；替换与恢复操作总会先备份游戏文件。注意：应用内直接**保存**会原样覆写 `videoconfig.txt` / `settings.cfg` 且**不自动备份** —— 需要保险请先执行**备份**。
+- **游戏内设置目录**：内置全部 180 项游戏内设置（5 个 Tab · 20 个分组）数据驱动渲染 —— 实况读写行经正常保存链路落盘，纯菜单项以预览呈现并纳入生成文件
+
+<img src="docs/images/apex-config.png" alt="Apex 英雄配置页" width="720"/>
 
 ### 🔫 反恐精英 2（CS2）
 
