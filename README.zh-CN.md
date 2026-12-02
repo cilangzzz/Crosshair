@@ -66,7 +66,7 @@
 
 ### 🟢 下载安装包
 
-从 [Releases](https://github.com/cilangzzz/Crosshair/releases) 页面下载 `CrosshairPro-v1.0.0-win-x64.zip`，解压到任意目录运行 `CrosshairPro.exe` 即可——绿色免安装，无需管理员权限。想自己构建请参考下文[从源码构建](#-从源码构建)。
+从 [Releases](https://github.com/cilangzzz/Crosshair/releases) 页面下载任一压缩包，解压后运行 `CrosshairPro.exe` 即可——绿色免安装，无需管理员权限。二选一：`CrosshairPro-V2.0.0-net8.0-windows.zip`（约 9 MB，需先安装 [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)）或 `CrosshairPro-v1.0.0-win-x64.zip`（约 176 MB，内置 .NET 8 运行时）。想自己构建请参考下文[从源码构建](#-从源码构建)。
 
 > [!NOTE]
 > 程序暂未做代码签名，Windows SmartScreen 可能弹出警告。选择 **更多信息 → 仍要运行** 即可。

@@ -66,7 +66,7 @@ English | [简体中文](./README.zh-CN.md)
 
 ### 🟢 Download a build
 
-Grab `CrosshairPro-v1.0.0-win-x64.zip` from the [Releases](https://github.com/cilangzzz/Crosshair/releases) page, extract anywhere and run `CrosshairPro.exe` — portable, no installer, no admin rights needed. Prefer building yourself? See [build from source](#-build-from-source) below.
+Grab a package from the [Releases](https://github.com/cilangzzz/Crosshair/releases) page and run `CrosshairPro.exe` after extracting — no installer, no admin rights needed. Two options: `CrosshairPro-V2.0.0-net8.0-windows.zip` (~9 MB, requires the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)) or `CrosshairPro-v1.0.0-win-x64.zip` (~176 MB, .NET runtime bundled). Prefer building yourself? See [build from source](#-build-from-source) below.
 
 > [!NOTE]
 > Builds are not code-signed, so Windows SmartScreen may show a warning. Choose **More info → Run anyway**.
