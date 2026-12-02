@@ -1,0 +1,2425 @@
+{
+ "meta": {
+  "gameBuild": "Apex Legends PC（EA App/Steam），Season 31『Cipher』（2026-11-03 上线）；数据采集日 2026-12-01。Tab 结构以 GameSetHub 2026-08 全菜单转录为准；convar 交叉验证使用 S3 泄漏 UI 脚本（Mauler125/scripts_r5，branch S3_N1094，apexdream GameVersion v3.0.28.31）与玩家 settings.cfg 转储（带菜单路径注释）。",
+  "curatedAt": "2026-12-01",
+  "source": "web-crawl workflow wf_3029ac68-a57"
+ },
+ "tabs": [
+  {
+   "id": "Gameplay",
+   "tab": "游戏",
+   "tabEn": "Gameplay",
+   "groups": [
+    {
+     "id": "Gameplay.Combat",
+     "group": "战斗",
+     "groupEn": "Combat",
+     "options": [
+      {
+       "id": "Gameplay.Combat.damage_indicator_style_pilot",
+       "name": "受击反馈",
+       "nameEn": "Incoming Damage Feedback",
+       "type": "dropdown",
+       "values": [
+        "2D (2D)",
+        "3D (3D)",
+        "2D和3D (Both)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "damage_indicator_style_pilot",
+       "note": "受击方向指示器样式；PB 注释 0=2D/1=2D/3D/2=3D。枚举四源一致 [GSH/Overgear/textfizz/电玩狂人]；简中客户端逐字译名未核实，采社区通称。"
+      },
+      {
+       "id": "Gameplay.Combat.hud_setting_damageIndicatorStyle",
+       "name": "准星伤害反馈",
+       "nameEn": "Crosshair Damage Feedback",
+       "type": "dropdown",
+       "values": [
+        "关闭 (Off)",
+        "X标记 (X Mark)",
+        "X标记+护盾图标 (X Mark + Shield Icon)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_damageIndicatorStyle",
+       "note": "X标记+图标可在破盾时于准星处显示护盾等级；PB 注释 0=Off/1=Crosshair x/2=X W/ Shield Icon。四源枚举一致。"
+      },
+      {
+       "id": "Gameplay.Combat.hud_setting_damageTextStyle",
+       "name": "伤害数字",
+       "nameEn": "Damage Numbers",
+       "type": "dropdown",
+       "values": [
+        "关闭 (Off)",
+        "堆叠 (Stacking)",
+        "浮动 (Floating)",
+        "全部 (Both)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_damageTextStyle",
+       "note": "堆叠=近期伤害合计，浮动=单次伤害；PB 注释 0-3。dotesports 只列三值（缺 全部），采信四值转录（冲突已记录）；出厂默认未确认。"
+      },
+      {
+       "id": "Gameplay.Combat.Reticle",
+       "name": "准星",
+       "nameEn": "Reticle",
+       "type": "dropdown",
+       "values": [
+        "默认 (Default)",
+        "自定义 (Customize)"
+       ],
+       "defaultValue": "默认 (Default)",
+       "range": null,
+       "configKey": null,
+       "note": "枪械准星颜色自定义入口，选自定义进入调色器（与 CrosshairPro 准心功能直接相关）。默认值为推断 [GSH/guides-en]。"
+      },
+      {
+       "id": "Gameplay.Combat.LaserSight",
+       "name": "激光瞄准器",
+       "nameEn": "Laser Sight",
+       "type": "dropdown",
+       "values": [
+        "默认 (Default)",
+        "自定义 (Customize)"
+       ],
+       "defaultValue": "默认 (Default)",
+       "range": null,
+       "configKey": null,
+       "note": "激光瞄具颜色自定义入口；默认值为推断 [GSH/guides-en]。"
+      },
+      {
+       "id": "Gameplay.Combat.EnemyHealthBars",
+       "name": "敌人血条",
+       "nameEn": "Enemy Health Bars",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "对敌造成伤害后约 3 秒内于头顶显示血条；S22 Shockwave（2024-08）新增开关之一 [boostpirate 引 EA 补丁]。出厂默认未确认。"
+      },
+      {
+       "id": "Gameplay.Combat.EnemyHighlights",
+       "name": "敌人高亮",
+       "nameEn": "Enemy Highlights",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "高亮 30 米内最多 5 名敌人；与敌人血条并列的 S22 新增开关 [GSH/boostpirate]。出厂默认未确认。"
+      },
+      {
+       "id": "Gameplay.Combat.weapon_setting_autocycle_on_empty",
+       "name": "弹药耗尽自动切换武器",
+       "nameEn": "Weapon Auto-Cycle on Empty",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "weapon_setting_autocycle_on_empty",
+       "note": "弹匣打空后自动切换另一把主武器；多源一致，convar 见转储 [PB]。"
+      },
+      {
+       "id": "Gameplay.Combat.player_setting_damage_closes_deathbox_menu",
+       "name": "受击时关闭死亡箱/制造菜单",
+       "nameEn": "Taking Damage Closes Deathbox or Crafting Menu",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "player_setting_damage_closes_deathbox_menu",
+       "note": "开死亡箱/制造期间被击中时是否自动关闭菜单（影响换甲）；社区普遍建议关闭；convar 见转储 [PB]。"
+      },
+      {
+       "id": "Gameplay.Combat.ChainHealing",
+       "name": "链式治疗",
+       "nameEn": "Chain Healing",
+       "type": "dropdown",
+       "values": [
+        "关 (Off)",
+        "单次 (Single)",
+        "自动 (Auto)"
+       ],
+       "defaultValue": "单次 (Single)",
+       "range": null,
+       "configKey": null,
+       "note": "S29 Overclocked（2026-05-04 补丁）新增；EA 补丁说明：Single 为新出厂默认，Auto 持续排队同一治疗品直至满状态/耗尽。"
+      }
+     ]
+    },
+    {
+     "id": "Gameplay.Movement",
+     "group": "移动",
+     "groupEn": "Movement",
+     "options": [
+      {
+       "id": "Gameplay.Movement.player_setting_autosprint",
+       "name": "自动疾跑",
+       "nameEn": "Auto-Sprint",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "player_setting_autosprint",
+       "note": "常驻疾跑；默认关为 GSH/fandom 口径（推断），Overgear 建议关闭；convar 见转储 [PB]。JP 记 常時スプリント。"
+      },
+      {
+       "id": "Gameplay.Movement.DoubleTapSprint",
+       "name": "双击疾跑",
+       "nameEn": "Double-Tap Sprint",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "双击移动键触发疾跑；Overgear（2026）+ 电玩狂人（雙擊疾跑）双源。"
+      },
+      {
+       "id": "Gameplay.Movement.SprintControl",
+       "name": "冲刺控制",
+       "nameEn": "Sprint Control",
+       "type": "dropdown",
+       "values": [
+        "按下 (Press)",
+        "按住 (Hold)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "仅自动疾跑关闭时生效 [GSH]；PC 端存在性仅 GSH 单源，保留分歧风险。"
+      },
+      {
+       "id": "Gameplay.Movement.AutoRun",
+       "name": "自动奔跑",
+       "nameEn": "Auto-Run",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": null,
+       "note": "冲刺中松开方向键后自动继续奔跑 [GSH/play-arsenal]；默认值为 GSH 口径（推断）。"
+      },
+      {
+       "id": "Gameplay.Movement.toggle_on_jump_to_deactivate",
+       "name": "喷气背包/滑翔技能操作",
+       "nameEn": "Jetpack / Glide Ability Control",
+       "type": "dropdown",
+       "values": [
+        "按住 (Hold)",
+        "切换 (Toggle)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "toggle_on_jump_to_deactivate",
+       "note": "垂直起降/滑翔类移动技能（瓦尔基里/凡塔吉等）的操作方式；PB 注释 Gameplay -> Jetpack Control，0=Hold/1=Toggle。"
+      },
+      {
+       "id": "Gameplay.Movement.MantleBoostInput",
+       "name": "翻越强化触发键",
+       "nameEn": "Mantle Boost Input",
+       "type": "dropdown",
+       "values": [
+        "跳跃 (Jump)",
+        "蹲下 (Crouch)",
+        "移动技能 (Movement Ability)",
+        "关闭 (Off)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "S27 Amped（2025-11）新增机制 Mantle Boost 的触发按键；移动技能档可另设独立键。双源（日文），简中官方名未核实。"
+      },
+      {
+       "id": "Gameplay.Movement.MantleBoostUI",
+       "name": "翻越强化 UI",
+       "nameEn": "Mantle Boost UI",
+       "type": "dropdown",
+       "values": [
+        "完整 (Full)",
+        "隐藏提示 (Hide Prompts)",
+        "小 (Small)",
+        "关闭 (Off)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "Mantle Boost 使用时的 UI 显示量；GSH 第二档原文含糊，按『隐藏按钮提示』理解；双源（日文），需游戏内复核。"
+      }
+     ]
+    },
+    {
+     "id": "Gameplay.HUDUI",
+     "group": "HUD 与界面",
+     "groupEn": "HUD & UI",
+     "options": [
+      {
+       "id": "Gameplay.HUDUI.hud_setting_showMedals",
+       "name": "交互提示样式",
+       "nameEn": "Interact Prompt Style",
+       "type": "dropdown",
+       "values": [
+        "默认 (Default)",
+        "紧凑 (Compact)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_showMedals",
+       "note": "紧凑样式可关闭武器/配件战利品卡片提示（S30 Marked 2026-08 补丁语境）；PB 注释 0=Compact/1=Default；convar.json 曾推测其他 convar，冲突已记录并采信转储。"
+      },
+      {
+       "id": "Gameplay.HUDUI.hud_setting_showButtonHints",
+       "name": "按键提示",
+       "nameEn": "Button Hints",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_showButtonHints",
+       "note": "屏幕按键操作提示开关；多源一致，convar 见转储 [PB]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.TutorialSystem",
+       "name": "教程提示",
+       "nameEn": "Tutorial System",
+       "type": "toggle",
+       "values": [
+        "开启 (On)",
+        "关闭 (Off)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "新手教程提示开关 [GSH チュートリアルシステム]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.HealthAmmoPopups",
+       "name": "生命与弹药弹窗",
+       "nameEn": "Health & Ammo Popups",
+       "type": "dropdown",
+       "values": [
+        "开启 (On)",
+        "关闭 (Off)",
+        "自动 (Auto)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "治疗/补弹时的弹窗通知 [GSH オン/オフ/オート]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.hud_setting_showHopUpPopUp",
+       "name": "配件弹窗提示",
+       "nameEn": "Hop-Up Pop-Up",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_showHopUpPopUp",
+       "note": "拾取即用配件（Hop-up）时的说明弹窗；多源一致，convar 见转储 [PB]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.hud_setting_showObituary",
+       "name": "击杀通知（讣告）",
+       "nameEn": "Obituaries (Kill Notifications)",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_showObituary",
+       "note": "击倒/淘汰信息流；判定 击杀通知（GSH キル通知）与 讣告（Obituaries，EA 论坛/2022 wiki）为同一选项合并收录；convar 见转储 [PB]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.hud_setting_minimapRotate",
+       "name": "小地图旋转",
+       "nameEn": "Minimap Rotation",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_minimapRotate",
+       "note": "小地图是否随玩家朝向旋转（关=北固定朝上）；多源一致，convar 0/1 经转储与 autoexec 资料交叉验证 [PB]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.ArsenalMapHUDIconSize",
+       "name": "地图与 HUD 图标大小",
+       "nameEn": "Arsenal Map + HUD Icon Size",
+       "type": "dropdown",
+       "values": [
+        "小 (Small)",
+        "中 (Medium)",
+        "大 (Large)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "地图与 HUD 图标尺寸（与 Arsenal 功能相关）；GSH 原文 アーセナルマップ+HUDアイコン，简中官方名待核。"
+      },
+      {
+       "id": "Gameplay.HUDUI.hud_setting_pingAlpha",
+       "name": "标记不透明度",
+       "nameEn": "Ping Opacity",
+       "type": "dropdown",
+       "values": [
+        "默认 (Default)",
+        "淡化 (Faded)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_pingAlpha",
+       "note": "标记随时间变淡减少遮挡；PB 注释 1.0=Default/0.5=Faded；早期 Gamepur 记 Default/High/Low 已弃用。"
+      },
+      {
+       "id": "Gameplay.HUDUI.OffScreenTeammatePortraits",
+       "name": "屏幕外队友头像",
+       "nameEn": "Off-Screen Teammate Portraits",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "屏幕外队友是否显示头像（Portraits）[GSH]。"
+      },
+      {
+       "id": "Gameplay.HUDUI.EnergyHUD",
+       "name": "能量 HUD",
+       "nameEn": "Energy HUD",
+       "type": "dropdown",
+       "values": [
+        "百分比 (Percentage)",
+        "子弹计数 (Bullet Count)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "S30 Marked（2026-08-03 补丁）新增：能量弹药储备显示方式 [boostpirate 引 EA 补丁/play-arsenal]；出厂默认未确认。"
+      },
+      {
+       "id": "Gameplay.HUDUI.net_netGraph2",
+       "name": "性能显示",
+       "nameEn": "Performance Display",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "net_netGraph2",
+       "note": "对局内 HUD 右上角显示 FPS/ping/丢包等；configKey 冲突：转储注释记 net_netGraph2=Performance display，EA 帮助/项目文档记 cl_showfps（0=关/1=简单/2=详细）——采信转储，cl_showfps 为近似对应（冲突已记录）；默认关为 EA 口径推断。"
+      }
+     ]
+    },
+    {
+     "id": "Gameplay.Accessibility",
+     "group": "辅助功能",
+     "groupEn": "Accessibility",
+     "options": [
+      {
+       "id": "Gameplay.Accessibility.colorblind_mode",
+       "name": "色盲模式",
+       "nameEn": "Colorblind Mode",
+       "type": "dropdown",
+       "values": [
+        "关闭 (Off)",
+        "红色盲·1型 (Protanopia)",
+        "绿色盲·2型 (Deuteranopia)",
+        "蓝色盲·3型 (Tritanopia)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "colorblind_mode",
+       "note": "色觉障碍配色；PB 注释 0=Off/1=Protanopia/2=Deuteranopia/3=Tritanopia；esports.ru 称另有击中标记色/护盾色独立微调项（未二源，未单列）。"
+      },
+      {
+       "id": "Gameplay.Accessibility.LowHealthAmmoVoiceLines",
+       "name": "低生命与弹药语音台词",
+       "nameEn": "Low Health & Ammo Voice Lines",
+       "type": "dropdown",
+       "values": [
+        "开启 (On)",
+        "关闭 (Off)",
+        "限制 (Limited)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "生命/弹药不足时传奇语音台词播放开关 [GSH 体力と弾薬のセリフ]。"
+      },
+      {
+       "id": "Gameplay.Accessibility.closecaption",
+       "name": "字幕",
+       "nameEn": "Subtitles",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "closecaption",
+       "note": "游戏内语音字幕；GSH/guides-en 记默认关（推断）；PS 商店辅助功能列表证实含字幕；PB 注释 0=Off/1=On。"
+      },
+      {
+       "id": "Gameplay.Accessibility.cc_text_size",
+       "name": "字幕大小",
+       "nameEn": "Subtitle Size",
+       "type": "dropdown",
+       "values": [
+        "普通 (Normal)",
+        "大 (Large)",
+        "特大 (Huge)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "cc_text_size",
+       "note": "PB 注释 0=Normal/1=Large/2=Huge；是否存在第 4 档（小）未证实。"
+      },
+      {
+       "id": "Gameplay.Accessibility.DisableVoiceChat",
+       "name": "禁用语音聊天",
+       "nameEn": "Disable Voice Chat",
+       "type": "toggle",
+       "values": [
+        "开 (On)",
+        "关 (Off)"
+       ],
+       "defaultValue": "关 (Off)",
+       "range": null,
+       "configKey": null,
+       "note": "EA 官方帮助（约 2026-08 更新）：位于 设置→游戏→辅助功能 分区，确认为关即启用语音；默认关为 EA 流程描述推断。"
+      },
+      {
+       "id": "Gameplay.Accessibility.hud_setting_accessibleChat",
+       "name": "启用无障碍聊天功能",
+       "nameEn": "Enable Accessible Chat Features",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_accessibleChat",
+       "note": "语音转文字/文字转语音聊天功能的主开关，开启后显示两个子项（将传入语音转换为文本聊天/将传入文本聊天转为语音）；EA 官方论坛 CM 回复与 dotesports 推荐设置表均按此名记载；autoexec.cfg 注释记 convar 0=Off/1=Enable Hint text/2=Enable Voice Narration/3=Enable Both（现行菜单拆为独立子项 cvar，此枚举为内部合并值）；玩家 profile.cfg 转储为 0，出厂默认推断为关（未官方证实）。[校验补录]"
+      },
+      {
+       "id": "Gameplay.Accessibility.speechtotext_enabled",
+       "name": "将传入语音转换为文本聊天",
+       "nameEn": "Convert Incoming Voice to Text Chat",
+       "type": "dropdown",
+       "values": [
+        "关闭 (Off)",
+        "激活 (Active)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "speechtotext_enabled",
+       "note": "语音转文字（STT）；EA 官方中文帮助给出『激活 (Active)』取值；归属分歧：EA 记 游戏→辅助功能 分区，setup.gg 音频页亦列（冲突已记录）；PB 注释 0/1。"
+      },
+      {
+       "id": "Gameplay.Accessibility.hudchat_play_text_to_speech",
+       "name": "将传入文本聊天转为语音",
+       "nameEn": "Play Incoming Text Chat as Speech",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "hudchat_play_text_to_speech",
+       "note": "文字转语音（TTS）朗读收到的聊天；归属分歧同上；S31 补丁修复 Xbox One 上 TTS 问题；PB 注释 0/1。"
+      }
+     ]
+    },
+    {
+     "id": "Gameplay.PrivacySocial",
+     "group": "隐私与社交",
+     "groupEn": "Privacy & Social",
+     "options": [
+      {
+       "id": "Gameplay.PrivacySocial.cl_comms_filter",
+       "name": "交流过滤",
+       "nameEn": "Communication Filter",
+       "type": "dropdown",
+       "values": [
+        "所有人 (Everyone)",
+        "仅好友 (Friends Only)",
+        "全部屏蔽 (Block Everyone)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "cl_comms_filter",
+       "note": "聊天与语音接收范围；PB 注释 -1=Everybody/1=Friends Only/0=Nobody；GSH 全員/フレンド/全員不可。；EA 论坛记第三档 EN 标签为 No One（EN 标签口径分歧，未列入修正）"
+      },
+      {
+       "id": "Gameplay.PrivacySocial.hud_setting_streamerMode",
+       "name": "直播模式",
+       "nameEn": "Streamer Mode",
+       "type": "dropdown",
+       "values": [
+        "关闭 (Off)",
+        "仅击杀者 (Killers Only)",
+        "全部 (Everyone)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_streamerMode",
+       "note": "直播/录制时匿名化对手名并静音版权音乐；PB 注释 0=Disable/1=Killer Only/2=All；三源一致。"
+      },
+      {
+       "id": "Gameplay.PrivacySocial.hud_setting_anonymousMode",
+       "name": "匿名模式",
+       "nameEn": "Anonymous Mode",
+       "type": "toggle",
+       "values": [
+        "禁用 (Disabled)",
+        "启用 (Enabled)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "hud_setting_anonymousMode",
+       "note": "冠军通报/击杀通知/存活提示中匿名化玩家名；PB 0/1；GSH 记默认无效（未采信，多源未交叉）。"
+      },
+      {
+       "id": "Gameplay.PrivacySocial.pin_opt_in",
+       "name": "用量共享",
+       "nameEn": "Usage Sharing",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "pin_opt_in",
+       "note": "是否向 EA 发送游玩数据；PB 0/1；三源一致。"
+      },
+      {
+       "id": "Gameplay.PrivacySocial.clubs_showInvites",
+       "name": "俱乐部邀请",
+       "nameEn": "Club Invites",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "clubs_showInvites",
+       "note": "是否接收俱乐部邀请；PB 0/1；现行版本菜单位置仅 2021 源（电玩狂人），未复核。"
+      },
+      {
+       "id": "Gameplay.PrivacySocial.CrossPlatformPlay",
+       "name": "跨平台游戏",
+       "nameEn": "Cross Platform Play",
+       "type": "toggle",
+       "values": [
+        "启用 (Enabled)",
+        "禁用 (Disabled)"
+       ],
+       "defaultValue": "启用 (Enabled)",
+       "range": null,
+       "configKey": null,
+       "note": "EA 官方：默认自动启用；PC 无法关闭（PC 菜单中无此开关），Disabled 仅出现在主机设置菜单；收录为主机/对照项。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MouseKeyboard",
+   "tab": "鼠标/键盘",
+   "tabEn": "Mouse/Keyboard",
+   "groups": [
+    {
+     "id": "MouseKeyboard.Mouse",
+     "group": "鼠标",
+     "groupEn": "Mouse",
+     "options": [
+      {
+       "id": "MouseKeyboard.Mouse.mouse_sensitivity",
+       "name": "鼠标灵敏度",
+       "nameEn": "Mouse Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 5.0,
+       "range": "0.2-20",
+       "configKey": "mouse_sensitivity",
+       "note": "滑条范围 0.2-20：swiki 操作方法页明记『0.2～20まで設定可能』，AFRAS 攻略确认启动项 +mouse_sensitivity 上限同为 0.2-20（本仓库 settings.md 的 0.1-10.0 为旧口径，废弃）；默认 5.0 双源（swiki『デフォルトは5.0』+ EA 论坛全新安装报告『In-game sensitivity: 5.0 (default)』+ autoexec.cfg 范例出厂值）；EA 建议竞技 3.0-5.0。[校验修正]"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.mouse_zoomed_sensitivity_scalar_0",
+       "name": "ADS 鼠标灵敏度加成",
+       "nameEn": "ADS Mouse Sensitivity Multiplier",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "mouse_zoomed_sensitivity_scalar_0",
+       "note": "EA 官方建议 1.0；1.0 并非与腰射严格 1:1（ProSettings）。PB 注释 scalar_0 = Per Optic ADS Sensitivity -> 1x 倍镜；关闭独立瞄准镜开关时该 convar 即全局 ADS 倍率（近似对应）。"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.mouse_use_per_scope_sensitivity_scalars",
+       "name": "使用独立瞄准镜灵敏度",
+       "nameEn": "Per Optic ADS Sensitivity",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "mouse_use_per_scope_sensitivity_scalars",
+       "note": "开启后按倍镜单独设置灵敏度倍率；PB 注释 MnK -> ADS Mouse Sensitivity -> Per Optic ADS Sensitivity；项目文档记默认 0。"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.PerOpticSensitivityScalars1x10x",
+       "name": "每倍镜灵敏度（1x-10x）",
+       "nameEn": "Per-Optic Sensitivity Scalars (1x-10x)",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "mouse_zoomed_sensitivity_scalar_0 ~ _7",
+       "note": "8 个独立滑条合并为一行记录；依次对应 1x红点/全息、2x、3x、4x、6x、8x、10x、变焦镜（PB 注释与项目文档一致）；默认均为 1.0。"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.m_acceleration",
+       "name": "鼠标加速度",
+       "nameEn": "Mouse Acceleration",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "m_acceleration",
+       "note": "PB 注释 0=Off/1=On；EA 建议关闭；项目文档默认 0。"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.m_invert_pitch",
+       "name": "鼠标反转",
+       "nameEn": "Mouse Invert",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "关闭 (Off)",
+       "range": null,
+       "configKey": "m_invert_pitch",
+       "note": "上下视角反转；PB 注释 MnK -> Mouse Invert，0=Off/1=On；默认关为通行推断（EA 列为个人偏好）。"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.m_clamp_to_window",
+       "name": "鼠标光标锁定在游戏画面",
+       "nameEn": "Lock Mouse Cursor to Game Window",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "m_clamp_to_window",
+       "note": "多显示器环境防止光标移出游戏窗口；GSH マウスカーソルをゲーム画面に固定；项目文档默认 0（推断映射）。"
+      },
+      {
+       "id": "MouseKeyboard.Mouse.chroma_enable",
+       "name": "灯光效果",
+       "nameEn": "Lighting Effects",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "chroma_enable",
+       "note": "兼容外设 RGB 与游戏事件联动（Razer Chroma 等）；PB 注释 MnK -> Lighting Effects，0=Off/1=On；EA 列为个人偏好。"
+      }
+     ]
+    },
+    {
+     "id": "MouseKeyboard.KeyBindings",
+     "group": "键位绑定",
+     "groupEn": "Key Bindings",
+     "options": [
+      {
+       "id": "MouseKeyboard.KeyBindings.KeybindsMovement",
+       "name": "键位绑定：移动",
+       "nameEn": "Keybinds - Movement",
+       "type": "keybind",
+       "values": [
+        "前进 W",
+        "后退 S",
+        "左移 A",
+        "右移 D",
+        "疾跑 左Shift",
+        "跳跃 空格",
+        "下蹲（切换）C",
+        "下蹲（按住）左Ctrl",
+        "移动技能（无默认）"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "bind_US_standard（settings.cfg）",
+       "note": "分区共 9 行；默认键出自 EA 官方 PC 控制表 + GSH；命令示例 +forward/+speed/+jump/+duck；每键可改，改后需应用。"
+      },
+      {
+       "id": "MouseKeyboard.KeyBindings.KeybindsWeaponsAbilities",
+       "name": "键位绑定：武器与技能",
+       "nameEn": "Keybinds - Weapons & Abilities",
+       "type": "keybind",
+       "values": [
+        "战术技能 Q/鼠标侧键4",
+        "终极技能 Z/鼠标侧键5",
+        "互动/拾取 E",
+        "备用互动 X",
+        "物品栏 TAB/I",
+        "地图 M",
+        "攻击 鼠标左键",
+        "瞄准（按住）鼠标右键",
+        "瞄准（切换）（无默认）",
+        "近战 V",
+        "再装填 R",
+        "切换武器 滚轮（下滚）",
+        "武器1 1",
+        "武器2 2",
+        "收枪 3",
+        "装备手雷 G",
+        "生存物品 左Alt",
+        "使用医疗物品 4",
+        "注射器 5",
+        "医疗包 6",
+        "小型护盾电池 7",
+        "护盾电池 8",
+        "凤凰治疗包 9",
+        "角色额外动作 H",
+        "检视武器 N",
+        "射击模式切换 B"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "bind_US_standard（+offhand1/+offhand4/+use/+attack/+toggle_zoom/+reload/+melee/weaponSelectPrimary0/1、weaponSelectOrdnance、use_consumable 等）",
+       "note": "约 26 行；默认键综合 EA 官方 PC 控制表 + swiki/keyboardcontrols（2026 全表）；GSH 键位页多处误记已按双源修正：备用互动默认 X（非 C）、切换武器默认滚轮（X 实为备用互动）、护盾电池 8/小型护盾电池 7（swiki/keyboardcontrols 一致：7=Cell、8=Battery、9=Phoenix Kit）、战术技能 Q+鼠标侧键4、终极技能 Z+鼠标侧键5（EA 简表仅列 Q/Z 属简写）；角色实用动作 H（EA/swiki）与 GSH \".\" 出入按 EA 采信；注射器 5 经 swiki/keyboardcontrols 证实（GSH『未绑定』为误记）。[校验修正+补录]"
+      },
+      {
+       "id": "MouseKeyboard.KeyBindings.KeybindsCommunication",
+       "name": "键位绑定：交流",
+       "nameEn": "Keybinds - Communication",
+       "type": "keybind",
+       "values": [
+        "标记 鼠标中键",
+        "标记（这里有敌人）连按标记键",
+        "标记敌人 F",
+        "细分标记（移动/探索/防御/监视/痕迹/合流/区域回避/攻击/敌人声音）（均无默认）",
+        "按键说话 T",
+        "队伍消息 Enter",
+        "传奇升级/表情轮盘/感谢 F1"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "bind_US_standard（+ping、ping_specific_type ENEMY、chat_wheel、+pushtotalk、say_team 等）",
+       "note": "约 14 行；EA 官方：标记默认鼠标中键、双击标记键=这里有敌人；快捷轮盘内容不可自定义；标记敌人默认 F（swiki『シグナル（敵発見）』+ keyboardcontrols Ping Enemy = F 双源；GSH 记 I 为误记）。[校验修正]"
+      },
+      {
+       "id": "MouseKeyboard.KeyBindings.KeybindsOther",
+       "name": "键位绑定：其他",
+       "nameEn": "Keybinds - Other",
+       "type": "keybind",
+       "values": [
+        "截图（默认未绑定）"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "GSH キーバインド–その他；仅 1 项。；swiki 记截图默认 F12（注明为 Steam 客户端截图键，存疑维持草稿口径）"
+      },
+      {
+       "id": "MouseKeyboard.KeyBindings.KeybindsPrivateMatchObserver",
+       "name": "键位绑定：私密比赛/观战",
+       "nameEn": "Keybinds - Private Match & Observer",
+       "type": "keybind",
+       "values": [
+        "观战玩家1-3 J/K/L",
+        "上/下一位玩家 小键盘8/2",
+        "上/下一队 小键盘6/4",
+        "最近玩家 小键盘9",
+        "最近敌人 小键盘3",
+        "击杀领袖 小键盘1",
+        "最后攻击者 小键盘7",
+        "玩家高亮/玩家标签切换",
+        "自由镜头/高度锁定/Smoothcam",
+        "UI/下一圈/击杀通知显示切换",
+        "旋转模式/顺时针/逆时针"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "约 19-22 行（GSH/zh 源行数口径略有差异）；多为无默认绑定。"
+      },
+      {
+       "id": "MouseKeyboard.KeyBindings.Apply",
+       "name": "应用",
+       "nameEn": "Apply",
+       "type": "button",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "改键后需点击应用保存（EA 官方流程：Select Apply to save your new keybinds）；UI 按钮，非绑定项。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Controller",
+   "tab": "控制器",
+   "tabEn": "Controller",
+   "groups": [
+    {
+     "id": "Controller.ButtonsLayouts",
+     "group": "按键与布局",
+     "groupEn": "Buttons & Layouts",
+     "options": [
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_button_layout",
+       "name": "按键布局",
+       "nameEn": "Button Layout",
+       "type": "dropdown",
+       "values": [
+        "默认 (Default)",
+        "按钮跳跃者 (Bumper Jumper)",
+        "连击狂人 (Button Puncher)",
+        "改进型 (Evolved)",
+        "掷弹兵 (Grenadier)",
+        "忍者 (Ninja)",
+        "自定义 (Customized)"
+       ],
+       "defaultValue": "默认 (Default)",
+       "range": null,
+       "configKey": "gamepad_button_layout",
+       "note": "子菜单入口；6 预设+自定义与泄漏脚本 menu_gamepad_layout.nut 的 PRESET_NAMES 完全一致；PB 注释 0-6；中文名采 EA 简中帮助页官方译名（简中另有 按键跳手/新型 等译法分歧）。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_stick_layout",
+       "name": "摇杆布局",
+       "nameEn": "Stick Layout",
+       "type": "dropdown",
+       "values": [
+        "默认 (Default)",
+        "南爪/左手 (Southpaw)",
+        "旧版 (Legacy)",
+        "旧版南爪 (Legacy Southpaw)"
+       ],
+       "defaultValue": "默认 (Default)",
+       "range": null,
+       "configKey": "gamepad_stick_layout",
+       "note": "4 值枚举来自泄漏脚本 _menus.nut stickConfigs（default/southpaw/legacy/legacy_southpaw）+ PB 注释 0-3；GSH 仅记『默认/其他』（冲突已记录，采信脚本）；简中界面译名未逐字核对。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_use_type",
+       "name": "互动/装弹按钮",
+       "nameEn": "Interact/Reload Button",
+       "type": "dropdown",
+       "values": [
+        "按住使用&轻点装弹 (Hold to Use & Tap to Reload)",
+        "轻点使用&按住装弹 (Tap to Use & Hold to Reload)",
+        "轻点使用并装弹 (Tap to Use and Reload)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "gamepad_use_type",
+       "note": "PB 注释 0=Hold to use/Tap to reload、1=Tap to use/Hold to reload、2=Tap to use and Reload；setup.gg/EA 仅列两值描述（冲突已记录，采信 3 值）；出厂默认未确证（转储出现 index=2 与枚举映射不符）。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_togglecrouch_hold",
+       "name": "下蹲按钮",
+       "nameEn": "Crouch Button",
+       "type": "dropdown",
+       "values": [
+        "按住 (Hold)",
+        "切换 (Toggle)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "gamepad_togglecrouch_hold",
+       "note": "PB 注释 Controller -> Toggle Crouch，0=Disabled/1=Enabled；出厂默认未确证（攻略推荐按住；EA 键鼠端默认为切换，手柄默认存疑）。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_toggle_ads",
+       "name": "瞄准按钮",
+       "nameEn": "Aim Button (ADS Hold/Toggle)",
+       "type": "dropdown",
+       "values": [
+        "按住 (Hold)",
+        "切换 (Toggle)"
+       ],
+       "defaultValue": "按住 (Hold)",
+       "range": null,
+       "configKey": "gamepad_toggle_ads",
+       "note": "PB 注释 Controller -> Toggle Aim；默认按住为多源推断（keymap：按住蹲/切换蹲为独立键位，手柄瞄准键为按住式）；键位页提示文案随此选项变化 [泄漏代码]。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_toggle_survivalSlot_to_weaponInspect",
+       "name": "生存槽按钮",
+       "nameEn": "Survival Slot Button",
+       "type": "toggle",
+       "values": [
+        "开 (On)",
+        "关 (Off)"
+       ],
+       "defaultValue": "开 (On)",
+       "range": null,
+       "configKey": "gamepad_toggle_survivalSlot_to_weaponInspect",
+       "note": "On=方向键快捷访问生存物品槽，Off=检视武器；PB 注释 0=Survival Item/1=Inspect Weapon；默认开为推断。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.AdaptiveTriggersPS5",
+       "name": "自适应扳机",
+       "nameEn": "Adaptive Triggers (PS5)",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "仅 PS5 DualSense；按武器改变扳机阻尼 [GSH]；PC 端适用性与中文名未核实。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gamepad_trigger_threshold",
+       "name": "扳机死区",
+       "nameEn": "Trigger Deadzones",
+       "type": "dropdown",
+       "values": [
+        "无 (None)",
+        "默认 (Default)",
+        "中 (Medium)",
+        "高 (High)",
+        "最高 (Max)"
+       ],
+       "defaultValue": "默认 (Default)",
+       "range": null,
+       "configKey": "gamepad_trigger_threshold",
+       "note": "PB 注释 0=None/30=Default/64=Moderate/128=High/255=Max（内部为阈值）；日文 wiki 记 无→默认→最高 三档且是否含 中 档未证实（冲突已记录，采信 GSH 五档转录）。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.gameCursor_Velocity",
+       "name": "菜单光标速度",
+       "nameEn": "Menu Cursor Speed",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": "gameCursor_Velocity",
+       "note": "控制器菜单内 UI 光标移动速度；PB 注释 Controller -> Menu Cursor Speed [500]（转储值 4300，[500] 疑似默认，未证实）；范围未知。"
+      },
+      {
+       "id": "Controller.ButtonsLayouts.RestoreDefaults",
+       "name": "恢复默认",
+       "nameEn": "Restore Defaults",
+       "type": "button",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "控制器设置页页脚按钮：一键恢复全部控制器选项为默认值，点击后弹出确认弹窗；S3 泄漏脚本 AddPanelFooterOption(BACKBUTTON_RESTORE_DEFAULTS) / OpenConfirmRestoreGamepadDefaultsDialog 证实存在；UI 按钮，非设置项（与键鼠页已收录的 应用 按钮口径一致）。[校验补录]"
+      }
+     ]
+    },
+    {
+     "id": "Controller.MovementAiming",
+     "group": "移动与瞄准",
+     "groupEn": "Movement & Aiming",
+     "options": [
+      {
+       "id": "Controller.MovementAiming.gamepad_aim_speed",
+       "name": "视线灵敏度",
+       "nameEn": "Look Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 4,
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed",
+       "note": "PB 注释内部 index 0-7（2=Default[3]、3=High[4]）；默认 4 采信 EA 官方（4-3 默认组合）+ GSH + setup.gg High(4)；controller.json 依转储推断内部 index=2 显示 3（冲突已记录）；开启 ALC 后被禁用。"
+      },
+      {
+       "id": "Controller.MovementAiming.gamepad_aim_speed_ads_0",
+       "name": "视线灵敏度（ADS）",
+       "nameEn": "Look Sensitivity (ADS)",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 3,
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_0",
+       "note": "默认 3 采信 EA 官方（『ADS 灵敏度 3 是默认』）；GSH 记 2（冲突已记录）；泄漏脚本中该 convar 兼作每倍镜家族索引 0（映射冲突已记录）。"
+      },
+      {
+       "id": "Controller.MovementAiming.PerOpticADSSensitivitySubmenuEntry",
+       "name": "每倍镜 ADS 灵敏度（子菜单入口）",
+       "nameEn": "Per Optic ADS Sensitivity (Submenu Entry)",
+       "type": "button",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "打开『每倍镜 ADS 灵敏度』子菜单的按钮行（GSH 2026 转录记 スコープ設定（サブメニュー））；S3 泄漏脚本 BtnLookSensitivityMenu→ControlsAdvancedLookMenuConsole 证实；与已收录的 打开高级视角控制 入口按钮口径一致；开关本体移入子菜单首项。[校验修正+补录]"
+      },
+      {
+       "id": "Controller.MovementAiming.joy_inverty",
+       "name": "反转视角",
+       "nameEn": "Inverted Look",
+       "type": "toggle",
+       "values": [
+        "关 (Off)",
+        "开 (On)"
+       ],
+       "defaultValue": "关 (Off)",
+       "range": null,
+       "configKey": "joy_inverty",
+       "note": "PB 注释 0=Off/1=On；默认关为通行状态。"
+      },
+      {
+       "id": "Controller.MovementAiming.gamepad_look_curve",
+       "name": "响应曲线",
+       "nameEn": "Response Curve",
+       "type": "dropdown",
+       "values": [
+        "经典 (Classic)",
+        "稳定 (Steady)",
+        "高精度 (Fine Aim)",
+        "高速 (High Velocity)",
+        "线性 (Linear)"
+       ],
+       "defaultValue": "经典 (Classic)",
+       "range": null,
+       "configKey": "gamepad_look_curve",
+       "note": "PB 注释 0=Classic/1=Steady/2=Fine Aim/3=High Velocity/4=Linear；五值经 GSH+keymap 交叉；EA 帮助仅提 Classic/Linear 两值（冲突已记录）；EA：Classic 更稳，Linear 更直接、职业常用。"
+      },
+      {
+       "id": "Controller.MovementAiming.gamepad_deadzone_index_look",
+       "name": "视角死区",
+       "nameEn": "Look Deadzone",
+       "type": "dropdown",
+       "values": [
+        "无 (None)",
+        "小 (Small)",
+        "大 (Large)"
+       ],
+       "defaultValue": "小 (Small)",
+       "range": null,
+       "configKey": "gamepad_deadzone_index_look",
+       "note": "PB 注释 0=Disable/1=Small/2=Large；keymap 记 4 值（含 Medium）（冲突已记录，采信 3 值）；默认小依据转储 index=1 + 日文 wiki『默认为小』（推断）；各档对应百分比未公开（ALC 内可数值化 0-99%）。"
+      },
+      {
+       "id": "Controller.MovementAiming.gamepad_deadzone_index_move",
+       "name": "移动死区",
+       "nameEn": "Movement Deadzone",
+       "type": "dropdown",
+       "values": [
+        "无 (None)",
+        "小 (Small)",
+        "大 (Large)"
+       ],
+       "defaultValue": "小 (Small)",
+       "range": null,
+       "configKey": "gamepad_deadzone_index_move",
+       "note": "同视角死区；控制左摇杆；PB 注释 1=Small/2=Large；keymap 4 值分歧（冲突已记录）。"
+      },
+      {
+       "id": "Controller.MovementAiming.joy_rumble",
+       "name": "振动",
+       "nameEn": "Vibration",
+       "type": "dropdown",
+       "values": [
+        "关闭 (Off)",
+        "默认 (Default)",
+        "高级 (Advanced)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "joy_rumble",
+       "note": "枚举冲突：GSH 2026 转录 3 值（オフ/デフォルト/アドバンス）vs PB joy_rumble 0=Disable/1=Enable 二值（冲突已记录，采信菜单转录并保留 convar 备注）；默认值未确认（攻略普遍建议关闭）。"
+      }
+     ]
+    },
+    {
+     "id": "Controller.PerOpticADSSensitivity",
+     "group": "每倍镜 ADS 灵敏度",
+     "groupEn": "Per-Optic ADS Sensitivity",
+     "options": [
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_use_per_scope_ads_settings",
+       "name": "每倍镜 ADS 灵敏度",
+       "nameEn": "Per Optic ADS Sensitivity",
+       "type": "toggle",
+       "values": [
+        "关 (Off)",
+        "开 (On)"
+       ],
+       "defaultValue": "关 (Off)",
+       "range": null,
+       "configKey": "gamepad_use_per_scope_ads_settings",
+       "note": "子菜单首项，与 7 个每倍镜条目同面板；S3 泄漏脚本 menu_controls_ads_console.nut 中开关 SwchCustomADSEnabled（#PEROPTICADS_ENABLED，绑定 gamepad_use_per_scope_ads_settings）；开启后按倍镜单独设置；默认关为推断。[校验修正]"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_1",
+       "name": "1倍镜 ADS 灵敏度",
+       "nameEn": "1x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_1",
+       "note": "PB 注释家族 gamepad_aim_speed_ads_0..7、-1=Same；configKey 映射采信 controller.json（1x=ads_1…10x=ads_7），Pastebin 转储记 1x=ads_0（冲突已记录）；默认 同全局 为推断。"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_2",
+       "name": "2倍镜 ADS 灵敏度",
+       "nameEn": "2x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_2",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_3",
+       "name": "3倍镜 ADS 灵敏度",
+       "nameEn": "3x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_3",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_4",
+       "name": "4倍镜 ADS 灵敏度",
+       "nameEn": "4x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_4",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_5",
+       "name": "6倍镜 ADS 灵敏度",
+       "nameEn": "6x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_5",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_6",
+       "name": "8倍镜 ADS 灵敏度",
+       "nameEn": "8x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_6",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_7",
+       "name": "10倍镜 ADS 灵敏度",
+       "nameEn": "10x ADS Sensitivity",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3 (Default)",
+       "range": "1-8（离散档位）",
+       "configKey": "gamepad_aim_speed_ads_7",
+       "note": "泄漏脚本存在 ads_7（第 8 个 convar）；S3 界面仅渲染 7 个条目；PB 注释 ads_7 为变焦镜（???），现行版本显示形态未确证。"
+      }
+     ]
+    },
+    {
+     "id": "Controller.AlcGeneral",
+     "group": "高级视角控制（ALC）- 通用",
+     "groupEn": "Advanced Look Controls - General",
+     "options": [
+      {
+       "id": "Controller.AlcGeneral.OpenAlc",
+       "name": "打开高级视角控制",
+       "nameEn": "Open Advanced Look Controls",
+       "type": "button",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "控制器选项卡内的 ALC 子菜单入口 [泄漏脚本 #OPEN_ADVANCED_LOOK_CONTROLS]；EA 术语表：给予更精细瞄准/移动控制的设置。"
+      },
+      {
+       "id": "Controller.AlcGeneral.gamepad_custom_enabled",
+       "name": "启用高级视角控制",
+       "nameEn": "Custom Look Controls Enabled",
+       "type": "toggle",
+       "values": [
+        "关 (Off)",
+        "开 (On)"
+       ],
+       "defaultValue": "关 (Off)",
+       "range": null,
+       "configKey": "gamepad_custom_enabled",
+       "note": "PB 注释 0=Disabled/1=Enabled；开启后基础灵敏度/响应曲线/死区由 ALC 参数接管（EA 论坛官方答复）；职业选手多保持关闭。"
+      },
+      {
+       "id": "Controller.AlcGeneral.gamepad_custom_deadzone_in",
+       "name": "死区",
+       "nameEn": "Deadzone (Inner Deadzone)",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "15%",
+       "range": "0-50%",
+       "configKey": "gamepad_custom_deadzone_in",
+       "note": "默认 0.15 来自 ALC 未启用用户的完整 settings.cfg 转储（EA 论坛）；swiki 记 16% 并明记范围 0-50%（范围已采信，默认仍采信 15%，EA 论坛转储 0.15 + GSH 双证）；显示为百分比；社区常用 0-6%（NGA 5%、Genburten 3%）。[校验修正]"
+      },
+      {
+       "id": "Controller.AlcGeneral.gamepad_custom_deadzone_out",
+       "name": "外部阈值",
+       "nameEn": "Outer Threshold",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "2%",
+       "range": "1-31%",
+       "configKey": "gamepad_custom_deadzone_out",
+       "note": "摇杆最大行程处不再注册输入的缓冲区；默认 0.02 同上转储；范围 1-31% 采信 swiki；攻略推荐 1-2%。"
+      },
+      {
+       "id": "Controller.AlcGeneral.gamepad_custom_curve",
+       "name": "响应曲线",
+       "nameEn": "Response Curve (ALC)",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 10,
+       "range": "0-30",
+       "configKey": "gamepad_custom_curve",
+       "note": "数值型（区别于上层 5 档下拉）。范围 0-30 采信 swiki（明记『設定可能範囲：0～30』并配最大值 30 的曲线图；GSH 0-10 为旧口径/误记；EA 论坛 ALC 分享帖玩家实设 14-15（15≈Classic）佐证上限>10）；默认 10 多源一致；主流口径 0=最直接（近似线性）、值越大中心越『弯』（westcoastutd 记录相反方向）。[校验修正]"
+      }
+     ]
+    },
+    {
+     "id": "Controller.AlcHipLook",
+     "group": "高级视角控制（ALC）- 腰射视角",
+     "groupEn": "Advanced Look Controls - Hip (Look)",
+     "options": [
+      {
+       "id": "Controller.AlcHipLook.gamepad_custom_hip_yaw",
+       "name": "偏航速度",
+       "nameEn": "Yaw Speed",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 160,
+       "range": null,
+       "configKey": "gamepad_custom_hip_yaw",
+       "note": "左右视角最高速度；默认 160 来自 ALC 未启用用户转储（EA 论坛）；职业常用 260-400；swiki 注明拉满会使『视角移动加速』失效。"
+      },
+      {
+       "id": "Controller.AlcHipLook.gamepad_custom_hip_pitch",
+       "name": "俯仰速度",
+       "nameEn": "Pitch Speed",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 120,
+       "range": null,
+       "configKey": "gamepad_custom_hip_pitch",
+       "note": "上下视角最高速度；默认 120 同上转储；通常低于偏航。"
+      },
+      {
+       "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_yaw",
+       "name": "转向额外偏航",
+       "nameEn": "Turning Extra Yaw",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 220,
+       "range": null,
+       "configKey": "gamepad_custom_hip_turn_yaw",
+       "note": "摇杆满行程时的额外转向速度；默认 220 同上转储（GSH 一致）；竞技常设 0 或 80-100；setup.gg/ruinerlabs 建议 0 起步（默认值未经交叉验证）。"
+      },
+      {
+       "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_pitch",
+       "name": "转向额外俯仰",
+       "nameEn": "Turning Extra Pitch",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 0,
+       "range": null,
+       "configKey": "gamepad_custom_hip_turn_pitch",
+       "note": "垂直方向额外加速；默认 0；多数攻略保持 0。"
+      },
+      {
+       "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_time",
+       "name": "转向加速时间",
+       "nameEn": "Turning Ramp-up Time",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "33%",
+       "range": null,
+       "configKey": "gamepad_custom_hip_turn_time",
+       "note": "额外转向达到全速所需时间；GSH 记默认 33%，转储值 0.33；界面单位（秒/百分比）存疑；竞技常设 0。"
+      },
+      {
+       "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_delay",
+       "name": "转向加速延迟",
+       "nameEn": "Turning Ramp-up Delay",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "0%",
+       "range": null,
+       "configKey": "gamepad_custom_hip_turn_delay",
+       "note": "额外转向开始前的延迟；默认 0；竞技常设 0。"
+      }
+     ]
+    },
+    {
+     "id": "Controller.AlcADS",
+     "group": "高级视角控制（ALC）- ADS 视角",
+     "groupEn": "Advanced Look Controls - ADS",
+     "options": [
+      {
+       "id": "Controller.AlcADS.gamepad_custom_ads_yaw",
+       "name": "ADS 偏航速度",
+       "nameEn": "ADS Yaw Speed",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 110,
+       "range": null,
+       "configKey": "gamepad_custom_ads_yaw",
+       "note": "PB 注释 Custom ADS Yaw；默认 110 来自转储（GSH 一致）；职业常用 130-200。"
+      },
+      {
+       "id": "Controller.AlcADS.gamepad_custom_ads_pitch",
+       "name": "ADS 俯仰速度",
+       "nameEn": "ADS Pitch Speed",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 75,
+       "range": null,
+       "configKey": "gamepad_custom_ads_pitch",
+       "note": "默认 75；职业常用 110-140。"
+      },
+      {
+       "id": "Controller.AlcADS.gamepad_custom_ads_turn_yaw",
+       "name": "ADS 转向额外偏航",
+       "nameEn": "ADS Turning Extra Yaw",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 30,
+       "range": null,
+       "configKey": "gamepad_custom_ads_turn_yaw",
+       "note": "默认 30；攻略常设 0。"
+      },
+      {
+       "id": "Controller.AlcADS.gamepad_custom_ads_turn_pitch",
+       "name": "ADS 转向额外俯仰",
+       "nameEn": "ADS Turning Extra Pitch",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 30,
+       "range": null,
+       "configKey": "gamepad_custom_ads_turn_pitch",
+       "note": "默认 30；攻略常设 0。"
+      },
+      {
+       "id": "Controller.AlcADS.gamepad_custom_ads_turn_time",
+       "name": "ADS 转向加速时间",
+       "nameEn": "ADS Turning Ramp-up Time",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "100%",
+       "range": null,
+       "configKey": "gamepad_custom_ads_turn_time",
+       "note": "GSH 记默认 100%，转储值 1.00；单位存疑；攻略常设 0。"
+      },
+      {
+       "id": "Controller.AlcADS.gamepad_custom_ads_turn_delay",
+       "name": "ADS 转向加速延迟",
+       "nameEn": "ADS Turning Ramp-up Delay",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "25%",
+       "range": null,
+       "configKey": "gamepad_custom_ads_turn_delay",
+       "note": "GSH 记默认 25%，转储值 0.25；攻略常设 0。"
+      }
+     ]
+    },
+    {
+     "id": "Controller.AlcPerOptic",
+     "group": "高级视角控制（ALC）- 每倍镜灵敏度",
+     "groupEn": "Advanced Look Controls - Per Optic",
+     "options": [
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_0",
+       "name": "1倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 1x / Iron Sights",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_0",
+       "note": "PB 注释 Controller -> Advanced Look -> Per Optic Settings -> Custom Look Sensitivity ADS 1x；乘数标量；内存转储确认 scalar_0-7 共 8 个 cvar；默认 1.0 为推断。"
+      },
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_1",
+       "name": "2倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 2x",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_1",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_2",
+       "name": "3倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 3x",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_2",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_3",
+       "name": "4倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 4x",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_3",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_4",
+       "name": "6倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 6x",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_4",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_5",
+       "name": "8倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 8x",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_5",
+       "note": "同上。"
+      },
+      {
+       "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_6",
+       "name": "10倍镜灵敏度",
+       "nameEn": "Custom Look Sensitivity ADS 10x",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 1.0,
+       "range": null,
+       "configKey": "gamepad_ads_advanced_sensitivity_scalar_6",
+       "note": "同上；_7（变焦镜）存在但 S3 界面仅显示 7 条；现行版本显示形态未确证。"
+      }
+     ]
+    },
+    {
+     "id": "Controller.AlcTargetCompensation",
+     "group": "高级视角控制（ALC）- 目标补偿",
+     "groupEn": "Advanced Look Controls - Target Compensation",
+     "options": [
+      {
+       "id": "Controller.AlcTargetCompensation.gamepad_custom_assist_on",
+       "name": "目标补偿",
+       "nameEn": "Target Compensation",
+       "type": "toggle",
+       "values": [
+        "关 (Off)",
+        "开 (On)"
+       ],
+       "defaultValue": "开 (On)",
+       "range": null,
+       "configKey": "gamepad_custom_assist_on",
+       "note": "即手柄瞄准辅助总开关；PB 注释 Controller -> Advanced Look -> Target Compensation；EA 官方：默认开启、不建议关闭，主机端强制开启；S22 起 PC 手柄辅助 -25%（跨入 PC 房 -18%）。；菜单位置：ALC 面板末尾（GSH 2026 转录列于 ALC 表末尾、setup.gg 2026 同序——全部速度/加速/时间/延迟滑条之后）；草稿原置于 ALC-通用 紧跟响应曲线仅见于 2019 S3 泄漏脚本，已按现行菜单修正。[校验修正]"
+      },
+      {
+       "id": "Controller.AlcTargetCompensation.gamepad_aim_assist_melee",
+       "name": "近战目标补偿",
+       "nameEn": "Melee Target Compensation",
+       "type": "toggle",
+       "values": [
+        "关 (Off)",
+        "开 (On)"
+       ],
+       "defaultValue": "开 (On)",
+       "range": null,
+       "configKey": "gamepad_aim_assist_melee",
+       "note": "近战攻击的瞄准辅助；PB 注释 Controller -> Advanced Look -> Melee Target Compensation（0=Disable/1=Enable），确认 convar 与菜单归属；controller.json 曾记候选 convar 未确认 UI 绑定——采信转储；默认开为推断（S3 泄漏脚本中无，后期赛季新增）。；与 目标补偿 同列 ALC 菜单末尾。[校验修正]"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Video",
+   "tab": "视频",
+   "tabEn": "Video",
+   "groups": [
+    {
+     "id": "Video.Display",
+     "group": "显示",
+     "groupEn": "Display",
+     "options": [
+      {
+       "id": "Video.Display.fullscreen",
+       "name": "显示模式",
+       "nameEn": "Display Mode",
+       "type": "dropdown",
+       "values": [
+        "全屏 (Full Screen)",
+        "无边框窗口 (Borderless Window)",
+        "窗口化 (Windowed)"
+       ],
+       "defaultValue": "全屏 (Full Screen)",
+       "range": null,
+       "configKey": "setting.fullscreen + setting.nowindowborder",
+       "note": "真实 videoconfig 以两键组合表达三种模式：全屏=fullscreen 1 + nowindowborder 0；无边框窗口=0 + 1；窗口化=0 + 0（B 站 cv9/cv10 两份完整转储证实；草稿原记 setting.m_nWindowMode 无真实文件依据，废弃）；出厂默认 fullscreen=1 即全屏；EA 建议：单显示器全屏、多显示器可窗口化；中文名与枚举值来自 EA 官方中文帮助。[校验修正]"
+      },
+      {
+       "id": "Video.Display.AspectRatio",
+       "name": "屏幕高宽比",
+       "nameEn": "Aspect Ratio",
+       "type": "dropdown",
+       "values": [
+        "4:3 和 5:4",
+        "16:9",
+        "16:10",
+        "21:9（原生）"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "默认取显示器原生比例（EA）；GSH 4 档枚举；是否另有 自动 档未确认；中文名来自 EA 官方中文帮助。"
+      },
+      {
+       "id": "Video.Display.defaultres",
+       "name": "分辨率",
+       "nameEn": "Resolution",
+       "type": "dropdown",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.defaultres / setting.defaultresheight",
+       "note": "选项随所选宽高比与显示器动态生成（含原生档）；EA 建议使用显示器原生分辨率。"
+      },
+      {
+       "id": "Video.Display.gamma",
+       "name": "亮度",
+       "nameEn": "Brightness",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.gamma",
+       "note": "gamma 0.5-2.5（项目文档），游戏内以百分比显示（GSH 记默认 50%，单源疑为推荐值，不采信）；社区 wiki：仅全屏模式可调。"
+      },
+      {
+       "id": "Video.Display.cl_fovScale",
+       "name": "视野（FOV）",
+       "nameEn": "Field of View",
+       "type": "slider",
+       "values": null,
+       "defaultValue": 70,
+       "range": "70-110",
+       "configKey": "cl_fovScale",
+       "note": "范围 70-110 多源一致（EA 官方/wiki）；默认 70 采信 EA 官方帮助原文（'When you start playing Apex Legends, your FOV will be set at 70.'，官方推荐区间 90-110、竞技常用 110）；GSH 94 与社区 90 说均无权威佐证（冲突记录收束为以 EA 原文为准）；竞技常用 104-110。[校验修正]"
+      },
+      {
+       "id": "Video.Display.fov_disableAbilityScaling",
+       "name": "FOV 技能缩放",
+       "nameEn": "FOV Ability Scaling",
+       "type": "toggle",
+       "values": [
+        "启用 (Enabled)",
+        "禁用 (Disabled)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "fov_disableAbilityScaling",
+       "note": "技能/疾跑触发时是否联动改变 FOV；PB 注释 Video -> FOV Ability Scaling，0=Enabled/1=Disabled；社区普遍建议禁用；默认值未确认（推断出厂为启用）。"
+      },
+      {
+       "id": "Video.Display.sprint_view_shake_style",
+       "name": "奔跑时的视角抖动",
+       "nameEn": "Sprint View Shake",
+       "type": "dropdown",
+       "values": [
+        "普通 (Normal)",
+        "最低 (Minimal)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "sprint_view_shake_style",
+       "note": "PB 注释 Video -> Sprint View Shake，0=Normal/1=Minimal；EA：最低可减少视觉干扰；中文名来自 EA 官方中文帮助。"
+      },
+      {
+       "id": "Video.Display.ui_layout_mode",
+       "name": "UI 布局模式",
+       "nameEn": "UI Layout Mode",
+       "type": "dropdown",
+       "values": [
+        "自动 (Auto)",
+        "紧凑 (Compact)",
+        "完整 (Full)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "ui_layout_mode",
+       "note": "双源记载（GSH/play-arsenal）；自动=按设备自适应、Compact=掌机布局、Full=桌面布局；PC 通常 完整/自动；项目文档记 convar ui_layout_mode 默认 0；EN 官方名待核。"
+      }
+     ]
+    },
+    {
+     "id": "Video.AdvancedGraphics",
+     "group": "高级",
+     "groupEn": "Advanced (Graphics)",
+     "options": [
+      {
+       "id": "Video.AdvancedGraphics.mat_vsync_mode",
+       "name": "垂直同步",
+       "nameEn": "V-Sync",
+       "type": "dropdown",
+       "values": [
+        "禁用 (Disabled)",
+        "双重缓冲 (Double Buffering)",
+        "三重缓冲 (Triple Buffering)",
+        "自适应 (Adaptive)",
+        "自适应·半刷新率 (Adaptive (Half Refresh))"
+       ],
+       "defaultValue": "禁用 (Disabled)",
+       "range": null,
+       "configKey": "setting.mat_vsync_mode",
+       "note": "B 站 videoconfig 注释证实 setting.mat_vsync_mode 五档（0-4）与菜单五枚举一一对应：0=禁用/1=双重缓冲/2=三重缓冲/3=自适应/4=自适应·半刷新率；末档英文名确认为 Adaptive (Half Refresh)，GSH 独立副本完整列出末档『適応型（2分の1）』并非截断；默认 0=禁用；EA 建议禁用。[校验修正]"
+      },
+      {
+       "id": "Video.AdvancedGraphics.gfx_nvnUseLowLatency",
+       "name": "NVIDIA Reflex 低延迟模式",
+       "nameEn": "NVIDIA Reflex Low Latency",
+       "type": "dropdown",
+       "values": [
+        "禁用 (Disabled)",
+        "启用 (Enabled)",
+        "启用+Boost (Enabled + Boost)"
+       ],
+       "defaultValue": "禁用 (Disabled)",
+       "range": null,
+       "configKey": "gfx_nvnUseLowLatency / gfx_nvnUseLowLatencyBoost",
+       "note": "需 GeForce 900 系以上；项目文档两 convar 默认 0（Boost 映射为推测）；EA：有 N 卡则启用；攻略推荐 Enabled + Boost。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.dvs_enable",
+       "name": "自适应分辨率帧率目标",
+       "nameEn": "Adaptive Resolution FPS Target",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "0（禁用）",
+       "range": "0-100",
+       "configKey": "setting.dvs_enable / setting.dvs_gpuframetime_min / setting.dvs_gpuframetime_max",
+       "note": "0=禁用；无法达标时自动下调渲染分辨率；范围 0-100 经 EA 论坛官方选项列表证实（原『存疑』标记去除），启用需开启 TSAA；项目文档 dvs_gpuframetime_min/max 默认 15000/16500 微秒。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.AdaptiveSupersampling",
+       "name": "自适应超级采样",
+       "nameEn": "Adaptive Supersampling",
+       "type": "toggle",
+       "values": [
+        "禁用 (Disabled)",
+        "启用 (Enabled)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "存在性冲突：EA 帮助页仍列该项（建议画质过低时调高）vs S22（2024-08 Shockwave 补丁）已从 PC 菜单移除、仅主机保留（boostpirate 引 EA 补丁）——按已移除收录为历史项（冲突已记录）。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.mat_antialias_mode",
+       "name": "抗锯齿",
+       "nameEn": "Anti-aliasing",
+       "type": "dropdown",
+       "values": [
+        "无 (None)",
+        "TSAA"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.mat_antialias_mode",
+       "note": "GSH 2026 转录仅 无/TSAA 两值且 TSAA 为标准方式；项目文档旧枚举 关/FXAA/TXAA/MSAA2x/MSAA4x（0-4）与菜单不符（冲突已记录，采信 2026 转录）；EA 建议无。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.stream_memory",
+       "name": "纹理串流预算",
+       "nameEn": "Texture Streaming Budget",
+       "type": "dropdown",
+       "values": [
+        "无 (None)",
+        "极低·2GB (Very Low)",
+        "低·2-3GB (Low)",
+        "中·3GB (Medium)",
+        "高·4GB (High)",
+        "极高·6GB (Very High)",
+        "疯狂·8GB (Insane)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.stream_memory",
+       "note": "可选档位随显卡显存变化；档位-显存标注冲突：Dignitas/GSH/fandom 口径（Very High 6GB/Insane 8GB）vs B 站对照（很高 8GB/超高 10GB+）（冲突已记录，采信英文 wiki 通行 7 档）；项目文档默认 128000KB；EA 建议低或中。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.mat_forceaniso",
+       "name": "纹理过滤",
+       "nameEn": "Texture Filtering",
+       "type": "dropdown",
+       "values": [
+        "双线性 (Bilinear)",
+        "三线性 (Trilinear)",
+        "各向异性 2X (Anisotropic 2X)",
+        "各向异性 4X (Anisotropic 4X)",
+        "各向异性 8X (Anisotropic 8X)",
+        "各向异性 16X (Anisotropic 16X)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.mat_forceaniso / setting.mat_mip_linear",
+       "note": "PB/项目文档：mat_mip_linear 0=双线性/1=三线性及以上，mat_forceaniso 2/4/8/16 对应各向异性档；EA 建议双线性，boostpirate 推荐各向异性 2X；默认值未确认（项目文档 forceaniso 默认 1）。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.ssao_quality",
+       "name": "环境光遮蔽质量",
+       "nameEn": "Ambient Occlusion Quality",
+       "type": "dropdown",
+       "values": [
+        "禁用 (Disabled)",
+        "低 (Low)",
+        "中 (Medium)",
+        "高 (High)",
+        "极高 (Ultra)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.ssao_quality",
+       "note": "GSH 五档转录 vs 项目文档 convar 0=关/1=低/2=高 三档映射存疑（冲突已记录，采信五档转录）；S29 重做 AO（新增 specular occlusion pass）；EA/boostpirate 推荐禁用。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.csm_coverage",
+       "name": "阳光阴影范围",
+       "nameEn": "Sun Shadow Coverage",
+       "type": "dropdown",
+       "values": [
+        "低 (Low)",
+        "高 (High)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.csm_coverage",
+       "note": "项目文档 csm_coverage 0-1 默认 1，档位对应为推测；EA 建议低。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.csm_cascade_res",
+       "name": "阳光阴影细节",
+       "nameEn": "Sun Shadow Detail",
+       "type": "dropdown",
+       "values": [
+        "低 (Low)",
+        "高 (High)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.csm_cascade_res",
+       "note": "项目文档 csm_cascade_res 256/512/1024 默认 512，映射为推测；EA 建议低。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.shadow_depth_dimen_min",
+       "name": "点光源阴影细节",
+       "nameEn": "Spot Shadow Detail",
+       "type": "dropdown",
+       "values": [
+        "禁用 (Disabled)",
+        "低 (Low)",
+        "中 (Medium)",
+        "高 (High)",
+        "极高 (Ultra)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.shadow_depth_dimen_min + setting.shadow_depth_upres_factor_max",
+       "note": "五档枚举（GSH）；B 站 videoconfig 注释：禁用=0/0、低=128/2.0、高=256/2.0、极高=512/3.0（草稿原记 setting.m_fSpotShadowResolution 在真实 videoconfig 中不存在——整个 m_f* 系列键均缺席，废弃）；EA 建议低；boostpirate 推荐禁用。[校验修正]"
+      },
+      {
+       "id": "Video.AdvancedGraphics.volumetric_lighting",
+       "name": "体积光",
+       "nameEn": "Volumetric Lighting",
+       "type": "toggle",
+       "values": [
+        "禁用 (Disabled)",
+        "启用 (Enabled)"
+       ],
+       "defaultValue": "禁用 (Disabled)",
+       "range": null,
+       "configKey": "setting.volumetric_lighting",
+       "note": "项目文档 volumetric_lighting 默认 0（出厂禁用）；EA 建议禁用。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.shadow_enable",
+       "name": "动态点光源阴影",
+       "nameEn": "Dynamic Spot Shadows",
+       "type": "toggle",
+       "values": [
+        "禁用 (Disabled)",
+        "启用 (Enabled)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.shadow_enable / setting.shadow_maxdynamic",
+       "note": "默认值冲突：项目文档 shadow_maxdynamic 出厂 4（暗示启用）vs 英文信源未给默认 → 置 null（冲突已记录）；EA/boostpirate 建议禁用。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.r_lod_switch_scale",
+       "name": "模型细节",
+       "nameEn": "Model Detail",
+       "type": "dropdown",
+       "values": [
+        "低 (Low)",
+        "中 (Medium)",
+        "高 (High)",
+        "极高 (Ultra)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.r_lod_switch_scale",
+       "note": "四档枚举（GSH）；项目文档 r_lod_switch_scale 0.35-1.0；EA 建议低；最高档 EN 名为推断。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.map_detail_level",
+       "name": "地图细节",
+       "nameEn": "Map Detail",
+       "type": "dropdown",
+       "values": [
+        "低 (Low)",
+        "高 (High)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.map_detail_level",
+       "note": "仅 GSH+play-arsenal 双源（日文）列出；项目文档 map_detail_level 为 0/1/2 三档，与两值枚举不符，映射存疑；EA 帮助未列此项。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.particle_cpu_level",
+       "name": "特效细节",
+       "nameEn": "Effects Detail",
+       "type": "dropdown",
+       "values": [
+        "低 (Low)",
+        "中 (Medium)",
+        "高 (High)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.particle_cpu_level",
+       "note": "项目文档 particle_cpu_level 0/1/2（低/中/高）默认 1，档位映射为推测（B 站对照另有 低=3 口径）；EA 建议低。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.r_decals",
+       "name": "冲撞痕迹",
+       "nameEn": "Impact Marks",
+       "type": "dropdown",
+       "values": [
+        "禁用 (Disabled)",
+        "低 (Low)",
+        "高 (High)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.r_decals",
+       "note": "GSH 三值（无中档）；EA 建议低或禁用；项目文档 r_decals 0-256 默认 256，映射为推测（B 站对照：禁用=0，低/高=256 配合 r_createmodeldecals）。"
+      },
+      {
+       "id": "Video.AdvancedGraphics.cl_ragdoll_maxcount",
+       "name": "布娃娃系统",
+       "nameEn": "Ragdolls",
+       "type": "dropdown",
+       "values": [
+        "低 (Low)",
+        "中 (Medium)",
+        "高 (High)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "setting.cl_ragdoll_maxcount",
+       "note": "项目文档 0-16 默认 8；B 站对照档位映射 0=低/4=中/8=高；EA 建议低。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Audio",
+   "tab": "音频",
+   "tabEn": "Audio",
+   "groups": [
+    {
+     "id": "Audio.General",
+     "group": "总体",
+     "groupEn": "General",
+     "options": [
+      {
+       "id": "Audio.General.sound_volume",
+       "name": "主音量",
+       "nameEn": "Master Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": "sound_volume",
+       "note": "PB 注释 Audio -> Master Volume；项目文档 0.0-1.0；菜单为百分比滑条；EA：想听清敌人时保持最高。"
+      },
+      {
+       "id": "Audio.General.miles_output_device",
+       "name": "输出设备",
+       "nameEn": "Output Device",
+       "type": "dropdown",
+       "values": null,
+       "defaultValue": "系统默认 (System Default)",
+       "range": null,
+       "configKey": "miles_output_device",
+       "note": "枚举为系统音频设备列表；PB 注释 \"\"=System Default。"
+      },
+      {
+       "id": "Audio.General.AudioMix",
+       "name": "音频混合",
+       "nameEn": "Audio Mix",
+       "type": "dropdown",
+       "values": [
+        "原始 (Original)",
+        "专注 (Focused)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "第二枚举值 Focused 经多个独立英文来源证实（EA 官方 S27 Amped 补丁说明称 Focused mix、BoostRoom/pley.gg 均称 Focused Mix（与 Original Mix 对举）、EA 论坛玩家报告 'reseting to focused'；草稿原记 Focus 为误记）；默认值冲突：EA 论坛 S27 音频更新公告称 S27（2025-11）起默认启用 Focused（降低自身武器/技能音量、移除队友脚步、放大敌人脚步）vs GSH 转录未标注默认（guides-en 记 Original）→ 置 null（冲突已记录）；可在音频选项切回 Original。[校验修正]"
+      },
+      {
+       "id": "Audio.General.sound_num_speakers",
+       "name": "输出配置",
+       "nameEn": "Output Configuration (Speaker Setup)",
+       "type": "dropdown",
+       "values": [
+        "设备默认（立体声）(Device Default (Stereo))",
+        "单声道 (Mono)",
+        "立体声 (Stereo)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "sound_num_speakers",
+       "note": "Mono 档为 S24 Takeover（2025-02-10 补丁）加入，面向听障玩家；枚举冲突：GSH 三档（设备默认/单声道/立体声）vs 项目文档 sound_num_speakers 2/6/8（立体声/5.1/7.1）（冲突已记录，映射存疑）；EA 官方另将『单声道输出』列为独立开关——两种 UI 形态并存记录。"
+      }
+     ]
+    },
+    {
+     "id": "Audio.AdvancedAudio",
+     "group": "高级音频",
+     "groupEn": "Advanced Audio",
+     "options": [
+      {
+       "id": "Audio.AdvancedAudio.sound_volume_sfx",
+       "name": "音效音量",
+       "nameEn": "Sound Effects Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": "sound_volume_sfx",
+       "note": "枪声/爆炸/脚步等；PB 注释 Audio -> Sound Effects Volume；GSH 记默认 60%（单源疑为推荐值，不采信，冲突已记录）；EA 建议最高；setup.gg 明确脚步无独立滑条。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.sound_volume_dialogue",
+       "name": "对话音量",
+       "nameEn": "Dialogue Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": "sound_volume_dialogue",
+       "note": "PB 注释 Audio -> Dialogue Volume；GSH 记默认 14%（单源，不采信）；EA 建议调低以突出脚步；Overgear 建议 25-30%。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.sound_volume_music_game",
+       "name": "音乐音量",
+       "nameEn": "Music Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": "sound_volume_music_game",
+       "note": "对局内 BGM；PB 注释 Audio -> Music Volume；GSH 记默认 0%（单源，不采信）；Overgear 建议比赛时 0%。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.sound_volume_music_lobby",
+       "name": "大厅音乐音量",
+       "nameEn": "Lobby Music Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": "sound_volume_music_lobby",
+       "note": "PB 注释 Audio -> Music Lobby Volume；GSH 记默认 5%（单源，不采信）；Overgear 建议 10-15%。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.SpectatorGameVolume",
+       "name": "观战时游戏音量",
+       "nameEn": "Spectator Game Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": null,
+       "note": "观战模式下游戏整体音量；GSH 観戦中のゲームプレイの音量（记默认 7%，单源不采信）。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.LegendDialogue",
+       "name": "传奇对话",
+       "nameEn": "Legend Dialogue",
+       "type": "dropdown",
+       "values": [
+        "全部 (All)",
+        "仅重要对话 (Important Only)",
+        "关闭 (None)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "非标记场景下传奇角色对话语音的频率 [GSH レジェンドダイアログ]；默认推断为全部。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.PingDialogue",
+       "name": "标记对话",
+       "nameEn": "Ping Dialogue",
+       "type": "dropdown",
+       "values": [
+        "全部 (All)",
+        "仅重要对话 (Important Only)",
+        "关闭 (None)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "发送标记时传奇语音台词的频率 [GSH ピンダイアログ]。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.AnnouncerDialogue",
+       "name": "播报员对话",
+       "nameEn": "Announcer Dialogue",
+       "type": "dropdown",
+       "values": [
+        "全部 (All)",
+        "仅重要对话 (Important Only)",
+        "关闭 (None)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "击杀王等播报员语音的频率 [GSH アナウンサーダイアログ]。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.EmotePreviewSound",
+       "name": "表情预览音效",
+       "nameEn": "Emote Preview Sound",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "表情动作选择界面是否播放预览音 [GSH エモートのプレビューサウンド]。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.sound_without_focus",
+       "name": "后台播放声音",
+       "nameEn": "Sound in Background",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "sound_without_focus",
+       "note": "游戏窗口失焦时是否继续播放音频；PB 注释 0=Off/1=On；GSH+Overgear 一致。"
+      },
+      {
+       "id": "Audio.AdvancedAudio.WeaponDialogue",
+       "name": "武器对话",
+       "nameEn": "Weapon Dialogue",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "S30 中季（2026-09-14 Marked Midseason 补丁）新增：『会说话』武器皮肤的台词开关 [boostpirate 引 EA 补丁]；归属音频页经官方补丁证实（原『推断』升级为确认），且该开关仅对拥有会说话武器皮肤的玩家显示。"
+      }
+     ]
+    },
+    {
+     "id": "Audio.VoiceChat",
+     "group": "语音聊天",
+     "groupEn": "Voice Chat",
+     "options": [
+      {
+       "id": "Audio.VoiceChat.voice_input_device",
+       "name": "语音聊天输入设备",
+       "nameEn": "Voice Chat Input Device",
+       "type": "dropdown",
+       "values": null,
+       "defaultValue": "系统默认 (System Default)",
+       "range": null,
+       "configKey": "voice_input_device",
+       "note": "枚举为系统麦克风设备列表；EA 官方名称（简中：语音聊天输入设备）；PB 注释 \"\"=System Default。"
+      },
+      {
+       "id": "Audio.VoiceChat.TalkIsStream",
+       "name": "语音聊天录制模式",
+       "nameEn": "Voice Chat Record Mode",
+       "type": "dropdown",
+       "values": [
+        "按键说话 (Push to Talk)",
+        "开放麦克风 (Open Mic)",
+        "麦克风切换 (Mic Toggle)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": "TalkIsStream / VoiceChatMode",
+       "note": "枚举冲突：EA 官方 2 值（Push to Talk 仅 PC 按住 T 发送/Open Mic 超阈值自动发送）+ PB TalkIsStream 0/1 vs GSH 3 值（增 マイク切り替え 麦克风切换）（冲突已记录，采信 3 值转录并保留 convar 二值备注）；出厂默认未由官方证实（项目文档 VoiceChatMode 默认 0）。"
+      },
+      {
+       "id": "Audio.VoiceChat.speex_quiet_threshold",
+       "name": "开放麦克风录制阈值",
+       "nameEn": "Open Mic Record Threshold",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": "speex_quiet_threshold",
+       "note": "仅 Open Mic 模式相关；PB 注释默认 13000；EA 官方中文帮助名称：麦克风录音开启阈值；setup.gg 记常见值约 1300（示例值非默认）。"
+      },
+      {
+       "id": "Audio.VoiceChat.sound_volume_voice",
+       "name": "传入语音聊天音量",
+       "nameEn": "Incoming Voice Chat Volume",
+       "type": "slider",
+       "values": null,
+       "defaultValue": null,
+       "range": "0-100（未逐字确认）",
+       "configKey": "sound_volume_voice",
+       "note": "PB 注释 Audio -> Incoming Voice Chat Volume；项目文档 0.0-1.0 默认 1.0；Overgear 建议按队伍情况 70-100%。"
+      },
+      {
+       "id": "Audio.VoiceChat.MicrophoneToggle",
+       "name": "麦克风开关",
+       "nameEn": "Microphone Toggle",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "S27 Amped 补丁摘要提及新增『切换麦克风』的语音聊天选项；确切菜单名与默认值未确认。"
+      },
+      {
+       "id": "Audio.VoiceChat.IndividualSquadVoiceVolume",
+       "name": "单个队友语音音量",
+       "nameEn": "Individual Squad Voice Volume",
+       "type": "button",
+       "values": null,
+       "defaultValue": null,
+       "range": null,
+       "configKey": null,
+       "note": "非全局菜单项：在小队成员菜单中对每名队友单独调节语音音量（S29 起，Overgear 单源）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VideoExternal",
+   "tab": "外部设置",
+   "tabEn": "External",
+   "groups": [
+    {
+     "id": "Video.ExternalConvars",
+     "group": "外部选项（菜单外）",
+     "groupEn": "External (menu-hidden convars)",
+     "options": [
+      {
+       "id": "Video.ExternalConvars.shadow_maxdynamic",
+       "name": "外部：最大动态阴影数",
+       "nameEn": "Max Dynamic Shadows",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "4",
+       "range": "0-8",
+       "configKey": "setting.shadow_maxdynamic",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.mat_backbuffer_count",
+       "name": "外部：后缓冲区数量",
+       "nameEn": "Backbuffer Count",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "1",
+       "range": "1-2",
+       "configKey": "setting.mat_backbuffer_count",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.dynamic_streaming_budget",
+       "name": "外部：动态流预算",
+       "nameEn": "Dynamic Streaming Budget",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "0",
+       "range": "0-2",
+       "configKey": "setting.dynamic_streaming_budget",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.cl_particle_fallback_base",
+       "name": "外部：粒子回退基数",
+       "nameEn": "Particle Fallback Base",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "3",
+       "range": "0-3",
+       "configKey": "setting.cl_particle_fallback_base",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.cl_particle_fallback_multiplier",
+       "name": "外部：粒子回退乘数",
+       "nameEn": "Particle Fallback Multiplier",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "2",
+       "range": "0-2",
+       "configKey": "setting.cl_particle_fallback_multiplier",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.fadeDistScale",
+       "name": "外部：消失距离缩放",
+       "nameEn": "Fade Distance Scale",
+       "type": "slider",
+       "values": null,
+       "defaultValue": "1.0",
+       "range": "0.5-2.0",
+       "configKey": "setting.fadeDistScale",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.r_createmodeldecals",
+       "name": "外部：模型贴花",
+       "nameEn": "Model Decals",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "setting.r_createmodeldecals",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      },
+      {
+       "id": "Video.ExternalConvars.cl_ragdoll_self_collision",
+       "name": "外部：布娃娃自碰撞",
+       "nameEn": "Ragdoll Self Collision",
+       "type": "toggle",
+       "values": [
+        "关闭 (Off)",
+        "开启 (On)"
+       ],
+       "defaultValue": "开启 (On)",
+       "range": null,
+       "configKey": "setting.cl_ragdoll_self_collision",
+       "note": "游戏内菜单不可调整的外部 convar（videoconfig.txt 直写）；键名与默认值经项目 videoconfig.md 与爬取转储双源核对。"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

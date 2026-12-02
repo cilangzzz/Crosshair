@@ -1,9 +1,12 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
+using System.Text;
 using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CrosshairPro.Application.Interfaces;
+using CrosshairPro.Application.Services;
 using CrosshairPro.App.Localization;
 using CrosshairPro.Core.Models;
 using Microsoft.Win32;
@@ -17,6 +20,8 @@ namespace CrosshairPro.App.ViewModels;
 public partial class ApexConfigViewModel : ObservableObject
 {
     private readonly IApexConfigService _apexService;
+    private readonly IApexOptionMappings _mappingsService;
+    private readonly ApexSettingsCatalog _catalog;
     private bool _isInitializing = true;
 
     // ═══════════════════════════════════════════════════════════
@@ -112,6 +117,37 @@ public partial class ApexConfigViewModel : ObservableObject
     private int _selectedSectionIndex = 0;
 
     // ═══════════════════════════════════════════════════════════
+    // 游戏内设置菜单目录（预演区，P1 不写配置）
+    // ═══════════════════════════════════════════════════════════
+
+    /// <summary>目录 Tab 主集合（6 个：游戏/鼠标·键盘/控制器/视频/音频/外部设置，来自爬取目录）</summary>
+    public ObservableCollection<ApexTabVm> SubTabs { get; }
+
+    /// <summary>游戏内设置预演 Tab：[游戏, 鼠标·键盘, 控制器, 音频]（settings.cfg 通道的菜单项）</summary>
+    public ObservableCollection<ApexTabVm> GameTabs { get; }
+
+    /// <summary>外部选项（菜单外 convar）平铺行集合——画质设置「外部」表单数据源</summary>
+    public IReadOnlyList<ApexOptionVm> ExternalOptions { get; }
+
+    /// <summary>游戏内预演当前 Tab 渲染源</summary>
+    [ObservableProperty]
+    private ApexTabVm? _gameCurrentTab;
+
+    /// <summary>游戏内预演二级 Tab 索引：0=游戏 1=鼠标·键盘 2=控制器 3=音频</summary>
+    [ObservableProperty]
+    private int _selectedGameSubIndex = 0;
+
+    /// <summary>目录区 configKey 标注显隐（页头 CONFIG KEYS 按钮切换）</summary>
+    [ObservableProperty]
+    private bool _showConfigKeys = false;
+
+    /// <summary>全部预演选项平铺（Save 统计跳过数 / Reset 清除标记用）</summary>
+    private readonly List<ApexOptionVm> _allMenuOptions = new();
+
+    /// <summary>目录版本信息（页头右侧展示）</summary>
+    public string CatalogSummary { get; }
+
+    // ═══════════════════════════════════════════════════════════
     // 状态属性
     // ═══════════════════════════════════════════════════════════
 
@@ -156,9 +192,24 @@ public partial class ApexConfigViewModel : ObservableObject
     // 事件
     public event EventHandler<string>? ToastRequested;
 
-    public ApexConfigViewModel(IApexConfigService apexService)
+    public ApexConfigViewModel(IApexConfigService apexService, IApexSettingsCatalog catalogService, IApexOptionMappings mappingsService)
     {
         _apexService = apexService;
+        _mappingsService = mappingsService;
+        _catalog = catalogService.Catalog;
+
+        // 游戏内设置目录：构建 UI 包装树（预演暂存，Save 时统计跳过）
+        var catalog = catalogService.Catalog;
+        SubTabs = new ObservableCollection<ApexTabVm>(catalog.Tabs.Select(t => new ApexTabVm(t)));
+        GameTabs = new ObservableCollection<ApexTabVm>(SubTabs.Where(t => t.Id is not ("Video" or "VideoExternal")));
+        ExternalOptions = SubTabs.Where(t => t.Id == "VideoExternal")
+            .SelectMany(t => t.Groups).SelectMany(g => g.Options).ToList();
+        _allMenuOptions.AddRange(SubTabs.SelectMany(t => t.Groups).SelectMany(g => g.Options));
+        var optionCount = _allMenuOptions.Count;
+        var tabCount = SubTabs.Count(t => t.Id != "VideoExternal");
+        CatalogSummary = tabCount == 0
+            ? "—"
+            : $"SEASON 31 · CIPHER — {tabCount} TABS · {optionCount} OPTIONS";
 
         // 订阅自定义启动选项的属性变更：启动参数面板常显，任意模式下编辑都实时回写启动项字符串（启动参数 → 启动项联动）；
         // 面板内容偏离所选预设时，预设回显切到「自定义」（guard 包裹置索引，面板即源头无需回读解析）
@@ -211,6 +262,9 @@ public partial class ApexConfigViewModel : ObservableObject
                 // 必须经 guard 包裹：否则逐属性赋值触发钩子把字符串重新生成，launch_options.txt 内容被静默改写
                 // （未知令牌如 -condebug、显式 +fps_max 0 丢失）。此间钩子的预设回显切换由 _isInitializing 拦下
                 SeedPanelFromLaunchOptions();
+
+                // 目录预演区回填当前真实配置（videoconfig.txt/settings.cfg → 选项 VM）
+                ApplyLiveValues();
             }
             else
             {
@@ -247,6 +301,7 @@ public partial class ApexConfigViewModel : ObservableObject
             {
                 ShowToast(LocalizationProvider.Get("Toast.ConfigReplaced"));
                 VideoConfig = await _apexService.LoadVideoConfigAsync();
+                ApplyLiveValues();
             }
             else
             {
@@ -271,6 +326,7 @@ public partial class ApexConfigViewModel : ObservableObject
             {
                 ShowToast(LocalizationProvider.Get("Toast.ConfigReplaced"));
                 SettingsConfig = await _apexService.LoadSettingsConfigAsync();
+                ApplyLiveValues();
             }
             else
             {
@@ -409,6 +465,142 @@ public partial class ApexConfigViewModel : ObservableObject
     }
 
     // ═══════════════════════════════════════════════════════════
+    // 游戏内设置二级 Tab / 预演区
+    // ═══════════════════════════════════════════════════════════
+
+    /// <summary>游戏内预演 Tab 切换：0=游戏 1=鼠标·键盘 2=控制器 3=音频（越界忽略，边界随 GameTabs.Count）</summary>
+    [RelayCommand]
+    private void SelectGameSub(string? parameter)
+    {
+        if (int.TryParse(parameter, out var index) && index >= 0 && index < GameTabs.Count)
+        {
+            SelectedGameSubIndex = index;
+        }
+    }
+
+    partial void OnSelectedGameSubIndexChanged(int value)
+    {
+        if (value >= 0 && value < GameTabs.Count)
+        {
+            GameCurrentTab = GameTabs[value];
+        }
+    }
+
+    [RelayCommand]
+    private void ToggleConfigKeys() => ShowConfigKeys = !ShowConfigKeys;
+
+    /// <summary>手动载入当前游戏配置到目录预演区（画质设置「载入当前配置」按钮）</summary>
+    [RelayCommand]
+    private void LoadCurrentConfig()
+    {
+        ApplyLiveValues();
+        ShowToast(LocalizationProvider.Get("Toast.LiveValuesLoaded"));
+    }
+
+    // ═══════════════════════════════════════════════════════════
+    // 游戏配置回填与画质文件生成
+    // ═══════════════════════════════════════════════════════════
+
+    /// <summary>
+    /// 把当前实时模型（videoconfig.txt/settings.cfg 载入值 + 用户改动）经映射表回填到目录预演区：
+    /// 滑条直填（FOV 做 convar↔菜单刻度换算）、开关/下拉经编码表反查菜单文本；载入不算用户改动。
+    /// 组合键（composite）与未建模 convar 保持目录默认。
+    /// </summary>
+    private void ApplyLiveValues()
+    {
+        foreach (var opt in _allMenuOptions)
+        {
+            var map = _mappingsService.Find(opt.Def.Id);
+            if (map is null || map.File == ApexConfigFile.None || map.Kind == "none"
+                || string.IsNullOrWhiteSpace(map.Convar))
+            {
+                continue;
+            }
+
+            var convars = map.Convar.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            if (convars.Length != 1)
+            {
+                continue; // 组合键/合并行不做单值回填
+            }
+
+            var num = ApexSettingValueResolver.ReadNumber(convars[0], VideoConfig, SettingsConfig);
+            if (num is null)
+            {
+                continue; // 模型未建模该 convar
+            }
+
+            if (opt.Type == ApexOptionType.Slider)
+            {
+                var v = num.Value;
+                if (opt.Def.Id.EndsWith(".cl_fovScale") && v >= 1.0 && v <= 1.5)
+                {
+                    v = (v - 1.0) / 0.01375 + 70; // convar 刻度 → 菜单 FOV 刻度（映射 note 公式）
+                }
+                opt.SliderValue = Math.Clamp(v, opt.Min, opt.Max);
+            }
+            else if (map.Values.Count > 0)
+            {
+                var hit = map.Values.FirstOrDefault(v =>
+                    double.TryParse(v.Value, NumberStyles.Float, CultureInfo.InvariantCulture, out var d)
+                    && Math.Abs(d - num.Value) < 1e-6);
+                if (hit is null)
+                {
+                    continue;
+                }
+
+                if (opt.Type == ApexOptionType.Toggle)
+                {
+                    opt.IsOn = hit.Menu.Contains("On") || hit.Menu.Contains("开启")
+                        || hit.Menu.Contains("启用") || hit.Menu.Contains("Enabled");
+                }
+                else if (opt.Type == ApexOptionType.Dropdown)
+                {
+                    opt.SelectedValue = hit.Menu;
+                }
+            }
+        }
+
+        // 载入/复位不是用户改动
+        foreach (var o in _allMenuOptions)
+        {
+            o.ResetTouched();
+        }
+    }
+
+    /// <summary>
+    /// 生成带注释的画质配置文件：上层 videoconfig.txt 段（KeyValues）+ 下层 settings.cfg 段，
+    /// 分组横幅保留目录分组归属，逐项注释「中文名 (English) — 备注」，值取自当前实时模型。
+    /// </summary>
+    [RelayCommand]
+    private void GenerateQualityFile()
+    {
+        var dlg = new SaveFileDialog
+        {
+            Filter = LocalizationProvider.Get("Filter.TextFiles"),
+            FileName = "apex_quality_config.txt",
+            Title = LocalizationProvider.Get("Apex.GenerateQualityFileTitle")
+        };
+
+        if (dlg.ShowDialog() != true)
+        {
+            return;
+        }
+
+        try
+        {
+            var content = ApexQualityFileComposer.Compose(
+                _catalog, _mappingsService.Mappings, VideoConfig, SettingsConfig,
+                DateTime.Now.ToString("yyyy-MM-dd HH:mm"), LocalizationProvider.Get);
+            File.WriteAllText(dlg.FileName, content, new UTF8Encoding(false));
+            ShowToast(LocalizationProvider.GetFormatted("Toast.QualityConfigGenerated", Path.GetFileName(dlg.FileName)));
+        }
+        catch (Exception ex)
+        {
+            ShowToast(LocalizationProvider.GetFormatted("Game.GenerateConfigFailed", ex.Message));
+        }
+    }
+
+    // ═══════════════════════════════════════════════════════════
     // 预设命令
     // ═══════════════════════════════════════════════════════════
 
@@ -453,7 +645,12 @@ public partial class ApexConfigViewModel : ObservableObject
             await _apexService.SaveSettingsConfigAsync(SettingsConfig);
             await _apexService.SaveLaunchOptionsAsync(LaunchOptions);
 
-            ShowToast(LocalizationProvider.Get("Toast.ConfigSaved"));
+            // 预演区有改动时如实告知：目录项未接入 convar 读写，不落盘（P1 边界，见设计文档 §5.4）
+            var staged = _allMenuOptions.Count(o => o.Touched);
+            var savedMsg = LocalizationProvider.Get("Toast.ConfigSaved");
+            ShowToast(staged > 0
+                ? $"{savedMsg} · {LocalizationProvider.GetFormatted("Apex.Set.SkipToast", staged)}"
+                : savedMsg);
         }
         catch (Exception ex)
         {
@@ -467,6 +664,13 @@ public partial class ApexConfigViewModel : ObservableObject
         VideoConfig = _apexService.GetDefaultPreset();
         SettingsConfig = new ApexSettingsConfig();
         LaunchOptions = _apexService.GenerateLaunchOptions();
+
+        // 预演区复位：清除用户改动标记并回填复位后的模型值
+        foreach (var option in _allMenuOptions)
+        {
+            option.ResetTouched();
+        }
+        ApplyLiveValues();
 
         // 回显同步到预设 0（默认模板与预设 0 内容一致）；索引切换级联写串+回填面板，
         // 已是 0 时 setter 幂等跳过，由显式重置的字符串 + else 分支回填收敛
@@ -651,6 +855,7 @@ public partial class ApexConfigViewModel : ObservableObject
                 ShowToast(LocalizationProvider.GetFormatted("Toast.RestoredTo", backup.DisplayTime));
                 VideoConfig = await _apexService.LoadVideoConfigAsync();
                 LoadVideoConfigBackups(); // 刷新历史列表
+                ApplyLiveValues();
             }
             else
             {
@@ -676,6 +881,7 @@ public partial class ApexConfigViewModel : ObservableObject
                 ShowToast(LocalizationProvider.GetFormatted("Toast.RestoredTo", backup.DisplayTime));
                 SettingsConfig = await _apexService.LoadSettingsConfigAsync();
                 LoadSettingsConfigBackups();
+                ApplyLiveValues();
             }
             else
             {

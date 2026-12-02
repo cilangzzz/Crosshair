@@ -1,7 +1,10 @@
 using System.IO;
+using System.Reflection;
 using System.Text.Json;
 using System.Windows;
 using CrosshairPro.Application.DI;
+using CrosshairPro.Application.Interfaces;
+using CrosshairPro.Application.Services;
 using CrosshairPro.App.Localization;
 using CrosshairPro.App.ViewModels;
 using CrosshairPro.App.Views;
@@ -65,6 +68,8 @@ public partial class App : System.Windows.Application
             // 配置依赖注入容器
             _services = new ServiceCollection()
                 .AddCrosshairProServices()
+                .AddSingleton<IApexSettingsCatalog>(_ => new ApexSettingsCatalogService(ReadEmbeddedCatalogJson()))
+                .AddSingleton<IApexOptionMappings>(_ => new ApexOptionMappingsService(ReadEmbeddedText("CrosshairPro.Catalog.ApexOptionMappings.json")))
                 .AddSingleton<CrosshairViewModel>()
                 .AddSingleton<GamesViewModel>()
                 .AddSingleton<ApexConfigViewModel>()
@@ -151,11 +156,37 @@ public partial class App : System.Windows.Application
     }
 
     /// <summary>
+    /// 读取嵌入的 Apex 设置目录 JSON（LogicalName 固定，见 csproj）。
+    /// 缺失/读取失败返回 "{}"，目录服务降级为空目录（页内预演区静默为空）
+    /// </summary>
+    private static string ReadEmbeddedCatalogJson()
+    {
+        return ReadEmbeddedText("CrosshairPro.Catalog.ApexSettingsCatalog.json");
+    }
+
+    /// <summary>
+    /// 读取嵌入文本资源（LogicalName 固定，见 csproj）。缺失/读取失败返回 "{}"（目录/映射服务降级为空）
+    /// </summary>
+    private static string ReadEmbeddedText(string logicalName)
+    {
+        try
+        {
+            using var stream = typeof(App).Assembly.GetManifestResourceStream(logicalName);
+            if (stream == null) return "{}";
+            using var reader = new StreamReader(stream);
+            return reader.ReadToEnd();
+        }
+        catch
+        {
+            return "{}";
+        }
+    }
+
+    /// <summary>
     /// 同步读取已保存的语言偏好（单实例提示发生在语言初始化之前；
     /// 不能走 LoadStateAsync 的 sync-over-async，存在 UI 线程死锁风险）
     /// </summary>
-    private static string? ReadSavedLanguage()
-    {
+    private static string? ReadSavedLanguage()    {
         try
         {
             // 路径来自 Core.CrosshairProPaths（与 JsonConfigRepository 同源，避免存储契约漂移）

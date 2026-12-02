@@ -1085,4 +1085,618 @@
   <data name="Filter.TextFiles" xml:space="preserve">
     <value>Text files (*.txt)|*.txt|All files (*.*)|*.*</value>
   </data>
+
+  <!-- ═══ Apex 设置目录（游戏内设置菜单 · 数据驱动） ═══ -->
+  <data name="Apex.Set.Subtitle" xml:space="preserve">
+    <value>Native in-game settings menu (Season 31 catalog, controls are demo-only)</value>
+  </data>
+  <data name="Apex.Set.CatalogHint" xml:space="preserve">
+    <value>Browse &amp; preview the full in-game menu structure below; changes are NOT written to settings.cfg. Cards above are the live-writable items</value>
+  </data>
+  <data name="Apex.Set.ConfigKeys" xml:space="preserve">
+    <value>Config keys</value>
+  </data>
+  <data name="Apex.Set.OptionsCount" xml:space="preserve">
+    <value>{0} options</value>
+  </data>
+  <data name="Apex.Set.SkipToast" xml:space="preserve">
+    <value>{0} demo-only in-game options were not written to config</value>
+  </data>
+  <data name="Apex.Set.Tab.Gameplay" xml:space="preserve">
+    <value>Gameplay</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.Combat" xml:space="preserve">
+    <value>Combat</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.damage_indicator_style_pilot.Name" xml:space="preserve">
+    <value>Incoming Damage Feedback</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.hud_setting_damageIndicatorStyle.Name" xml:space="preserve">
+    <value>Crosshair Damage Feedback</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.hud_setting_damageTextStyle.Name" xml:space="preserve">
+    <value>Damage Numbers</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.Reticle.Name" xml:space="preserve">
+    <value>Reticle</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.LaserSight.Name" xml:space="preserve">
+    <value>Laser Sight</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.EnemyHealthBars.Name" xml:space="preserve">
+    <value>Enemy Health Bars</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.EnemyHighlights.Name" xml:space="preserve">
+    <value>Enemy Highlights</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.weapon_setting_autocycle_on_empty.Name" xml:space="preserve">
+    <value>Weapon Auto-Cycle on Empty</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.player_setting_damage_closes_deathbox_menu.Name" xml:space="preserve">
+    <value>Taking Damage Closes Deathbox or Crafting Menu</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.ChainHealing.Name" xml:space="preserve">
+    <value>Chain Healing</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.Movement" xml:space="preserve">
+    <value>Movement</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.player_setting_autosprint.Name" xml:space="preserve">
+    <value>Auto-Sprint</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.DoubleTapSprint.Name" xml:space="preserve">
+    <value>Double-Tap Sprint</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.SprintControl.Name" xml:space="preserve">
+    <value>Sprint Control</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.AutoRun.Name" xml:space="preserve">
+    <value>Auto-Run</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.toggle_on_jump_to_deactivate.Name" xml:space="preserve">
+    <value>Jetpack / Glide Ability Control</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.MantleBoostInput.Name" xml:space="preserve">
+    <value>Mantle Boost Input</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.MantleBoostUI.Name" xml:space="preserve">
+    <value>Mantle Boost UI</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.HUDUI" xml:space="preserve">
+    <value>HUD &amp; UI</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showMedals.Name" xml:space="preserve">
+    <value>Interact Prompt Style</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showButtonHints.Name" xml:space="preserve">
+    <value>Button Hints</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.TutorialSystem.Name" xml:space="preserve">
+    <value>Tutorial System</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.HealthAmmoPopups.Name" xml:space="preserve">
+    <value>Health &amp; Ammo Popups</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showHopUpPopUp.Name" xml:space="preserve">
+    <value>Hop-Up Pop-Up</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showObituary.Name" xml:space="preserve">
+    <value>Obituaries (Kill Notifications)</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_minimapRotate.Name" xml:space="preserve">
+    <value>Minimap Rotation</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.ArsenalMapHUDIconSize.Name" xml:space="preserve">
+    <value>Arsenal Map + HUD Icon Size</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_pingAlpha.Name" xml:space="preserve">
+    <value>Ping Opacity</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.OffScreenTeammatePortraits.Name" xml:space="preserve">
+    <value>Off-Screen Teammate Portraits</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.EnergyHUD.Name" xml:space="preserve">
+    <value>Energy HUD</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.net_netGraph2.Name" xml:space="preserve">
+    <value>Performance Display</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.Accessibility" xml:space="preserve">
+    <value>Accessibility</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.colorblind_mode.Name" xml:space="preserve">
+    <value>Colorblind Mode</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.LowHealthAmmoVoiceLines.Name" xml:space="preserve">
+    <value>Low Health &amp; Ammo Voice Lines</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.closecaption.Name" xml:space="preserve">
+    <value>Subtitles</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.cc_text_size.Name" xml:space="preserve">
+    <value>Subtitle Size</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.DisableVoiceChat.Name" xml:space="preserve">
+    <value>Disable Voice Chat</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.hud_setting_accessibleChat.Name" xml:space="preserve">
+    <value>Enable Accessible Chat Features</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.speechtotext_enabled.Name" xml:space="preserve">
+    <value>Convert Incoming Voice to Text Chat</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.hudchat_play_text_to_speech.Name" xml:space="preserve">
+    <value>Play Incoming Text Chat as Speech</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.PrivacySocial" xml:space="preserve">
+    <value>Privacy &amp; Social</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.cl_comms_filter.Name" xml:space="preserve">
+    <value>Communication Filter</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.hud_setting_streamerMode.Name" xml:space="preserve">
+    <value>Streamer Mode</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.hud_setting_anonymousMode.Name" xml:space="preserve">
+    <value>Anonymous Mode</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.pin_opt_in.Name" xml:space="preserve">
+    <value>Usage Sharing</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.clubs_showInvites.Name" xml:space="preserve">
+    <value>Club Invites</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.CrossPlatformPlay.Name" xml:space="preserve">
+    <value>Cross Platform Play</value>
+  </data>
+  <data name="Apex.Set.Tab.MouseKeyboard" xml:space="preserve">
+    <value>Mouse/Keyboard</value>
+  </data>
+  <data name="Apex.Set.Group.MouseKeyboard.Mouse" xml:space="preserve">
+    <value>Mouse</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.mouse_sensitivity.Name" xml:space="preserve">
+    <value>Mouse Sensitivity</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.mouse_zoomed_sensitivity_scalar_0.Name" xml:space="preserve">
+    <value>ADS Mouse Sensitivity Multiplier</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.mouse_use_per_scope_sensitivity_scalars.Name" xml:space="preserve">
+    <value>Per Optic ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.PerOpticSensitivityScalars1x10x.Name" xml:space="preserve">
+    <value>Per-Optic Sensitivity Scalars (1x-10x)</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.m_acceleration.Name" xml:space="preserve">
+    <value>Mouse Acceleration</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.m_invert_pitch.Name" xml:space="preserve">
+    <value>Mouse Invert</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.m_clamp_to_window.Name" xml:space="preserve">
+    <value>Lock Mouse Cursor to Game Window</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.chroma_enable.Name" xml:space="preserve">
+    <value>Lighting Effects</value>
+  </data>
+  <data name="Apex.Set.Group.MouseKeyboard.KeyBindings" xml:space="preserve">
+    <value>Key Bindings</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsMovement.Name" xml:space="preserve">
+    <value>Keybinds - Movement</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsWeaponsAbilities.Name" xml:space="preserve">
+    <value>Keybinds - Weapons &amp; Abilities</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsCommunication.Name" xml:space="preserve">
+    <value>Keybinds - Communication</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsOther.Name" xml:space="preserve">
+    <value>Keybinds - Other</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsPrivateMatchObserver.Name" xml:space="preserve">
+    <value>Keybinds - Private Match &amp; Observer</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.Apply.Name" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Apex.Set.Tab.Controller" xml:space="preserve">
+    <value>Controller</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.ButtonsLayouts" xml:space="preserve">
+    <value>Buttons &amp; Layouts</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_button_layout.Name" xml:space="preserve">
+    <value>Button Layout</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_stick_layout.Name" xml:space="preserve">
+    <value>Stick Layout</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_use_type.Name" xml:space="preserve">
+    <value>Interact/Reload Button</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_togglecrouch_hold.Name" xml:space="preserve">
+    <value>Crouch Button</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_toggle_ads.Name" xml:space="preserve">
+    <value>Aim Button (ADS Hold/Toggle)</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_toggle_survivalSlot_to_weaponInspect.Name" xml:space="preserve">
+    <value>Survival Slot Button</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.AdaptiveTriggersPS5.Name" xml:space="preserve">
+    <value>Adaptive Triggers (PS5)</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_trigger_threshold.Name" xml:space="preserve">
+    <value>Trigger Deadzones</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gameCursor_Velocity.Name" xml:space="preserve">
+    <value>Menu Cursor Speed</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.RestoreDefaults.Name" xml:space="preserve">
+    <value>Restore Defaults</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.MovementAiming" xml:space="preserve">
+    <value>Movement &amp; Aiming</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_aim_speed.Name" xml:space="preserve">
+    <value>Look Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_aim_speed_ads_0.Name" xml:space="preserve">
+    <value>Look Sensitivity (ADS)</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.PerOpticADSSensitivitySubmenuEntry.Name" xml:space="preserve">
+    <value>Per Optic ADS Sensitivity (Submenu Entry)</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.joy_inverty.Name" xml:space="preserve">
+    <value>Inverted Look</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_look_curve.Name" xml:space="preserve">
+    <value>Response Curve</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_deadzone_index_look.Name" xml:space="preserve">
+    <value>Look Deadzone</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_deadzone_index_move.Name" xml:space="preserve">
+    <value>Movement Deadzone</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.joy_rumble.Name" xml:space="preserve">
+    <value>Vibration</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.PerOpticADSSensitivity" xml:space="preserve">
+    <value>Per-Optic ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_use_per_scope_ads_settings.Name" xml:space="preserve">
+    <value>Per Optic ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_1.Name" xml:space="preserve">
+    <value>1x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_2.Name" xml:space="preserve">
+    <value>2x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_3.Name" xml:space="preserve">
+    <value>3x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_4.Name" xml:space="preserve">
+    <value>4x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_5.Name" xml:space="preserve">
+    <value>6x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_6.Name" xml:space="preserve">
+    <value>8x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_7.Name" xml:space="preserve">
+    <value>10x ADS Sensitivity</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcGeneral" xml:space="preserve">
+    <value>Advanced Look Controls - General</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.OpenAlc.Name" xml:space="preserve">
+    <value>Open Advanced Look Controls</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_enabled.Name" xml:space="preserve">
+    <value>Custom Look Controls Enabled</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_deadzone_in.Name" xml:space="preserve">
+    <value>Deadzone (Inner Deadzone)</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_deadzone_out.Name" xml:space="preserve">
+    <value>Outer Threshold</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_curve.Name" xml:space="preserve">
+    <value>Response Curve (ALC)</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcHipLook" xml:space="preserve">
+    <value>Advanced Look Controls - Hip (Look)</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_yaw.Name" xml:space="preserve">
+    <value>Yaw Speed</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_pitch.Name" xml:space="preserve">
+    <value>Pitch Speed</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_yaw.Name" xml:space="preserve">
+    <value>Turning Extra Yaw</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_pitch.Name" xml:space="preserve">
+    <value>Turning Extra Pitch</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_time.Name" xml:space="preserve">
+    <value>Turning Ramp-up Time</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_delay.Name" xml:space="preserve">
+    <value>Turning Ramp-up Delay</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcADS" xml:space="preserve">
+    <value>Advanced Look Controls - ADS</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_yaw.Name" xml:space="preserve">
+    <value>ADS Yaw Speed</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_pitch.Name" xml:space="preserve">
+    <value>ADS Pitch Speed</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_yaw.Name" xml:space="preserve">
+    <value>ADS Turning Extra Yaw</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_pitch.Name" xml:space="preserve">
+    <value>ADS Turning Extra Pitch</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_time.Name" xml:space="preserve">
+    <value>ADS Turning Ramp-up Time</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_delay.Name" xml:space="preserve">
+    <value>ADS Turning Ramp-up Delay</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcPerOptic" xml:space="preserve">
+    <value>Advanced Look Controls - Per Optic</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_0.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 1x / Iron Sights</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_1.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 2x</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_2.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 3x</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_3.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 4x</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_4.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 6x</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_5.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 8x</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_6.Name" xml:space="preserve">
+    <value>Custom Look Sensitivity ADS 10x</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcTargetCompensation" xml:space="preserve">
+    <value>Advanced Look Controls - Target Compensation</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcTargetCompensation.gamepad_custom_assist_on.Name" xml:space="preserve">
+    <value>Target Compensation</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcTargetCompensation.gamepad_aim_assist_melee.Name" xml:space="preserve">
+    <value>Melee Target Compensation</value>
+  </data>
+  <data name="Apex.Set.Tab.Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="Apex.Set.Group.Video.Display" xml:space="preserve">
+    <value>Display</value>
+  </data>
+  <data name="Apex.Set.Video.Display.fullscreen.Name" xml:space="preserve">
+    <value>Display Mode</value>
+  </data>
+  <data name="Apex.Set.Video.Display.AspectRatio.Name" xml:space="preserve">
+    <value>Aspect Ratio</value>
+  </data>
+  <data name="Apex.Set.Video.Display.defaultres.Name" xml:space="preserve">
+    <value>Resolution</value>
+  </data>
+  <data name="Apex.Set.Video.Display.gamma.Name" xml:space="preserve">
+    <value>Brightness</value>
+  </data>
+  <data name="Apex.Set.Video.Display.cl_fovScale.Name" xml:space="preserve">
+    <value>Field of View</value>
+  </data>
+  <data name="Apex.Set.Video.Display.fov_disableAbilityScaling.Name" xml:space="preserve">
+    <value>FOV Ability Scaling</value>
+  </data>
+  <data name="Apex.Set.Video.Display.sprint_view_shake_style.Name" xml:space="preserve">
+    <value>Sprint View Shake</value>
+  </data>
+  <data name="Apex.Set.Video.Display.ui_layout_mode.Name" xml:space="preserve">
+    <value>UI Layout Mode</value>
+  </data>
+  <data name="Apex.Set.Group.Video.AdvancedGraphics" xml:space="preserve">
+    <value>Advanced (Graphics)</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.mat_vsync_mode.Name" xml:space="preserve">
+    <value>V-Sync</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.gfx_nvnUseLowLatency.Name" xml:space="preserve">
+    <value>NVIDIA Reflex Low Latency</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.dvs_enable.Name" xml:space="preserve">
+    <value>Adaptive Resolution FPS Target</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.AdaptiveSupersampling.Name" xml:space="preserve">
+    <value>Adaptive Supersampling</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.mat_antialias_mode.Name" xml:space="preserve">
+    <value>Anti-aliasing</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.stream_memory.Name" xml:space="preserve">
+    <value>Texture Streaming Budget</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.mat_forceaniso.Name" xml:space="preserve">
+    <value>Texture Filtering</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.ssao_quality.Name" xml:space="preserve">
+    <value>Ambient Occlusion Quality</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.csm_coverage.Name" xml:space="preserve">
+    <value>Sun Shadow Coverage</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.csm_cascade_res.Name" xml:space="preserve">
+    <value>Sun Shadow Detail</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.shadow_depth_dimen_min.Name" xml:space="preserve">
+    <value>Spot Shadow Detail</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.volumetric_lighting.Name" xml:space="preserve">
+    <value>Volumetric Lighting</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.shadow_enable.Name" xml:space="preserve">
+    <value>Dynamic Spot Shadows</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.r_lod_switch_scale.Name" xml:space="preserve">
+    <value>Model Detail</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.map_detail_level.Name" xml:space="preserve">
+    <value>Map Detail</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.particle_cpu_level.Name" xml:space="preserve">
+    <value>Effects Detail</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.r_decals.Name" xml:space="preserve">
+    <value>Impact Marks</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.cl_ragdoll_maxcount.Name" xml:space="preserve">
+    <value>Ragdolls</value>
+  </data>
+  <data name="Apex.Set.Tab.Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="Apex.Set.Group.Audio.General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Apex.Set.Audio.General.sound_volume.Name" xml:space="preserve">
+    <value>Master Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.General.miles_output_device.Name" xml:space="preserve">
+    <value>Output Device</value>
+  </data>
+  <data name="Apex.Set.Audio.General.AudioMix.Name" xml:space="preserve">
+    <value>Audio Mix</value>
+  </data>
+  <data name="Apex.Set.Audio.General.sound_num_speakers.Name" xml:space="preserve">
+    <value>Output Configuration (Speaker Setup)</value>
+  </data>
+  <data name="Apex.Set.Group.Audio.AdvancedAudio" xml:space="preserve">
+    <value>Advanced Audio</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_sfx.Name" xml:space="preserve">
+    <value>Sound Effects Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_dialogue.Name" xml:space="preserve">
+    <value>Dialogue Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_music_game.Name" xml:space="preserve">
+    <value>Music Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_music_lobby.Name" xml:space="preserve">
+    <value>Lobby Music Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.SpectatorGameVolume.Name" xml:space="preserve">
+    <value>Spectator Game Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.LegendDialogue.Name" xml:space="preserve">
+    <value>Legend Dialogue</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.PingDialogue.Name" xml:space="preserve">
+    <value>Ping Dialogue</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.AnnouncerDialogue.Name" xml:space="preserve">
+    <value>Announcer Dialogue</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.EmotePreviewSound.Name" xml:space="preserve">
+    <value>Emote Preview Sound</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_without_focus.Name" xml:space="preserve">
+    <value>Sound in Background</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.WeaponDialogue.Name" xml:space="preserve">
+    <value>Weapon Dialogue</value>
+  </data>
+  <data name="Apex.Set.Group.Audio.VoiceChat" xml:space="preserve">
+    <value>Voice Chat</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.voice_input_device.Name" xml:space="preserve">
+    <value>Voice Chat Input Device</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.TalkIsStream.Name" xml:space="preserve">
+    <value>Voice Chat Record Mode</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.speex_quiet_threshold.Name" xml:space="preserve">
+    <value>Open Mic Record Threshold</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.sound_volume_voice.Name" xml:space="preserve">
+    <value>Incoming Voice Chat Volume</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.MicrophoneToggle.Name" xml:space="preserve">
+    <value>Microphone Toggle</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.IndividualSquadVoiceVolume.Name" xml:space="preserve">
+    <value>Individual Squad Voice Volume</value>
+  </data>
+
+  <data name="Apex.GenerateQualityFile" xml:space="preserve">
+    <value>Generate Quality Config</value>
+  </data>
+  <data name="Apex.GenerateQualityFileDesc" xml:space="preserve">
+    <value>Export current config as an annotated quality file: upper videoconfig.txt section / lower settings.cfg section, with group banners and per-option comments</value>
+  </data>
+  <data name="Apex.GenerateQualityFileTitle" xml:space="preserve">
+    <value>Export Quality Config File</value>
+  </data>
+  <data name="Toast.QualityConfigGenerated" xml:space="preserve">
+    <value>Generated {0}; write each banner section to the file it names</value>
+  </data>
+
+  <!-- Apex 目录外部选项组与载入按钮 -->
+  <data name="Apex.Set.Group.Video.ExternalConvars" xml:space="preserve">
+    <value>External (menu-hidden convars)</value>
+  </data>
+  <data name="Apex.LoadCurrentConfig" xml:space="preserve">
+    <value>Load Current Config</value>
+  </data>
+  <data name="Toast.LiveValuesLoaded" xml:space="preserve">
+    <value>Current game configuration loaded into preview</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.shadow_maxdynamic.Name" xml:space="preserve">
+    <value>Max Dynamic Shadows</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.mat_backbuffer_count.Name" xml:space="preserve">
+    <value>Backbuffer Count</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.dynamic_streaming_budget.Name" xml:space="preserve">
+    <value>Dynamic Streaming Budget</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.cl_particle_fallback_base.Name" xml:space="preserve">
+    <value>Particle Fallback Base</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.cl_particle_fallback_multiplier.Name" xml:space="preserve">
+    <value>Particle Fallback Multiplier</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.fadeDistScale.Name" xml:space="preserve">
+    <value>Fade Distance Scale</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.r_createmodeldecals.Name" xml:space="preserve">
+    <value>Model Decals</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.cl_ragdoll_self_collision.Name" xml:space="preserve">
+    <value>Ragdoll Self Collision</value>
+  </data>
+  <data name="Apex.Set.Tab.VideoExternal" xml:space="preserve">
+    <value>EXTERNAL</value>
+  </data>
+  <data name="Apex.Set.GameCatalog" xml:space="preserve">
+    <value>In-game menu catalog (preview)</value>
+  </data>
 </root>

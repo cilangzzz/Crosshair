@@ -37,4 +37,10 @@
     <Resource Include="Assets\**\*.*" />
   </ItemGroup>
 
+  <!-- Apex 设置目录（爬取数据）：EmbeddedResource + 固定 LogicalName，供 Application 层无 WPF 依赖读取 -->
+  <ItemGroup>
+    <EmbeddedResource Include="Catalog\ApexSettingsCatalog.json" LogicalName="CrosshairPro.Catalog.ApexSettingsCatalog.json" />
+    <EmbeddedResource Include="Catalog\ApexOptionMappings.json" LogicalName="CrosshairPro.Catalog.ApexOptionMappings.json" />
+  </ItemGroup>
+
 </Project>

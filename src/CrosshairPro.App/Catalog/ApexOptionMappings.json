@@ -1,0 +1,2651 @@
+{
+ "meta": {
+  "generatedAt": "2026-12-02",
+  "gameBuild": "Apex Legends PC (EA App/Steam) Season 31, 2026-12-02",
+  "scope": "156 项目录选项 ↔ 配置文件 convar 映射（videoconfig.txt 的 setting.* / settings.cfg 的普通 convar / 两处并存 / 无 convar）",
+  "valueEncodingNote": "values.menu 逐字取自 ApexSettingsCatalog.json 同 id 的 values 字符串；value 为落盘值，双键组合以 '键A值 + 键B值' 表示（对应 convar 字段的键序）；『未证实』=无公开实值，写入前需真机 dump 验证；slider 类目录 values=null，故 values=null，范围与默认见 note",
+  "sources": [
+   "mapping-raw/videoconfig.json — 4 份真实 videoconfig.txt 全量转储交叉（B站 cv34485501 cv10 / cv15079264 cv7 / VKG-QQ opus cv9 / Pastebin XkmqCtCv+TakbtPv8）",
+   "mapping-raw/settingscfg.json — PB R0CH1TV autoexec 菜单路径注释转储 + profile.cfg/ccnemo/Blue Apex 实机 settings.cfg 转储",
+   "mapping-raw/menu-map.json — S31 菜单枚举 ↔ convar 编码交叉验证（含 S3 泄漏 UI 脚本 Mauler125/scripts_r5）",
+   "mapping-raw/file-split.json — 文件归属规则（videoconfig 仅视频渲染键，其余归 settings.cfg）与两文件格式",
+   "项目文档 .claude/docs/GameConfig/Apex/settings.md、videoconfig.md（仅作线索，部分口径已被转储证伪）",
+   "EA 官方帮助页 / GameSetHub 2026 / swiki / NGA / UNC convar_list 等网页转录"
+  ],
+  "fileSplitRule": "Video 页渲染键存 videoconfig.txt（setting. 前缀 KeyValues）；键鼠/手柄/游戏性/HUD/音频/隐私 convar 与 bind 行存 settings.cfg。例外（视频菜单项但存 settings.cfg）：cl_fovScale、fov_disableAbilityScaling、sprint_view_shake_style、ui_layout_mode、gfx_nvnUseLowLatency(Boost)。sound_volume 两文件并存。"
+ },
+ "mappings": [
+  {
+   "id": "Gameplay.Combat.damage_indicator_style_pilot",
+   "file": "settings",
+   "convar": "damage_indicator_style_pilot",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "2D (2D)",
+     "value": "0"
+    },
+    {
+     "menu": "3D (3D)",
+     "value": "2"
+    },
+    {
+     "menu": "2D和3D (Both)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB-R0CH1TV 转储注释 [0=2D|1=2D/3D|2=3D]，profile.cfg 实测 1；菜单序 2D/3D/Both 与值序非线性（3D=2、Both=1），写入须按值映射不可按枚举序。"
+  },
+  {
+   "id": "Gameplay.Combat.hud_setting_damageIndicatorStyle",
+   "file": "settings",
+   "convar": "hud_setting_damageIndicatorStyle",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "X标记 (X Mark)",
+     "value": "1"
+    },
+    {
+     "menu": "X标记+护盾图标 (X Mark + Shield Icon)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 转储注释 [0=Off|1=Crosshair x|2=X W/ Shield Icon]，三源一致，与菜单序相同。"
+  },
+  {
+   "id": "Gameplay.Combat.hud_setting_damageTextStyle",
+   "file": "settings",
+   "convar": "hud_setting_damageTextStyle",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "堆叠 (Stacking)",
+     "value": "1"
+    },
+    {
+     "menu": "浮动 (Floating)",
+     "value": "2"
+    },
+    {
+     "menu": "全部 (Both)",
+     "value": "3"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=Stacking|2=Floating|3=Both]，profile.cfg 实测 3 证明第 4 档存在；dotesports 只列三值系转录不全（冲突已记录）。"
+  },
+  {
+   "id": "Gameplay.Combat.Reticle",
+   "file": "settings",
+   "convar": "reticle_color",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "默认 (Default)",
+     "value": "\"\"（空串=默认色）"
+    },
+    {
+     "menu": "自定义 (Customize)",
+     "value": "RGBA 十六进制串（调色器写入）"
+    }
+   ],
+   "confidence": "medium",
+   "note": "profile.cfg 实测 reticle_color \"\"；菜单行本身是调色器入口，颜色落盘于该 convar；色盲变体键 reticle_color_blind_* 未证实。"
+  },
+  {
+   "id": "Gameplay.Combat.LaserSight",
+   "file": "settings",
+   "convar": "laserSightColor（伴生 laserSightColorCustomized）",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "默认 (Default)",
+     "value": "\"0000\"（dump 默认态）"
+    },
+    {
+     "menu": "自定义 (Customize)",
+     "value": "十六进制串（调色器写入）"
+    }
+   ],
+   "confidence": "medium",
+   "note": "profile.cfg 实测 laserSightColor \"0000\" + laserSightColorCustomized 0；自定义后颜色写入 laserSightColor 并置 customized 标记。"
+  },
+  {
+   "id": "Gameplay.Combat.EnemyHealthBars",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S22 Shockwave 新增开关；S3 泄漏脚本与全部 convar 转储均无对应键（晚于泄漏版本），候选 hud_setting_showEnemyHealthBars 类键名未证实，需运行期 dump profile.cfg 验证。"
+  },
+  {
+   "id": "Gameplay.Combat.EnemyHighlights",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S22 新增开关（30 米内最多 5 名敌人高亮）；泄漏资料与转储无 convar，候选 hud_setting_enemyHighlights 类键名未证实。"
+  },
+  {
+   "id": "Gameplay.Combat.weapon_setting_autocycle_on_empty",
+   "file": "settings",
+   "convar": "weapon_setting_autocycle_on_empty",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 + profile.cfg 实测（unknowncheats 见其 flags 含 playerprofile 归档标志）。"
+  },
+  {
+   "id": "Gameplay.Combat.player_setting_damage_closes_deathbox_menu",
+   "file": "settings",
+   "convar": "player_setting_damage_closes_deathbox_menu",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 + profile.cfg 实测。"
+  },
+  {
+   "id": "Gameplay.Combat.ChainHealing",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S29 Overclocked（2026-05）新增；无 convar 线索。三档若后续 dump 出现可按 0/1/2 试读；Single 为新出厂默认（EA 补丁说明）。"
+  },
+  {
+   "id": "Gameplay.Movement.player_setting_autosprint",
+   "file": "settings",
+   "convar": "player_setting_autosprint",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]；目录记出厂默认 Off（GSH/fandom 推断），dump 常见值 1（R0CH1TV 开启）。"
+  },
+  {
+   "id": "Gameplay.Movement.DoubleTapSprint",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "Overgear/电玩狂人双源菜单转录，但三份 settings.cfg 转储与泄漏脚本均无对应 convar；疑为近年赛季新增项，存于游戏内部状态。"
+  },
+  {
+   "id": "Gameplay.Movement.SprintControl",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "仅 GSH 单源（PC 端存在性亦存疑）；无 convar 线索。"
+  },
+  {
+   "id": "Gameplay.Movement.AutoRun",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "无已证实 convar；候选 player_setting_stickysprintforward（粘滞前冲，profile dump 实测 0）疑似对应但未确认，勿直接写入。"
+  },
+  {
+   "id": "Gameplay.Movement.toggle_on_jump_to_deactivate",
+   "file": "settings",
+   "convar": "toggle_on_jump_to_deactivate",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "按住 (Hold)",
+     "value": "0"
+    },
+    {
+     "menu": "切换 (Toggle)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Hold|1=Toggle]，profile dump 1 + 伴生状态键 toggle_on_jump_to_deactivate_changed（写文件时建议一并保留）。"
+  },
+  {
+   "id": "Gameplay.Movement.MantleBoostInput",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S27 Amped（2025-11）新增；触发键疑走 bind 类存储，无 convar 线索；双源（日文）转录。"
+  },
+  {
+   "id": "Gameplay.Movement.MantleBoostUI",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S27 新增 UI 显示量选项；无 convar 线索；GSH 第二档原文含糊需游戏内复核。"
+  },
+  {
+   "id": "Gameplay.HUDUI.hud_setting_showMedals",
+   "file": "settings",
+   "convar": "hud_setting_showMedals",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "默认 (Default)",
+     "value": "1"
+    },
+    {
+     "menu": "紧凑 (Compact)",
+     "value": "0"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Compact|1=Default]；菜单序 Default/Compact 与 convar 倒序（默认=1 非 0，易错）；convar 名为 showMedals 但现行菜单绑定交互提示样式（目录已采信，Blue Apex dump 实测 0=紧凑）。"
+  },
+  {
+   "id": "Gameplay.HUDUI.hud_setting_showButtonHints",
+   "file": "settings",
+   "convar": "hud_setting_showButtonHints",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.HUDUI.TutorialSystem",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "无已证实 convar；候选 hud_setting_showTips（PB/profile dump 实测 1）疑似对应但未经菜单路径注释证实，勿直接写入。"
+  },
+  {
+   "id": "Gameplay.HUDUI.HealthAmmoPopups",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "无 convar 线索；候选 hud_setting_showWeaponFlyouts（dump 实测 1）存疑且语义为武器信息浮层，不采信。"
+  },
+  {
+   "id": "Gameplay.HUDUI.hud_setting_showHopUpPopUp",
+   "file": "settings",
+   "convar": "hud_setting_showHopUpPopUp",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.HUDUI.hud_setting_showObituary",
+   "file": "settings",
+   "convar": "hud_setting_showObituary",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 1；击杀通知/讣告为同一选项（目录已合并收录）。"
+  },
+  {
+   "id": "Gameplay.HUDUI.hud_setting_minimapRotate",
+   "file": "settings",
+   "convar": "hud_setting_minimapRotate",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 1；关=北固定朝上。"
+  },
+  {
+   "id": "Gameplay.HUDUI.ArsenalMapHUDIconSize",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "GSH 单源菜单转录（S30 Marked 语境）；无 convar 线索。"
+  },
+  {
+   "id": "Gameplay.HUDUI.hud_setting_pingAlpha",
+   "file": "settings",
+   "convar": "hud_setting_pingAlpha",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "默认 (Default)",
+     "value": "1.0"
+    },
+    {
+     "menu": "淡化 (Faded)",
+     "value": "0.5"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [1.0=Default|0.500000=Faded]，两份 dump 实测 0.5；写入需保留浮点小数位。早期 Gamepur 三档口径已弃用。"
+  },
+  {
+   "id": "Gameplay.HUDUI.OffScreenTeammatePortraits",
+   "file": "settings",
+   "convar": "hud_setting_showOffscreenPortrait",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "PB/profile dump 列出该 convar（实测 1）且语义与菜单项高度吻合；转储无菜单路径注释，映射为推断（menu-map 判 medium）。"
+  },
+  {
+   "id": "Gameplay.HUDUI.EnergyHUD",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S30 Marked（2026-08-03 补丁）新增；无 convar 线索。"
+  },
+  {
+   "id": "Gameplay.HUDUI.net_netGraph2",
+   "file": "settings",
+   "convar": "net_netGraph2",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 Gameplay -> Performance display [0=Off|1=On]，profile dump 实测 1；EA 帮助/项目文档记 cl_showfps（0/1/2）为近似对应，冲突已记录采信转储。"
+  },
+  {
+   "id": "Gameplay.Accessibility.colorblind_mode",
+   "file": "settings",
+   "convar": "colorblind_mode",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "红色盲·1型 (Protanopia)",
+     "value": "1"
+    },
+    {
+     "menu": "绿色盲·2型 (Deuteranopia)",
+     "value": "2"
+    },
+    {
+     "menu": "蓝色盲·3型 (Tritanopia)",
+     "value": "3"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=Protanopia|2=Deuteranopia|3=Tritanopia]；S3 泄漏 panel_video.nut 以 CreateSettingsConVarData 显式注册（与 Gameplay 辅助页共享，视频面板同键），双证。"
+  },
+  {
+   "id": "Gameplay.Accessibility.LowHealthAmmoVoiceLines",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "GSH 单源；无 convar 线索（勿与 player_setting_enable_heartbeat_sounds 混淆，后者为心跳音效键）。"
+  },
+  {
+   "id": "Gameplay.Accessibility.closecaption",
+   "file": "settings",
+   "convar": "closecaption",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.Accessibility.cc_text_size",
+   "file": "settings",
+   "convar": "cc_text_size",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "普通 (Normal)",
+     "value": "0"
+    },
+    {
+     "menu": "大 (Large)",
+     "value": "1"
+    },
+    {
+     "menu": "特大 (Huge)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Normal|1=Large|2=Huge]，UNC convar_list 转录同口径，profile dump 实测 0；第 4 档（小）未证实。"
+  },
+  {
+   "id": "Gameplay.Accessibility.DisableVoiceChat",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "无已证实落盘键；候选 voice_enabled（PB/profile dump 实测 1，语音总开关）疑似对应但语义（禁用=0 反向）与对应关系均未证实；PC 端亦受 EA App 隐私侧管理。"
+  },
+  {
+   "id": "Gameplay.Accessibility.hud_setting_accessibleChat",
+   "file": "settings",
+   "convar": "hud_setting_accessibleChat",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "现行菜单为主开关 0/1（开启后显示两个子项 speechtotext_enabled/hudchat_play_text_to_speech）；内部合并枚举 [0=Off|1=Hint text|2=Voice Narration|3=Both]（PB 注释）仅作兼容读取；profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.Accessibility.speechtotext_enabled",
+   "file": "settings",
+   "convar": "speechtotext_enabled",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "激活 (Active)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]（EA 官方中文帮助取值『激活 Active』），profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.Accessibility.hudchat_play_text_to_speech",
+   "file": "settings",
+   "convar": "hudchat_play_text_to_speech",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]（TTS 朗读），profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.PrivacySocial.cl_comms_filter",
+   "file": "settings",
+   "convar": "cl_comms_filter",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "所有人 (Everyone)",
+     "value": "-1"
+    },
+    {
+     "menu": "仅好友 (Friends Only)",
+     "value": "1"
+    },
+    {
+     "menu": "全部屏蔽 (Block Everyone)",
+     "value": "0"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [-1=Everybody|1=Friends Only|0=Nobody]，dump 实测 -1；值序与菜单序非线性（Everyone=-1、Block=0、Friends=1），写入必须按映射；EA 论坛记第三档 EN 标签为 No One。"
+  },
+  {
+   "id": "Gameplay.PrivacySocial.hud_setting_streamerMode",
+   "file": "settings",
+   "convar": "hud_setting_streamerMode",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "仅击杀者 (Killers Only)",
+     "value": "1"
+    },
+    {
+     "menu": "全部 (Everyone)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Disable|1=Killer Only|2=All]，GSH 三档同序，profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.PrivacySocial.hud_setting_anonymousMode",
+   "file": "settings",
+   "convar": "hud_setting_anonymousMode",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0"
+    },
+    {
+     "menu": "启用 (Enabled)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Disable|1=Enable]，profile dump 实测 1；GSH 记默认无效未采信。"
+  },
+  {
+   "id": "Gameplay.PrivacySocial.pin_opt_in",
+   "file": "settings",
+   "convar": "pin_opt_in",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]（EA 遥测共享），profile dump 实测 0。"
+  },
+  {
+   "id": "Gameplay.PrivacySocial.clubs_showInvites",
+   "file": "settings",
+   "convar": "clubs_showInvites",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Disabled|1=Enabled]，profile dump 实测 1。"
+  },
+  {
+   "id": "Gameplay.PrivacySocial.CrossPlatformPlay",
+   "file": "settings",
+   "convar": "CrossPlay_user_optin",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "启用 (Enabled)",
+     "value": "1"
+    },
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0"
+    }
+   ],
+   "confidence": "low",
+   "note": "profile dump 实证 CrossPlay_user_optin \"1\"、PB 注释 [0]=Disables crossplay；但 PC 菜单无此开关（PC 无法关闭，EA 官方口径），本项为主机/对照项——convar 真实存在，菜单绑定未证实。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.mouse_sensitivity",
+   "file": "settings",
+   "convar": "mouse_sensitivity",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "滑条 0.2-20（swiki 明记 + AFRAS 佐证；settings.md 旧口径 0.1-10.0 废弃）；出厂默认 5.0（swiki + EA 论坛全新安装双源，dump 实测 5.0）；settings.cfg 直存浮点原值，无 setting. 前缀。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.mouse_zoomed_sensitivity_scalar_0",
+   "file": "settings",
+   "convar": "mouse_zoomed_sensitivity_scalar_0",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "每倍镜族 _0.._7 依次 = 1x红点/全息、2x、3x、4x、6x、8x、10x、变焦镜（PB 注释与项目文档一致）；关闭 per-scope 开关时 _0 即全局 ADS 倍率；默认 1.0，ccnemo dump 实例 1.2。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.mouse_use_per_scope_sensitivity_scalars",
+   "file": "settings",
+   "convar": "mouse_use_per_scope_sensitivity_scalars",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 MnK -> ADS Mouse Sensitivity -> Per Optic ADS Sensitivity；开启后启用 mouse_zoomed_sensitivity_scalar_0..7；项目文档记默认 0。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.PerOpticSensitivityScalars1x10x",
+   "file": "settings",
+   "convar": "mouse_zoomed_sensitivity_scalar_0, mouse_zoomed_sensitivity_scalar_1, mouse_zoomed_sensitivity_scalar_2, mouse_zoomed_sensitivity_scalar_3, mouse_zoomed_sensitivity_scalar_4, mouse_zoomed_sensitivity_scalar_5, mouse_zoomed_sensitivity_scalar_6, mouse_zoomed_sensitivity_scalar_7",
+   "kind": "composite",
+   "values": null,
+   "confidence": "high",
+   "note": "8 个独立滑条合并为一行（目录口径）；每键 float 默认 1.0，settings.cfg 实证 _0.._7 全列（ccnemo dump 1.2）；_7 为变焦镜/其他瞄具档。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.m_acceleration",
+   "file": "settings",
+   "convar": "m_acceleration",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，EA 建议关闭，settings.cfg 实证。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.m_invert_pitch",
+   "file": "settings",
+   "convar": "m_invert_pitch",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 MnK -> Mouse Invert [0=Off|1=On]，profile dump 实测 0。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.m_clamp_to_window",
+   "file": "settings",
+   "convar": "m_clamp_to_window",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "项目文档默认 0；PB-R0CH1TV 转储未列此键（该玩家未改动），0/1 开关为推断（menu-map 判 medium）。"
+  },
+  {
+   "id": "MouseKeyboard.Mouse.chroma_enable",
+   "file": "settings",
+   "convar": "chroma_enable",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 MnK -> Lighting Effects [0=Off|1=On]（Razer Chroma 联动），ccnemo dump 实测 0；鼠标页图形外设键但归 settings.cfg。"
+  },
+  {
+   "id": "MouseKeyboard.KeyBindings.KeybindsMovement",
+   "file": "settings",
+   "convar": "bind_US_standard / bind_held_US_standard",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "前进 W",
+     "value": "+forward"
+    },
+    {
+     "menu": "后退 S",
+     "value": "+backward"
+    },
+    {
+     "menu": "左移 A",
+     "value": "+moveleft"
+    },
+    {
+     "menu": "右移 D",
+     "value": "+moveright"
+    },
+    {
+     "menu": "疾跑 左Shift",
+     "value": "+speed"
+    },
+    {
+     "menu": "跳跃 空格",
+     "value": "+jump"
+    },
+    {
+     "menu": "下蹲（切换）C",
+     "value": "+duck"
+    },
+    {
+     "menu": "下蹲（按住）左Ctrl",
+     "value": "+duck（bind_held_US_standard 按住触发）"
+    },
+    {
+     "menu": "移动技能（无默认）",
+     "value": "未证实（bind 行）"
+    }
+   ],
+   "confidence": "high",
+   "note": "settings.cfg 实证：bind_US_standard \"键\" \"+命令\" 0（flag 0 常规/1 覆盖），按住类用 bind_held_US_standard；默认键出自 EA 官方 PC 控制表 + GSH；命令名经 PB/ccnemo 转储验证。"
+  },
+  {
+   "id": "MouseKeyboard.KeyBindings.KeybindsWeaponsAbilities",
+   "file": "settings",
+   "convar": "bind_US_standard / bind_held_US_standard",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "战术技能 Q/鼠标侧键4",
+     "value": "+offhand1"
+    },
+    {
+     "menu": "终极技能 Z/鼠标侧键5",
+     "value": "+offhand4"
+    },
+    {
+     "menu": "互动/拾取 E",
+     "value": "+use"
+    },
+    {
+     "menu": "备用互动 X",
+     "value": "+use_alt（候选；+use_long 为长按互动）"
+    },
+    {
+     "menu": "物品栏 TAB/I",
+     "value": "toggle_inventory"
+    },
+    {
+     "menu": "地图 M",
+     "value": "toggle_map"
+    },
+    {
+     "menu": "攻击 鼠标左键",
+     "value": "+attack"
+    },
+    {
+     "menu": "瞄准（按住）鼠标右键",
+     "value": "+toggle_zoom"
+    },
+    {
+     "menu": "瞄准（切换）（无默认）",
+     "value": "+toggle_zoom（切换变体行，未证实）"
+    },
+    {
+     "menu": "近战 V",
+     "value": "+melee"
+    },
+    {
+     "menu": "再装填 R",
+     "value": "+reload"
+    },
+    {
+     "menu": "切换武器 滚轮（下滚）",
+     "value": "weaponSelectPrimary0/1（滚轮循环行，未逐行证实）"
+    },
+    {
+     "menu": "武器1 1",
+     "value": "weaponSelectPrimary0"
+    },
+    {
+     "menu": "武器2 2",
+     "value": "weaponSelectPrimary1"
+    },
+    {
+     "menu": "收枪 3",
+     "value": "未证实"
+    },
+    {
+     "menu": "装备手雷 G",
+     "value": "weaponSelectOrdnance"
+    },
+    {
+     "menu": "生存物品 左Alt",
+     "value": "未证实"
+    },
+    {
+     "menu": "使用医疗物品 4",
+     "value": "use_consumable（通用）"
+    },
+    {
+     "menu": "注射器 5",
+     "value": "use_consumable HEALTH_SMALL"
+    },
+    {
+     "menu": "医疗包 6",
+     "value": "use_consumable HEALTH_LARGE"
+    },
+    {
+     "menu": "小型护盾电池 7",
+     "value": "use_consumable SHIELD_SMALL"
+    },
+    {
+     "menu": "护盾电池 8",
+     "value": "use_consumable SHIELD_LARGE"
+    },
+    {
+     "menu": "凤凰治疗包 9",
+     "value": "use_consumable PHOENIX_KIT"
+    },
+    {
+     "menu": "角色额外动作 H",
+     "value": "未证实"
+    },
+    {
+     "menu": "检视武器 N",
+     "value": "weapon_inspect"
+    },
+    {
+     "menu": "射击模式切换 B",
+     "value": "未证实"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 转储命令验证 + ccnemo dump 完整 bind 段（含 bind_held \"4\" \"use_consumable SHIELD_LARGE\" 形态）；未证实行=转储未见命令，写入前需实测。"
+  },
+  {
+   "id": "MouseKeyboard.KeyBindings.KeybindsCommunication",
+   "file": "settings",
+   "convar": "bind_US_standard / bind_held_US_standard",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "标记 鼠标中键",
+     "value": "+ping"
+    },
+    {
+     "menu": "标记（这里有敌人）连按标记键",
+     "value": "+ping（连按由游戏识别，非独立命令）"
+    },
+    {
+     "menu": "标记敌人 F",
+     "value": "ping_specific_type ENEMY"
+    },
+    {
+     "menu": "细分标记（移动/探索/防御/监视/痕迹/合流/区域回避/攻击/敌人声音）（均无默认）",
+     "value": "chat_wheel"
+    },
+    {
+     "menu": "按键说话 T",
+     "value": "+pushtotalk"
+    },
+    {
+     "menu": "队伍消息 Enter",
+     "value": "say_team"
+    },
+    {
+     "menu": "传奇升级/表情轮盘/感谢 F1",
+     "value": "未证实（轮盘类 bind 行）"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 命令验证（+ping/ping_specific_type ENEMY/chat_wheel/+pushtotalk/say_team）；快捷轮盘内容不可自定义。"
+  },
+  {
+   "id": "MouseKeyboard.KeyBindings.KeybindsOther",
+   "file": "settings",
+   "convar": "bind_US_standard（候选命令 screenshotDevNet）",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "截图（默认未绑定）",
+     "value": "未绑定（候选命令 screenshotDevNet）"
+    }
+   ],
+   "confidence": "low",
+   "note": "swiki 记 F12 为 Steam 截图键非游戏内绑定；screenshotDevNet 命令候选（settings.md 命令表），默认未绑定。"
+  },
+  {
+   "id": "MouseKeyboard.KeyBindings.KeybindsPrivateMatchObserver",
+   "file": "settings",
+   "convar": "bind_US_standard / bind_held_US_standard",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "观战玩家1-3 J/K/L",
+     "value": "in_spec_player_1/2/3（候选，ccnemo 转储 in_spec_*）"
+    },
+    {
+     "menu": "上/下一位玩家 小键盘8/2",
+     "value": "未证实"
+    },
+    {
+     "menu": "上/下一队 小键盘6/4",
+     "value": "未证实"
+    },
+    {
+     "menu": "最近玩家 小键盘9",
+     "value": "未证实"
+    },
+    {
+     "menu": "最近敌人 小键盘3",
+     "value": "未证实"
+    },
+    {
+     "menu": "击杀领袖 小键盘1",
+     "value": "未证实"
+    },
+    {
+     "menu": "最后攻击者 小键盘7",
+     "value": "未证实"
+    },
+    {
+     "menu": "玩家高亮/玩家标签切换",
+     "value": "未证实"
+    },
+    {
+     "menu": "自由镜头/高度锁定/Smoothcam",
+     "value": "未证实"
+    },
+    {
+     "menu": "UI/下一圈/击杀通知显示切换",
+     "value": "未证实"
+    },
+    {
+     "menu": "旋转模式/顺时针/逆时针",
+     "value": "未证实"
+    }
+   ],
+   "confidence": "low",
+   "note": "ccnemo dump 含 in_spec_* 观战命令，但逐行对应未证实；多为无默认绑定；私房观察者默认 J/K/L+小键盘（ccnemo）。"
+  },
+  {
+   "id": "MouseKeyboard.KeyBindings.Apply",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "纯 UI 动作按钮（EA 官方流程 Select Apply to save your new keybinds），无 convar；应用侧直接实现保存行为。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_button_layout",
+   "file": "settings",
+   "convar": "gamepad_button_layout",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "默认 (Default)",
+     "value": "0"
+    },
+    {
+     "menu": "按钮跳跃者 (Bumper Jumper)",
+     "value": "1"
+    },
+    {
+     "menu": "连击狂人 (Button Puncher)",
+     "value": "2"
+    },
+    {
+     "menu": "改进型 (Evolved)",
+     "value": "3"
+    },
+    {
+     "menu": "掷弹兵 (Grenadier)",
+     "value": "4"
+    },
+    {
+     "menu": "忍者 (Ninja)",
+     "value": "5"
+    },
+    {
+     "menu": "自定义 (Customized)",
+     "value": "6"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0..6] + S3 泄漏 menu_gamepad_layout.nut PRESET_NAMES 三源一致；=6 时具体键位存 gamepad_custom_pilot（15 元素 CSV）/gamepad_custom_titan（14 元素遗留）；中文名采 EA 简中帮助页。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_stick_layout",
+   "file": "settings",
+   "convar": "gamepad_stick_layout",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "默认 (Default)",
+     "value": "0"
+    },
+    {
+     "menu": "南爪/左手 (Southpaw)",
+     "value": "1"
+    },
+    {
+     "menu": "旧版 (Legacy)",
+     "value": "2"
+    },
+    {
+     "menu": "旧版南爪 (Legacy Southpaw)",
+     "value": "3"
+    }
+   ],
+   "confidence": "high",
+   "note": "泄漏脚本 _menus.nut stickConfigs（default/southpaw/legacy/legacy_southpaw）+ PB 注释 [0-3] 双源；切换时游戏另 exec gamepad_stick_layout_{n}.cfg；profile dump 实测 0。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_use_type",
+   "file": "settings",
+   "convar": "gamepad_use_type",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "按住使用&轻点装弹 (Hold to Use & Tap to Reload)",
+     "value": "0"
+    },
+    {
+     "menu": "轻点使用&按住装弹 (Tap to Use & Hold to Reload)",
+     "value": "1"
+    },
+    {
+     "menu": "轻点使用并装弹 (Tap to Use and Reload)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释三值枚举，profile dump 实测 2；setup.gg/EA 仅列两值描述系简写（冲突已记录采信 3 值）。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_togglecrouch_hold",
+   "file": "settings",
+   "convar": "gamepad_togglecrouch_hold",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "按住 (Hold)",
+     "value": "0"
+    },
+    {
+     "menu": "切换 (Toggle)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "冲突：menu-map 按 PB 注释 [0=Disabled|1=Enabled] 推断 Hold=0/Toggle=1；settingscfg 按 convar 名 _hold 后缀 + dump 实测 1 反读 1=按住蹲——两向推断并存。值域 0/1 确定，写入建议保留 dump 原值避免反转。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_toggle_ads",
+   "file": "settings",
+   "convar": "gamepad_toggle_ads",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "按住 (Hold)",
+     "value": "0"
+    },
+    {
+     "menu": "切换 (Toggle)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "PB 注释 [0=Disabled|1=Enabled]（1=切换瞄准），dump 实测 0 与菜单默认按住一致；menu-map 判 medium。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_toggle_survivalSlot_to_weaponInspect",
+   "file": "settings",
+   "convar": "gamepad_toggle_survivalSlot_to_weaponInspect",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "开 (On)",
+     "value": "0"
+    },
+    {
+     "menu": "关 (Off)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 Controller -> Inspect [0=Survival Item|1=Inspect Weapon]；语义反转：开(生存槽)=0、关(检视武器)=1，非典型 0=Off 排布，写入注意；profile dump 实测 0。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.AdaptiveTriggersPS5",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "仅 PS5 DualSense（按武器改变扳机阻尼，GSH 单源）；PC 端存在性与 convar 均未核实。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gamepad_trigger_threshold",
+   "file": "settings",
+   "convar": "gamepad_trigger_threshold",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "无 (None)",
+     "value": "0"
+    },
+    {
+     "menu": "默认 (Default)",
+     "value": "30"
+    },
+    {
+     "menu": "中 (Medium)",
+     "value": "64"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "128"
+    },
+    {
+     "menu": "最高 (Max)",
+     "value": "255"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=None|30=Default|64=Moderate|128=High|255=Max]（内部 0-255 扳机阈值），目录 configKey PB 注释同款，profile dump 实测 0；日文 wiki 三档系转录不全。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.gameCursor_Velocity",
+   "file": "settings",
+   "convar": "gameCursor_Velocity",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "low",
+   "note": "控制器菜单光标速度；PB 注释 [500] 疑默认（单源未获二证）vs 转储实值 4300/1300——范围与默认均未证实；settings.cfg 直存浮点。"
+  },
+  {
+   "id": "Controller.ButtonsLayouts.RestoreDefaults",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "页脚 UI 按钮（S3 泄漏脚本 AddPanelFooterOption(BACKBUTTON_RESTORE_DEFAULTS)/OpenConfirmRestoreGamepadDefaultsDialog 证实存在）；无 convar，应用侧直接实现重置行为。"
+  },
+  {
+   "id": "Controller.MovementAiming.gamepad_aim_speed",
+   "file": "settings",
+   "convar": "gamepad_aim_speed",
+   "kind": "enum",
+   "values": null,
+   "confidence": "high",
+   "note": "内部 0-7 ↔ 菜单显示 1-8（存储=菜单值-1），PB 注释完整八档 [0=VeryLow[1]..7=Insane[8]]；EA 默认 菜单4→convar 3，但 PB 标签将 convar 2 标 Default（出厂档位分歧，建议运行期验证）；开启 ALC（gamepad_custom_enabled=1）后此项禁用；profile dump 实测 2。"
+  },
+  {
+   "id": "Controller.MovementAiming.gamepad_aim_speed_ads_0",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_0",
+   "kind": "enum",
+   "values": null,
+   "confidence": "medium",
+   "note": "值域 -1（同全局）/0-7 无争议（EA DX12 帖 dump _0.._7 全列 -1，profile dump 2）；归属冲突：PB 注释记 ads_0=1x|Iron Sights（每倍镜家族 0），目录采信 ads_0=全局 ADS——合并时以现行菜单面板条目数裁决。"
+  },
+  {
+   "id": "Controller.MovementAiming.PerOpticADSSensitivitySubmenuEntry",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "子菜单入口按钮（S3 泄漏脚本 BtnLookSensitivityMenu→ControlsAdvancedLookMenuConsole 证实）；无 convar，开关本体在子菜单首项 gamepad_use_per_scope_ads_settings。"
+  },
+  {
+   "id": "Controller.MovementAiming.joy_inverty",
+   "file": "settings",
+   "convar": "joy_inverty",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 0。"
+  },
+  {
+   "id": "Controller.MovementAiming.gamepad_look_curve",
+   "file": "settings",
+   "convar": "gamepad_look_curve",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "经典 (Classic)",
+     "value": "0"
+    },
+    {
+     "menu": "稳定 (Steady)",
+     "value": "1"
+    },
+    {
+     "menu": "高精度 (Fine Aim)",
+     "value": "2"
+    },
+    {
+     "menu": "高速 (High Velocity)",
+     "value": "3"
+    },
+    {
+     "menu": "线性 (Linear)",
+     "value": "4"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Classic|1=Steady|2=Fine Aim|3=High Velocity|4=Linear] + GSH 五档同序；profile dump 实测 4（线性）；与 ALC 数值曲线 gamepad_custom_curve 是两个不同 convar。"
+  },
+  {
+   "id": "Controller.MovementAiming.gamepad_deadzone_index_look",
+   "file": "settings",
+   "convar": "gamepad_deadzone_index_look",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "无 (None)",
+     "value": "0"
+    },
+    {
+     "menu": "小 (Small)",
+     "value": "1"
+    },
+    {
+     "menu": "大 (Large)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Disable|1=Small|2=Large]，profile dump 实测 1（默认小）；keymap 记 4 值（含 Medium）系冲突转录未采信；各档实际百分比未公开（ALC 内可数值化）。"
+  },
+  {
+   "id": "Controller.MovementAiming.gamepad_deadzone_index_move",
+   "file": "settings",
+   "convar": "gamepad_deadzone_index_move",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "无 (None)",
+     "value": "0"
+    },
+    {
+     "menu": "小 (Small)",
+     "value": "1"
+    },
+    {
+     "menu": "大 (Large)",
+     "value": "2"
+    }
+   ],
+   "confidence": "medium",
+   "note": "PB 注释 [1=Small|2=Large]（未列 0），按 look 家族对称补 0=None（推断）；profile dump 实测 1；keymap 4 值分歧未采信。"
+  },
+  {
+   "id": "Controller.MovementAiming.joy_rumble",
+   "file": "settings",
+   "convar": "joy_rumble",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "默认 (Default)",
+     "value": "1"
+    },
+    {
+     "menu": "高级 (Advanced)",
+     "value": "未证实（疑 2）"
+    }
+   ],
+   "confidence": "low",
+   "note": "冲突：GSH 2026 菜单三档（オフ/デフォルト/アドバンス）vs PB 注释 convar 二值 [0=Disable|1=Enable]；第三档落盘值未证实（疑 2）；写入时保守映射 Default→1。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_use_per_scope_ads_settings",
+   "file": "settings",
+   "convar": "gamepad_use_per_scope_ads_settings",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]；泄漏脚本 menu_controls_ads_console.nut 开关 SwchCustomADSEnabled 绑定此键，RestoreADSDefaultsGamePad 同步重置 ads_0..7；profile dump 实测 1。与 ALC 面板开关 gamepad_use_per_scope_sensitivity_scalars 为不同开关。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_1",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_1",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度，含 同全局 -1）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "medium",
+   "note": "值域 -1（同全局）/0-7（同视线灵敏度刻度，存储=菜单值-1）无争议；归属冲突：目录采信 controller.json（1x=ads_1…10x=ads_7），PB 注释记 ads_1=2x（整体错位一位），合并时以现行菜单面板条目数裁决。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_2",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_2",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "high",
+   "note": "目录口径 2x=ads_2（PB 记 3x，冲突见 ads_1 条）；profile dump 实测 3；dump 2-4 区间常见。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_3",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_3",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "high",
+   "note": "目录口径 3x=ads_3（PB 记 4x）；profile dump 实测 3。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_4",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_4",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "high",
+   "note": "目录口径 4x=ads_4（PB 记 6x）；profile dump 实测 3。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_5",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_5",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "high",
+   "note": "目录口径 6x=ads_5（PB 记 8x）；profile dump 实测 4。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_6",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_6",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "high",
+   "note": "目录口径 8x=ads_6（PB 记 10x）；profile dump 实测 4。"
+  },
+  {
+   "id": "Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_7",
+   "file": "settings",
+   "convar": "gamepad_aim_speed_ads_7",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "离散档位（同视线灵敏度刻度）",
+     "value": "-1 或 0-7"
+    }
+   ],
+   "confidence": "low",
+   "note": "泄漏脚本确认 ads_7 存在（第 8 个 convar），profile dump 实测 -1；PB 注释记 ads_7=变焦镜（???）与目录 10x 口径冲突；S3 界面仅渲染 7 条目（ads_0..6），现行显示形态未确证。"
+  },
+  {
+   "id": "Controller.AlcGeneral.OpenAlc",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "ALC 子菜单入口按钮（泄漏脚本 #OPEN_ADVANCED_LOOK_CONTROLS）；无 convar，应用侧直接实现打开子面板行为。"
+  },
+  {
+   "id": "Controller.AlcGeneral.gamepad_custom_enabled",
+   "file": "settings",
+   "convar": "gamepad_custom_enabled",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Disabled|1=Enabled]；开启后基础灵敏度/响应曲线/死区三项由 ALC 数值接管（EA 论坛官方答复 + 泄漏脚本 SetStatesForCustomEnable 印证 UI 联动）；profile dump 0、EA DX12 帖 ALC 用户 1。"
+  },
+  {
+   "id": "Controller.AlcGeneral.gamepad_custom_deadzone_in",
+   "file": "settings",
+   "convar": "gamepad_custom_deadzone_in",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "范围 0-0.5（界面显示 0-50%，swiki 明记）；默认 0.15（EA 论坛 ALC 用户完整 settings.cfg 转储 + GSH 双证）；settings.cfg 存小数；EA 2022 帖：手改 0.00 会被游戏钳回 0.01——写值需在游戏允许范围内。"
+  },
+  {
+   "id": "Controller.AlcGeneral.gamepad_custom_deadzone_out",
+   "file": "settings",
+   "convar": "gamepad_custom_deadzone_out",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "范围 0.01-0.31（界面 1-31%，swiki）；默认 0.02（同上转储）；存小数显示百分比。"
+  },
+  {
+   "id": "Controller.AlcGeneral.gamepad_custom_curve",
+   "file": "settings",
+   "convar": "gamepad_custom_curve",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "数值型（区别于上层 5 档下拉 gamepad_look_curve）；范围 0-30（swiki 明记并配最大值曲线图，GSH 0-10 为旧口径/误记）；默认 10 多源一致（≈Classic 手感）；主流口径 0=最直接（近似线性）、值越大中心越弯（westcoastutd 记录方向相反待实测）；dump 实例 0/10.0/14-15。"
+  },
+  {
+   "id": "Controller.AlcHipLook.gamepad_custom_hip_yaw",
+   "file": "settings",
+   "convar": "gamepad_custom_hip_yaw",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "范围 0-500（EA 论坛 ALC 帖证实上限）；默认 160（ALC 未启用用户完整转储 + 目录口径双源）；dump 玩家实值 500；swiki 注明拉满会使视角移动加速失效。"
+  },
+  {
+   "id": "Controller.AlcHipLook.gamepad_custom_hip_pitch",
+   "file": "settings",
+   "convar": "gamepad_custom_hip_pitch",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "范围 0-500（EA 论坛『yaw/pitch max 500』）；默认 120（同源转储）；通常低于偏航；dump 玩家实值 500。"
+  },
+  {
+   "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_yaw",
+   "file": "settings",
+   "convar": "gamepad_custom_hip_turn_yaw",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 220（EA 论坛转储 + GSH 双证）；上限 250 为 EA 论坛『you can add up to 250』表述推断（单源，需运行期验证）；dump 玩家实值 500。"
+  },
+  {
+   "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_pitch",
+   "file": "settings",
+   "convar": "gamepad_custom_hip_turn_pitch",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 0（PB 转储 0.0 + GSH 多源一致）；上限同族推断 250 未证实。"
+  },
+  {
+   "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_time",
+   "file": "settings",
+   "convar": "gamepad_custom_hip_turn_time",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 0.33（GSH 记默认 33% + 转储 0.33 双证）；界面单位（秒/百分比）存疑；file-split dump 亦见 0.000000（玩家自设 0）。"
+  },
+  {
+   "id": "Controller.AlcHipLook.gamepad_custom_hip_turn_delay",
+   "file": "settings",
+   "convar": "gamepad_custom_hip_turn_delay",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 0（PB 转储 0.0 + GSH）；上限未证实。"
+  },
+  {
+   "id": "Controller.AlcADS.gamepad_custom_ads_yaw",
+   "file": "settings",
+   "convar": "gamepad_custom_ads_yaw",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "默认 110（EA 论坛转储 + GSH 双证）；PB 注释 Custom ADS Yaw；dump 玩家实值 170（上限>110 佐证，社区常见 130-200）。"
+  },
+  {
+   "id": "Controller.AlcADS.gamepad_custom_ads_pitch",
+   "file": "settings",
+   "convar": "gamepad_custom_ads_pitch",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "默认 75（转储）；dump 玩家实值 170。"
+  },
+  {
+   "id": "Controller.AlcADS.gamepad_custom_ads_turn_yaw",
+   "file": "settings",
+   "convar": "gamepad_custom_ads_turn_yaw",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 30（GSH）；PB 转储实值 0（玩家自设）。"
+  },
+  {
+   "id": "Controller.AlcADS.gamepad_custom_ads_turn_pitch",
+   "file": "settings",
+   "convar": "gamepad_custom_ads_turn_pitch",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 30（GSH）；dump 玩家实值 0。"
+  },
+  {
+   "id": "Controller.AlcADS.gamepad_custom_ads_turn_time",
+   "file": "settings",
+   "convar": "gamepad_custom_ads_turn_time",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 1.00（GSH 记默认 100% + 转储 1.00）；单位存疑；dump 玩家实值 0。"
+  },
+  {
+   "id": "Controller.AlcADS.gamepad_custom_ads_turn_delay",
+   "file": "settings",
+   "convar": "gamepad_custom_ads_turn_delay",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "默认 0.25（GSH 记默认 25% + 转储 0.25）；dump 玩家实值 0。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_0",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_0",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释 Controller -> Advanced Look -> Per Optic Settings -> Custom Look Sensitivity ADS 1x|Iron Sights；乘数标量 float，默认 1.0（推断）；观察域 0.1-5.0（dump 实例 1.0/2.0/2.5/5.0）；内存转储确认 scalar_0-7 共 8 个。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_1",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_1",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释同族 ADS 2x；默认 1.0；dump 实例 1.0/2.0。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_2",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_2",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释同族 ADS 3x；默认 1.0；dump 实例 2.0。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_3",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_3",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释同族 ADS 4x；默认 1.0；dump 实例 2.0。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_4",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_4",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释同族 ADS 6x；默认 1.0；dump 实例 2.5。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_5",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_5",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释同族 ADS 8x；默认 1.0；dump 实例 5.0。"
+  },
+  {
+   "id": "Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_6",
+   "file": "settings",
+   "convar": "gamepad_ads_advanced_sensitivity_scalar_6",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "PB 注释同族 ADS 10x；默认 1.0；dump 实例 5.0；_7（变焦镜）存在但 S3 界面仅显示 7 条，现行显示形态未确证。"
+  },
+  {
+   "id": "Controller.AlcTargetCompensation.gamepad_custom_assist_on",
+   "file": "settings",
+   "convar": "gamepad_custom_assist_on",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 Controller -> Advanced Look -> Target Compensation，dump 实测 1；EA 官方默认开启不建议关闭（主机强制开启）；菜单位置 ALC 面板末尾（GSH/setup.gg 2026 同序）。"
+  },
+  {
+   "id": "Controller.AlcTargetCompensation.gamepad_aim_assist_melee",
+   "file": "settings",
+   "convar": "gamepad_aim_assist_melee",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Disable|1=Enable]，dump 实测 1；同族隐藏键 gamepad_aim_assist_ads/hip × high/low_power_scopes 四键与 gamepad_custom_assist_style（仅见 0）无菜单项。"
+  },
+  {
+   "id": "Video.Display.fullscreen",
+   "file": "videoconfig",
+   "convar": "setting.fullscreen, setting.nowindowborder",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "全屏 (Full Screen)",
+     "value": "1 + 0"
+    },
+    {
+     "menu": "无边框窗口 (Borderless Window)",
+     "value": "0 + 1"
+    },
+    {
+     "menu": "窗口化 (Windowed)",
+     "value": "0 + 0"
+    }
+   ],
+   "confidence": "high",
+   "note": "三档由两键组合编码（B站 cv34485501/cv15079264/VKG 三份转储证实，cv15079264 注明全屏和窗口化只能有一个是1）；setting.m_nWindowMode 未在任何真实转储出现（旧文档口径证伪勿写）；出厂默认 fullscreen=1 全屏。"
+  },
+  {
+   "id": "Video.Display.AspectRatio",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "medium",
+   "note": "UI 级选择（联动生成分辨率列表），无独立 convar；最终落在 setting.defaultres/setting.defaultresheight 与显示器时序（masavoid 2025 明确）；S3 泄漏 panel_video.nut：组队中 party_readyToSearch=true 会锁定宽高比与分辨率；默认取显示器原生比例（EA）。"
+  },
+  {
+   "id": "Video.Display.defaultres",
+   "file": "videoconfig",
+   "convar": "setting.defaultres, setting.defaultresheight",
+   "kind": "composite",
+   "values": null,
+   "confidence": "high",
+   "note": "分辨率由宽高比档位 + 原生分辨率下拉动态生成，无独立 convar 枚举；写入 (宽, 高) 像素对（如 1920/1080）；所有转储含此两键；伴生 last_display_width/height 为系统 memo 字段不应改写。"
+  },
+  {
+   "id": "Video.Display.gamma",
+   "file": "videoconfig",
+   "convar": "setting.gamma",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "low",
+   "note": "键真实存在（所有转储均有，观察值 0.83-1.10，默认 1.0）；菜单百分比↔gamma 换算未定论：候选 0.5+百分比/100（即 0.5-1.5，dump 反推吻合）vs 项目文档文件层 0.5-2.5——写入前需真机标定；仅全屏模式可调（GSH）；settings.cfg 侧 gamma_adjusted 为状态位。"
+  },
+  {
+   "id": "Video.Display.cl_fovScale",
+   "file": "settings",
+   "convar": "cl_fovScale",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "菜单 70-110 ↔ convar ≈(FOV-70)×0.01375+1.0：70→1.0、90→1.27216005、110→1.55、120→1.7（仅配置可达）；锚点三源（UNC FOV 脚本帖 + HackerPide autoexec + PB 转储 alias）；出厂默认口径冲突（EA 原文 70 vs 转储默认 1.2722≈90），写入按用户实际 FOV 线性换算保留两位小数；视频菜单项但存 settings.cfg。"
+  },
+  {
+   "id": "Video.Display.fov_disableAbilityScaling",
+   "file": "settings",
+   "convar": "fov_disableAbilityScaling",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "启用 (Enabled)",
+     "value": "0"
+    },
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 Video -> FOV Ability Scaling [0=Enabled|1=Disabled]，profile dump 实测 1；语义反转：菜单『启用缩放』=0、『禁用缩放』=1，写入勿按菜单序直填；settings.cfg 形 dump 含此键（非 videoconfig）。"
+  },
+  {
+   "id": "Video.Display.sprint_view_shake_style",
+   "file": "settings",
+   "convar": "sprint_view_shake_style",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "普通 (Normal)",
+     "value": "0"
+    },
+    {
+     "menu": "最低 (Minimal)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Normal|1=Minimal]，profile dump 实测 1；panel_video.nut 有 SwchSprintCameraSmoothing + SprintViewShake_Changed（PC/CONSOLE 双平台）；EA 官方推荐 Minimal。"
+  },
+  {
+   "id": "Video.Display.ui_layout_mode",
+   "file": "settings",
+   "convar": "ui_layout_mode",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "自动 (Auto)",
+     "value": "未证实（疑 0）"
+    },
+    {
+     "menu": "紧凑 (Compact)",
+     "value": "未证实（疑 1）"
+    },
+    {
+     "menu": "完整 (Full)",
+     "value": "未证实（疑 2）"
+    }
+   ],
+   "confidence": "low",
+   "note": "S27 Amped 补丁证实 PC 端三模式（Auto=按设备自适应/Compact=掌机/Full=桌面）；数值编码无公开文档（项目文档仅记默认 0，按序推测）；两份完整 settings.cfg 转储均未见该行；建议运行期切档 dump 验证，读到现值应保留。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.mat_vsync_mode",
+   "file": "videoconfig",
+   "convar": "setting.mat_vsync_mode",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0"
+    },
+    {
+     "menu": "双重缓冲 (Double Buffering)",
+     "value": "1"
+    },
+    {
+     "menu": "三重缓冲 (Triple Buffering)",
+     "value": "2"
+    },
+    {
+     "menu": "自适应 (Adaptive)",
+     "value": "3"
+    },
+    {
+     "menu": "自适应·半刷新率 (Adaptive (Half Refresh))",
+     "value": "4"
+    }
+   ],
+   "confidence": "high",
+   "note": "五档 0-4 一一对应（B站 opus VKG-QQ configversion 9 注释 + GSH 2026 日文菜单枚举双重印证；旧文档 0/1/2 三档口径已证伪）；伴生 setting.mat_backbuffer_count（三重缓冲=2 其余=1）随写联动；默认 0=禁用。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.gfx_nvnUseLowLatency",
+   "file": "settings",
+   "convar": "gfx_nvnUseLowLatency, gfx_nvnUseLowLatencyBoost",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0 + 0"
+    },
+    {
+     "menu": "启用 (Enabled)",
+     "value": "1 + 0"
+    },
+    {
+     "menu": "启用+Boost (Enabled + Boost)",
+     "value": "1 + 1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "三档由两键组合表达（ccnemo dump 实证 0/0，R0CH1TV dump 实测 1/1=启用+Boost 玩家）；Boost 档组合为目录推断口径（Boost 语义社区推断，EA 未单列说明）；settings.cfg convar（非 videoconfig setting.* 族）；需 GeForce 900 系以上。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.dvs_enable",
+   "file": "videoconfig",
+   "convar": "setting.dvs_enable, setting.dvs_gpuframetime_min, setting.dvs_gpuframetime_max",
+   "kind": "composite",
+   "values": null,
+   "confidence": "high",
+   "note": "滑条 0-100（EA 论坛官方选项列表证实）；0=禁用；目标 N fps>0 时 enable=1 且 gpuframetime_min/max ≈ 1000000/N 微秒成对写入（出厂 15000/16500≈60fps，dump 样本 60fps 目标 15834/16333）；启用需 TSAA（EA）；菜单为滑条故 values=null。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.AdaptiveSupersampling",
+   "file": "videoconfig",
+   "convar": "setting.dvs_supersample_enable",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0"
+    },
+    {
+     "menu": "启用 (Enabled)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "键真实存在（configversion 7-9 转储均含）；菜单存在性冲突：S22（2024-08）疑已从 PC 菜单移除仅主机保留（boostpirate 引 EA 补丁）vs EA help best-settings-pc 2026 页仍列——按历史项收录，读写器保留兼容。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.mat_antialias_mode",
+   "file": "videoconfig",
+   "convar": "setting.mat_antialias_mode",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "无 (None)",
+     "value": "0"
+    },
+    {
+     "menu": "TSAA",
+     "value": "12"
+    }
+   ],
+   "confidence": "high",
+   "note": "0=None 12=TSAA 四源一致（VKG-QQ 2025-09 注释、NGA tid33324855/33437110、B站 cv15079264『0为关闭 12为开启』、pastebin TakbtPv8 实值 12）；本地旧文档 0-4（FXAA/TXAA/MSAA）口径已被真实转储证伪；TSAA 为默认方式；DVS 启用需先开 TSAA。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.stream_memory",
+   "file": "videoconfig",
+   "convar": "setting.stream_memory",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "无 (None)",
+     "value": "0"
+    },
+    {
+     "menu": "极低·2GB (Very Low)",
+     "value": "160000"
+    },
+    {
+     "menu": "低·2-3GB (Low)",
+     "value": "300000"
+    },
+    {
+     "menu": "中·3GB (Medium)",
+     "value": "600000"
+    },
+    {
+     "menu": "高·4GB (High)",
+     "value": "1000000"
+    },
+    {
+     "menu": "极高·6GB (Very High)",
+     "value": "2000000"
+    },
+    {
+     "menu": "疯狂·8GB (Insane)",
+     "value": "3000000"
+    }
+   ],
+   "confidence": "high",
+   "note": "七档数值表双源逐值一致（B站 cv34485501 configversion 10 + VKG-QQ configversion 9），EA 论坛官方档位表帖佐证；单位 KB；游戏按显存可能写非档位值（dump 1509949/400000），写入用档位整值；伴生 setting.dynamic_streaming_budget 保留原值；菜单档位-显存标注两口径冲突已记录（采信英文 wiki 七档）。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.mat_forceaniso",
+   "file": "videoconfig",
+   "convar": "setting.mat_forceaniso, setting.mat_mip_linear",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "双线性 (Bilinear)",
+     "value": "1 + 0"
+    },
+    {
+     "menu": "三线性 (Trilinear)",
+     "value": "1 + 1"
+    },
+    {
+     "menu": "各向异性 2X (Anisotropic 2X)",
+     "value": "2 + 1"
+    },
+    {
+     "menu": "各向异性 4X (Anisotropic 4X)",
+     "value": "4 + 1"
+    },
+    {
+     "menu": "各向异性 8X (Anisotropic 8X)",
+     "value": "8 + 1"
+    },
+    {
+     "menu": "各向异性 16X (Anisotropic 16X)",
+     "value": "16 + 1"
+    }
+   ],
+   "confidence": "high",
+   "note": "双/三线性共用 forceaniso=1 由 mat_mip_linear 区分（B站 cv34485501 注释明确），各向异性=倍率值；两键成对写入；cv34485501 文案含 6 疑笔误（GSH 菜单无 6X）；dump TakbtPv8 实值 2。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.ssao_quality",
+   "file": "videoconfig",
+   "convar": "setting.ssao_quality",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0"
+    },
+    {
+     "menu": "低 (Low)",
+     "value": "未证实（疑 1）"
+    },
+    {
+     "menu": "中 (Medium)",
+     "value": "未证实（疑 2）"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "未证实（疑 3）"
+    },
+    {
+     "menu": "极高 (Ultra)",
+     "value": "未证实（疑 4）"
+    }
+   ],
+   "confidence": "low",
+   "note": "configversion 10 新键（cv34485501 实值 0=禁用）；1-4 按菜单序的顺序映射为合理推断，公开网页无逐档实值，需真机切档 dump 验证；旧版（configversion≤9）为 setting.ssao_enabled（0/1 总开关）+ setting.ssao_downsample（倒序 禁用=3/低=2/中=1/高=0）双键，解析需兼容两代键名；S29 起新增 specular occlusion pass。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.csm_coverage",
+   "file": "videoconfig",
+   "convar": "setting.csm_coverage",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "低 (Low)",
+     "value": "1（VKG 口径；另一口径 0）"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "2（VKG 口径；另一口径 1）"
+    }
+   ],
+   "confidence": "low",
+   "note": "冲突：VKG-QQ 注释 低=1.0/高=2.00（禁用=0）vs 项目文档 0-1 默认 1；公开 dump 实值仅见 0/1（阴影开启用户多见 1）——若 VKG 为真则 1=低；两向均未获菜单高档实机 dump，写入建议保留原值并真机复核；csm_enabled 为阳光阴影体系总开关（0 时落盘 coverage 0）。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.csm_cascade_res",
+   "file": "videoconfig",
+   "convar": "setting.csm_cascade_res",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "低 (Low)",
+     "value": "未证实（候选 512）"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "未证实（候选 1024）"
+    }
+   ],
+   "confidence": "low",
+   "note": "键与取值集合二源（项目文档 256/512/1024 默认 512 + 转储实值 512/1024），但菜单 低/高 两档↔具体值无注释样本；256 为旧档/内部值；禁用阴影时随 csm_enabled 0 置 0；建议真机逐档抓取。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.shadow_depth_dimen_min",
+   "file": "videoconfig",
+   "convar": "setting.shadow_depth_dimen_min, setting.shadow_depth_upres_factor_max",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0 + 0"
+    },
+    {
+     "menu": "低 (Low)",
+     "value": "128 + 2.0"
+    },
+    {
+     "menu": "中 (Medium)",
+     "value": "未证实（疑 192-256 区间）"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "256 + 2.0"
+    },
+    {
+     "menu": "极高 (Ultra)",
+     "value": "512 + 3.0"
+    }
+   ],
+   "confidence": "low",
+   "note": "双键成对编码（VKG-QQ + 178/NGA tid33437110 两源一致：0/0、128/2.0、256/2.0、512/3.0）；冲突：菜单五档（GSH 含 中）对四值——VKG 标签 高=256/非常高=512 可能对应菜单 中/高，菜单 极高 或为 1024 无实据，中档与極档映射未证实；旧文档 m_fSpotShadowResolution 系列键不存在（证伪勿写）。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.volumetric_lighting",
+   "file": "videoconfig",
+   "convar": "setting.volumetric_lighting",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0"
+    },
+    {
+     "menu": "启用 (Enabled)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "四份转储一致，出厂默认 0（禁用，EA 建议）；伴生 setting.volumetric_fog（0/1，现版菜单无独立体积雾项，转储同启同关疑菜单联动写）——写入体积光时成组同步。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.shadow_enable",
+   "file": "videoconfig",
+   "convar": "setting.shadow_enable, setting.shadow_maxdynamic",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0 + 0"
+    },
+    {
+     "menu": "启用 (Enabled)",
+     "value": "1 + 4"
+    }
+   ],
+   "confidence": "high",
+   "note": "双键成组写入：enable 0/1 + maxdynamic 禁用=0/启用=4（VKG/cv28253646/EA 论坛实机引用三源，apexdream 口径 0-8 默认 4）；对帧数影响巨大的键；EA/boostpirate 推荐禁用。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.r_lod_switch_scale",
+   "file": "videoconfig",
+   "convar": "setting.r_lod_switch_scale",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "低 (Low)",
+     "value": "0.6（VKG/NGA 口径；另有 0.35 假说）"
+    },
+    {
+     "menu": "中 (Medium)",
+     "value": "0.8"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "1.0"
+    },
+    {
+     "menu": "极高 (Ultra)",
+     "value": "未证实"
+    }
+   ],
+   "confidence": "low",
+   "note": "冲突：VKG 注释 低=0.6/中=0.8/高=1.0（三档，NGA 同）vs GSH 2026 菜单四档——第四档编码无公开实据；另一假说 低=0.35/中=0.6/高=0.8/极高=1.0（与值域 0.35-1.0 及 2019 游民星空 0.35 土豆档吻合）；dump 实值 0.6/0.35/0；cv15079264 称改后会被锁回 0.6（单人证词）；待真机逐档抓取定案。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.map_detail_level",
+   "file": "videoconfig",
+   "convar": "setting.map_detail_level",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "低 (Low)",
+     "value": "1"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "B站 cv34485501 注释 低=1/高=2 + VKG 同口径（低配模板 dump 1）；项目文档旧口径 0=低/1=中/2=高 已证伪；0 档存在但菜单不生成；旧键名 setting.set_dress_level（旧 build）→ 新名 map_detail_level 改名，解析旧文件需兼容；影响草丛/小石/污渍装饰（AimSense：帧率影响极小，竞技设低）。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.particle_cpu_level",
+   "file": "videoconfig",
+   "convar": "setting.particle_cpu_level",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "低 (Low)",
+     "value": "0"
+    },
+    {
+     "menu": "中 (Medium)",
+     "value": "1"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "2"
+    }
+   ],
+   "confidence": "high",
+   "note": "三档 0/1/2 多源一致（VKG『低=0 中=1.0 高=2.0』+ NGA 对照帖 + apexdream 默认 1）；『低=3』实为伴生键 cl_particle_fallback_base 的值——特效细节切低时三键同改：cl_particle_fallback_base 低=3/中高=0、cl_particle_fallback_multiplier 低=2/中=1.75/高=1（float）；conflict 项 B 站口径已归伴生键。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.r_decals",
+   "file": "videoconfig",
+   "convar": "setting.r_decals, setting.r_createmodeldecals",
+   "kind": "composite",
+   "values": [
+    {
+     "menu": "禁用 (Disabled)",
+     "value": "0 + 0"
+    },
+    {
+     "menu": "低 (Low)",
+     "value": "256 + 0（注释口径存疑）"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "256 + 1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "双键成组：cv34485501 + VKG 注释一致 禁用=0/低=256+0/高=256+1——低=256 疑为注释者未区分贴图数与模型贴花开关，低档实际值（128?）未证实；apexdream 口径 0-256 默认 256；dump：关阴影用户 0、普通用户 256。"
+  },
+  {
+   "id": "Video.AdvancedGraphics.cl_ragdoll_maxcount",
+   "file": "videoconfig",
+   "convar": "setting.cl_ragdoll_maxcount",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "低 (Low)",
+     "value": "0"
+    },
+    {
+     "menu": "中 (Medium)",
+     "value": "4"
+    },
+    {
+     "menu": "高 (High)",
+     "value": "8"
+    }
+   ],
+   "confidence": "high",
+   "note": "三档 0/4/8 三源一致（cv34485501/VKG/cv28253646/NGA），GSH 菜单 低/中/高；键域 0-16（16 疑内部上限，菜单三档）；伴生 cl_ragdoll_self_collision（0/1，独立可写）与 cl_gib_allow（碎片 禁用=0/启用=1，现版菜单无独立项）成组。"
+  },
+  {
+   "id": "Audio.General.sound_volume",
+   "file": "both",
+   "convar": "sound_volume（settings.cfg）；setting.sound_volume（videoconfig 系统字段）",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "唯一两文件并存键：settings.cfg 实证（PB 注释 Audio -> Master Volume，dump 1）+ videoconfig 侧 setting.sound_volume（dump 0.328571/0.62，仅 v10 转储出现）；均 0.0-1.0 float ↔ 菜单百分比；应用写入建议双文件同值，videoconfig 侧为系统字段优先不动。"
+  },
+  {
+   "id": "Audio.General.miles_output_device",
+   "file": "settings",
+   "convar": "miles_output_device",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "字符串：\"\"=System Default（PB 注释）；枚举为系统音频设备动态列表（GUID 串），profile/ccnemo dump 实测空串；应用侧枚举设备需经系统 API 而非档位表。"
+  },
+  {
+   "id": "Audio.General.AudioMix",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S27 Amped 起默认 Focused（EA 论坛公告，可切回 Original）；无 convar 线索（候选 miles 类键未证实）。"
+  },
+  {
+   "id": "Audio.General.sound_num_speakers",
+   "file": "settings",
+   "convar": "sound_num_speakers",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "设备默认（立体声）(Device Default (Stereo))",
+     "value": "未证实"
+    },
+    {
+     "menu": "单声道 (Mono)",
+     "value": "未证实"
+    },
+    {
+     "menu": "立体声 (Stereo)",
+     "value": "2（旧口径；现行三档映射未证实）"
+    }
+   ],
+   "confidence": "low",
+   "note": "冲突：旧口径 2=立体声/6=5.1/7.1=8（EA 论坛官方答复 + 2025 UNC 帖，ccnemo dump 实测 2）vs 现行菜单三档 设备默认/单声道/立体声（S24 加 Mono）——新三档落盘值未证实（疑新档 0/1）；伴生 miles_channels（2/6/8）联动；写入现行枚举前需真机验证。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.sound_volume_sfx",
+   "file": "settings",
+   "convar": "sound_volume_sfx",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "0-1 float ↔ 菜单百分比（PB 注释 Audio -> Sound Effects Volume，dump 实测 1.000000）；GSH 记默认 60% 疑为推荐值非出厂默认。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.sound_volume_dialogue",
+   "file": "settings",
+   "convar": "sound_volume_dialogue",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "0-1 float（PB 注释，dump 1.000000）；GSH 记默认 14% 未采信；EA 建议调低突出脚步。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.sound_volume_music_game",
+   "file": "settings",
+   "convar": "sound_volume_music_game",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "0-1 float（PB 注释 Audio -> Music Volume，dump 0.000000）。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.sound_volume_music_lobby",
+   "file": "settings",
+   "convar": "sound_volume_music_lobby",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "0-1 float（PB 注释 Audio -> Music Lobby Volume，dump 0.000000）；GSH 记默认 5% 未采信。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.SpectatorGameVolume",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "观战模式音量（GSH 单源，记默认 7% 不采信）；无 convar 线索。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.LegendDialogue",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "三档（All/Important Only/None）无 convar 线索；若存在疑为同族三键之一（Legend/Ping/Announcer 共享内部状态）。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.PingDialogue",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "无 convar 线索（GSH 单源转录）。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.AnnouncerDialogue",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "无 convar 线索（GSH 单源转录）。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.EmotePreviewSound",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S27/S30 新增项；无 convar 线索。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.sound_without_focus",
+   "file": "settings",
+   "convar": "sound_without_focus",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "high",
+   "note": "PB 注释 [0=Off|1=On]，profile dump 实测 1；GSH+Overgear 一致。"
+  },
+  {
+   "id": "Audio.AdvancedAudio.WeaponDialogue",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S30 中季（2026-09-14 补丁）新增『会说话』武器皮肤台词开关（仅对拥有该皮肤玩家显示）；无 convar 线索。"
+  },
+  {
+   "id": "Audio.VoiceChat.voice_input_device",
+   "file": "settings",
+   "convar": "voice_input_device",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "字符串：\"\"=System Default（PB 注释）；枚举为系统麦克风设备动态列表（ccnemo dump 空串）。"
+  },
+  {
+   "id": "Audio.VoiceChat.TalkIsStream",
+   "file": "settings",
+   "convar": "TalkIsStream",
+   "kind": "enum",
+   "values": [
+    {
+     "menu": "按键说话 (Push to Talk)",
+     "value": "0"
+    },
+    {
+     "menu": "开放麦克风 (Open Mic)",
+     "value": "1"
+    },
+    {
+     "menu": "麦克风切换 (Mic Toggle)",
+     "value": "未证实（候选独立键/voice_vox）"
+    }
+   ],
+   "confidence": "low",
+   "note": "PB 注释 [0=Push To Talk|1=Open Mic]，ccnemo dump 实测 0；GSH 三档转录与 convar 二值冲突未决——第三档『麦克风切换』落盘值未证实（候选 voice_vox 开放麦激活键 dump 1 或另有键）；目录 configKey 另列 VoiceChatMode（TF|2 系线索，真实 settings.cfg 转储未含，勿写入）。"
+  },
+  {
+   "id": "Audio.VoiceChat.speex_quiet_threshold",
+   "file": "settings",
+   "convar": "speex_quiet_threshold",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "仅 Open Mic 模式相关；PB 注释默认 13000 vs dump 实值 1300/1285.714355（ccnemo）——数量级冲突语义未定（阈值能量/分贝），PB [Default:13000] 单源；EA 官方中文名 麦克风录音开启阈值。"
+  },
+  {
+   "id": "Audio.VoiceChat.sound_volume_voice",
+   "file": "settings",
+   "convar": "sound_volume_voice",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "high",
+   "note": "0-1 float 默认 1.0（PB 注释 Audio -> Incoming Voice Chat Volume，ccnemo/profile dump 实测 1）。"
+  },
+  {
+   "id": "Audio.VoiceChat.MicrophoneToggle",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "S27 Amped 补丁摘要新增；候选 voice_mixer_mute（ccnemo dump 实测 0）未确认，勿直接写入。"
+  },
+  {
+   "id": "Audio.VoiceChat.IndividualSquadVoiceVolume",
+   "file": "none",
+   "convar": null,
+   "kind": "none",
+   "values": null,
+   "confidence": "low",
+   "note": "非全局菜单项：S29 起在小队成员菜单对每名队友单独调节（Overgear 单源）；非全局 convar，应用侧按成员级状态建模。"
+  },
+  {
+   "id": "Video.ExternalConvars.shadow_maxdynamic",
+   "file": "videoconfig",
+   "convar": "setting.shadow_maxdynamic",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.mat_backbuffer_count",
+   "file": "videoconfig",
+   "convar": "setting.mat_backbuffer_count",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.dynamic_streaming_budget",
+   "file": "videoconfig",
+   "convar": "setting.dynamic_streaming_budget",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.cl_particle_fallback_base",
+   "file": "videoconfig",
+   "convar": "setting.cl_particle_fallback_base",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.cl_particle_fallback_multiplier",
+   "file": "videoconfig",
+   "convar": "setting.cl_particle_fallback_multiplier",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.fadeDistScale",
+   "file": "videoconfig",
+   "convar": "setting.fadeDistScale",
+   "kind": "scalar",
+   "values": null,
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.r_createmodeldecals",
+   "file": "videoconfig",
+   "convar": "setting.r_createmodeldecals",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  },
+  {
+   "id": "Video.ExternalConvars.cl_ragdoll_self_collision",
+   "file": "videoconfig",
+   "convar": "setting.cl_ragdoll_self_collision",
+   "kind": "bool",
+   "values": [
+    {
+     "menu": "关闭 (Off)",
+     "value": "0"
+    },
+    {
+     "menu": "开启 (On)",
+     "value": "1"
+    }
+   ],
+   "confidence": "medium",
+   "note": "videoconfig.md 口径 + 模型属性直连；菜单外 convar，真机复核建议"
+  }
+ ]
+}

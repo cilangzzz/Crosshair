@@ -1111,4 +1111,618 @@
   <data name="Filter.TextFiles" xml:space="preserve">
     <value>文本文件 (*.txt)|*.txt|所有文件 (*.*)|*.*</value>
   </data>
+
+  <!-- ═══ Apex 设置目录（游戏内设置菜单 · 数据驱动） ═══ -->
+  <data name="Apex.Set.Subtitle" xml:space="preserve">
+    <value>游戏内原生设置菜单（Season 31 目录，控件为预演）</value>
+  </data>
+  <data name="Apex.Set.CatalogHint" xml:space="preserve">
+    <value>以下为游戏内设置菜单完整结构浏览与预演，变更不写入 settings.cfg；上方卡片为实际读写项</value>
+  </data>
+  <data name="Apex.Set.ConfigKeys" xml:space="preserve">
+    <value>配置键名</value>
+  </data>
+  <data name="Apex.Set.OptionsCount" xml:space="preserve">
+    <value>{0} 项</value>
+  </data>
+  <data name="Apex.Set.SkipToast" xml:space="preserve">
+    <value>{0} 项游戏内设置为预演项，未写入配置</value>
+  </data>
+  <data name="Apex.Set.Tab.Gameplay" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.Combat" xml:space="preserve">
+    <value>战斗</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.damage_indicator_style_pilot.Name" xml:space="preserve">
+    <value>受击反馈</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.hud_setting_damageIndicatorStyle.Name" xml:space="preserve">
+    <value>准星伤害反馈</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.hud_setting_damageTextStyle.Name" xml:space="preserve">
+    <value>伤害数字</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.Reticle.Name" xml:space="preserve">
+    <value>准星</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.LaserSight.Name" xml:space="preserve">
+    <value>激光瞄准器</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.EnemyHealthBars.Name" xml:space="preserve">
+    <value>敌人血条</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.EnemyHighlights.Name" xml:space="preserve">
+    <value>敌人高亮</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.weapon_setting_autocycle_on_empty.Name" xml:space="preserve">
+    <value>弹药耗尽自动切换武器</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.player_setting_damage_closes_deathbox_menu.Name" xml:space="preserve">
+    <value>受击时关闭死亡箱/制造菜单</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Combat.ChainHealing.Name" xml:space="preserve">
+    <value>链式治疗</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.Movement" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.player_setting_autosprint.Name" xml:space="preserve">
+    <value>自动疾跑</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.DoubleTapSprint.Name" xml:space="preserve">
+    <value>双击疾跑</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.SprintControl.Name" xml:space="preserve">
+    <value>冲刺控制</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.AutoRun.Name" xml:space="preserve">
+    <value>自动奔跑</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.toggle_on_jump_to_deactivate.Name" xml:space="preserve">
+    <value>喷气背包/滑翔技能操作</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.MantleBoostInput.Name" xml:space="preserve">
+    <value>翻越强化触发键</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Movement.MantleBoostUI.Name" xml:space="preserve">
+    <value>翻越强化 UI</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.HUDUI" xml:space="preserve">
+    <value>HUD 与界面</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showMedals.Name" xml:space="preserve">
+    <value>交互提示样式</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showButtonHints.Name" xml:space="preserve">
+    <value>按键提示</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.TutorialSystem.Name" xml:space="preserve">
+    <value>教程提示</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.HealthAmmoPopups.Name" xml:space="preserve">
+    <value>生命与弹药弹窗</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showHopUpPopUp.Name" xml:space="preserve">
+    <value>配件弹窗提示</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_showObituary.Name" xml:space="preserve">
+    <value>击杀通知（讣告）</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_minimapRotate.Name" xml:space="preserve">
+    <value>小地图旋转</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.ArsenalMapHUDIconSize.Name" xml:space="preserve">
+    <value>地图与 HUD 图标大小</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.hud_setting_pingAlpha.Name" xml:space="preserve">
+    <value>标记不透明度</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.OffScreenTeammatePortraits.Name" xml:space="preserve">
+    <value>屏幕外队友头像</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.EnergyHUD.Name" xml:space="preserve">
+    <value>能量 HUD</value>
+  </data>
+  <data name="Apex.Set.Gameplay.HUDUI.net_netGraph2.Name" xml:space="preserve">
+    <value>性能显示</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.Accessibility" xml:space="preserve">
+    <value>辅助功能</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.colorblind_mode.Name" xml:space="preserve">
+    <value>色盲模式</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.LowHealthAmmoVoiceLines.Name" xml:space="preserve">
+    <value>低生命与弹药语音台词</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.closecaption.Name" xml:space="preserve">
+    <value>字幕</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.cc_text_size.Name" xml:space="preserve">
+    <value>字幕大小</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.DisableVoiceChat.Name" xml:space="preserve">
+    <value>禁用语音聊天</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.hud_setting_accessibleChat.Name" xml:space="preserve">
+    <value>启用无障碍聊天功能</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.speechtotext_enabled.Name" xml:space="preserve">
+    <value>将传入语音转换为文本聊天</value>
+  </data>
+  <data name="Apex.Set.Gameplay.Accessibility.hudchat_play_text_to_speech.Name" xml:space="preserve">
+    <value>将传入文本聊天转为语音</value>
+  </data>
+  <data name="Apex.Set.Group.Gameplay.PrivacySocial" xml:space="preserve">
+    <value>隐私与社交</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.cl_comms_filter.Name" xml:space="preserve">
+    <value>交流过滤</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.hud_setting_streamerMode.Name" xml:space="preserve">
+    <value>直播模式</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.hud_setting_anonymousMode.Name" xml:space="preserve">
+    <value>匿名模式</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.pin_opt_in.Name" xml:space="preserve">
+    <value>用量共享</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.clubs_showInvites.Name" xml:space="preserve">
+    <value>俱乐部邀请</value>
+  </data>
+  <data name="Apex.Set.Gameplay.PrivacySocial.CrossPlatformPlay.Name" xml:space="preserve">
+    <value>跨平台游戏</value>
+  </data>
+  <data name="Apex.Set.Tab.MouseKeyboard" xml:space="preserve">
+    <value>鼠标/键盘</value>
+  </data>
+  <data name="Apex.Set.Group.MouseKeyboard.Mouse" xml:space="preserve">
+    <value>鼠标</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.mouse_sensitivity.Name" xml:space="preserve">
+    <value>鼠标灵敏度</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.mouse_zoomed_sensitivity_scalar_0.Name" xml:space="preserve">
+    <value>ADS 鼠标灵敏度加成</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.mouse_use_per_scope_sensitivity_scalars.Name" xml:space="preserve">
+    <value>使用独立瞄准镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.PerOpticSensitivityScalars1x10x.Name" xml:space="preserve">
+    <value>每倍镜灵敏度（1x-10x）</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.m_acceleration.Name" xml:space="preserve">
+    <value>鼠标加速度</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.m_invert_pitch.Name" xml:space="preserve">
+    <value>鼠标反转</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.m_clamp_to_window.Name" xml:space="preserve">
+    <value>鼠标光标锁定在游戏画面</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.Mouse.chroma_enable.Name" xml:space="preserve">
+    <value>灯光效果</value>
+  </data>
+  <data name="Apex.Set.Group.MouseKeyboard.KeyBindings" xml:space="preserve">
+    <value>键位绑定</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsMovement.Name" xml:space="preserve">
+    <value>键位绑定：移动</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsWeaponsAbilities.Name" xml:space="preserve">
+    <value>键位绑定：武器与技能</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsCommunication.Name" xml:space="preserve">
+    <value>键位绑定：交流</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsOther.Name" xml:space="preserve">
+    <value>键位绑定：其他</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.KeybindsPrivateMatchObserver.Name" xml:space="preserve">
+    <value>键位绑定：私密比赛/观战</value>
+  </data>
+  <data name="Apex.Set.MouseKeyboard.KeyBindings.Apply.Name" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Apex.Set.Tab.Controller" xml:space="preserve">
+    <value>控制器</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.ButtonsLayouts" xml:space="preserve">
+    <value>按键与布局</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_button_layout.Name" xml:space="preserve">
+    <value>按键布局</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_stick_layout.Name" xml:space="preserve">
+    <value>摇杆布局</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_use_type.Name" xml:space="preserve">
+    <value>互动/装弹按钮</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_togglecrouch_hold.Name" xml:space="preserve">
+    <value>下蹲按钮</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_toggle_ads.Name" xml:space="preserve">
+    <value>瞄准按钮</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_toggle_survivalSlot_to_weaponInspect.Name" xml:space="preserve">
+    <value>生存槽按钮</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.AdaptiveTriggersPS5.Name" xml:space="preserve">
+    <value>自适应扳机</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gamepad_trigger_threshold.Name" xml:space="preserve">
+    <value>扳机死区</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.gameCursor_Velocity.Name" xml:space="preserve">
+    <value>菜单光标速度</value>
+  </data>
+  <data name="Apex.Set.Controller.ButtonsLayouts.RestoreDefaults.Name" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.MovementAiming" xml:space="preserve">
+    <value>移动与瞄准</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_aim_speed.Name" xml:space="preserve">
+    <value>视线灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_aim_speed_ads_0.Name" xml:space="preserve">
+    <value>视线灵敏度（ADS）</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.PerOpticADSSensitivitySubmenuEntry.Name" xml:space="preserve">
+    <value>每倍镜 ADS 灵敏度（子菜单入口）</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.joy_inverty.Name" xml:space="preserve">
+    <value>反转视角</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_look_curve.Name" xml:space="preserve">
+    <value>响应曲线</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_deadzone_index_look.Name" xml:space="preserve">
+    <value>视角死区</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.gamepad_deadzone_index_move.Name" xml:space="preserve">
+    <value>移动死区</value>
+  </data>
+  <data name="Apex.Set.Controller.MovementAiming.joy_rumble.Name" xml:space="preserve">
+    <value>振动</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.PerOpticADSSensitivity" xml:space="preserve">
+    <value>每倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_use_per_scope_ads_settings.Name" xml:space="preserve">
+    <value>每倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_1.Name" xml:space="preserve">
+    <value>1倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_2.Name" xml:space="preserve">
+    <value>2倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_3.Name" xml:space="preserve">
+    <value>3倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_4.Name" xml:space="preserve">
+    <value>4倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_5.Name" xml:space="preserve">
+    <value>6倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_6.Name" xml:space="preserve">
+    <value>8倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.PerOpticADSSensitivity.gamepad_aim_speed_ads_7.Name" xml:space="preserve">
+    <value>10倍镜 ADS 灵敏度</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcGeneral" xml:space="preserve">
+    <value>高级视角控制（ALC）- 通用</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.OpenAlc.Name" xml:space="preserve">
+    <value>打开高级视角控制</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_enabled.Name" xml:space="preserve">
+    <value>启用高级视角控制</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_deadzone_in.Name" xml:space="preserve">
+    <value>死区</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_deadzone_out.Name" xml:space="preserve">
+    <value>外部阈值</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcGeneral.gamepad_custom_curve.Name" xml:space="preserve">
+    <value>响应曲线</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcHipLook" xml:space="preserve">
+    <value>高级视角控制（ALC）- 腰射视角</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_yaw.Name" xml:space="preserve">
+    <value>偏航速度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_pitch.Name" xml:space="preserve">
+    <value>俯仰速度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_yaw.Name" xml:space="preserve">
+    <value>转向额外偏航</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_pitch.Name" xml:space="preserve">
+    <value>转向额外俯仰</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_time.Name" xml:space="preserve">
+    <value>转向加速时间</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcHipLook.gamepad_custom_hip_turn_delay.Name" xml:space="preserve">
+    <value>转向加速延迟</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcADS" xml:space="preserve">
+    <value>高级视角控制（ALC）- ADS 视角</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_yaw.Name" xml:space="preserve">
+    <value>ADS 偏航速度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_pitch.Name" xml:space="preserve">
+    <value>ADS 俯仰速度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_yaw.Name" xml:space="preserve">
+    <value>ADS 转向额外偏航</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_pitch.Name" xml:space="preserve">
+    <value>ADS 转向额外俯仰</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_time.Name" xml:space="preserve">
+    <value>ADS 转向加速时间</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcADS.gamepad_custom_ads_turn_delay.Name" xml:space="preserve">
+    <value>ADS 转向加速延迟</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcPerOptic" xml:space="preserve">
+    <value>高级视角控制（ALC）- 每倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_0.Name" xml:space="preserve">
+    <value>1倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_1.Name" xml:space="preserve">
+    <value>2倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_2.Name" xml:space="preserve">
+    <value>3倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_3.Name" xml:space="preserve">
+    <value>4倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_4.Name" xml:space="preserve">
+    <value>6倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_5.Name" xml:space="preserve">
+    <value>8倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcPerOptic.gamepad_ads_advanced_sensitivity_scalar_6.Name" xml:space="preserve">
+    <value>10倍镜灵敏度</value>
+  </data>
+  <data name="Apex.Set.Group.Controller.AlcTargetCompensation" xml:space="preserve">
+    <value>高级视角控制（ALC）- 目标补偿</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcTargetCompensation.gamepad_custom_assist_on.Name" xml:space="preserve">
+    <value>目标补偿</value>
+  </data>
+  <data name="Apex.Set.Controller.AlcTargetCompensation.gamepad_aim_assist_melee.Name" xml:space="preserve">
+    <value>近战目标补偿</value>
+  </data>
+  <data name="Apex.Set.Tab.Video" xml:space="preserve">
+    <value>视频</value>
+  </data>
+  <data name="Apex.Set.Group.Video.Display" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Apex.Set.Video.Display.fullscreen.Name" xml:space="preserve">
+    <value>显示模式</value>
+  </data>
+  <data name="Apex.Set.Video.Display.AspectRatio.Name" xml:space="preserve">
+    <value>屏幕高宽比</value>
+  </data>
+  <data name="Apex.Set.Video.Display.defaultres.Name" xml:space="preserve">
+    <value>分辨率</value>
+  </data>
+  <data name="Apex.Set.Video.Display.gamma.Name" xml:space="preserve">
+    <value>亮度</value>
+  </data>
+  <data name="Apex.Set.Video.Display.cl_fovScale.Name" xml:space="preserve">
+    <value>视野（FOV）</value>
+  </data>
+  <data name="Apex.Set.Video.Display.fov_disableAbilityScaling.Name" xml:space="preserve">
+    <value>FOV 技能缩放</value>
+  </data>
+  <data name="Apex.Set.Video.Display.sprint_view_shake_style.Name" xml:space="preserve">
+    <value>奔跑时的视角抖动</value>
+  </data>
+  <data name="Apex.Set.Video.Display.ui_layout_mode.Name" xml:space="preserve">
+    <value>UI 布局模式</value>
+  </data>
+  <data name="Apex.Set.Group.Video.AdvancedGraphics" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.mat_vsync_mode.Name" xml:space="preserve">
+    <value>垂直同步</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.gfx_nvnUseLowLatency.Name" xml:space="preserve">
+    <value>NVIDIA Reflex 低延迟模式</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.dvs_enable.Name" xml:space="preserve">
+    <value>自适应分辨率帧率目标</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.AdaptiveSupersampling.Name" xml:space="preserve">
+    <value>自适应超级采样</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.mat_antialias_mode.Name" xml:space="preserve">
+    <value>抗锯齿</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.stream_memory.Name" xml:space="preserve">
+    <value>纹理串流预算</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.mat_forceaniso.Name" xml:space="preserve">
+    <value>纹理过滤</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.ssao_quality.Name" xml:space="preserve">
+    <value>环境光遮蔽质量</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.csm_coverage.Name" xml:space="preserve">
+    <value>阳光阴影范围</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.csm_cascade_res.Name" xml:space="preserve">
+    <value>阳光阴影细节</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.shadow_depth_dimen_min.Name" xml:space="preserve">
+    <value>点光源阴影细节</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.volumetric_lighting.Name" xml:space="preserve">
+    <value>体积光</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.shadow_enable.Name" xml:space="preserve">
+    <value>动态点光源阴影</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.r_lod_switch_scale.Name" xml:space="preserve">
+    <value>模型细节</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.map_detail_level.Name" xml:space="preserve">
+    <value>地图细节</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.particle_cpu_level.Name" xml:space="preserve">
+    <value>特效细节</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.r_decals.Name" xml:space="preserve">
+    <value>冲撞痕迹</value>
+  </data>
+  <data name="Apex.Set.Video.AdvancedGraphics.cl_ragdoll_maxcount.Name" xml:space="preserve">
+    <value>布娃娃系统</value>
+  </data>
+  <data name="Apex.Set.Tab.Audio" xml:space="preserve">
+    <value>音频</value>
+  </data>
+  <data name="Apex.Set.Group.Audio.General" xml:space="preserve">
+    <value>总体</value>
+  </data>
+  <data name="Apex.Set.Audio.General.sound_volume.Name" xml:space="preserve">
+    <value>主音量</value>
+  </data>
+  <data name="Apex.Set.Audio.General.miles_output_device.Name" xml:space="preserve">
+    <value>输出设备</value>
+  </data>
+  <data name="Apex.Set.Audio.General.AudioMix.Name" xml:space="preserve">
+    <value>音频混合</value>
+  </data>
+  <data name="Apex.Set.Audio.General.sound_num_speakers.Name" xml:space="preserve">
+    <value>输出配置</value>
+  </data>
+  <data name="Apex.Set.Group.Audio.AdvancedAudio" xml:space="preserve">
+    <value>高级音频</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_sfx.Name" xml:space="preserve">
+    <value>音效音量</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_dialogue.Name" xml:space="preserve">
+    <value>对话音量</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_music_game.Name" xml:space="preserve">
+    <value>音乐音量</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_volume_music_lobby.Name" xml:space="preserve">
+    <value>大厅音乐音量</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.SpectatorGameVolume.Name" xml:space="preserve">
+    <value>观战时游戏音量</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.LegendDialogue.Name" xml:space="preserve">
+    <value>传奇对话</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.PingDialogue.Name" xml:space="preserve">
+    <value>标记对话</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.AnnouncerDialogue.Name" xml:space="preserve">
+    <value>播报员对话</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.EmotePreviewSound.Name" xml:space="preserve">
+    <value>表情预览音效</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.sound_without_focus.Name" xml:space="preserve">
+    <value>后台播放声音</value>
+  </data>
+  <data name="Apex.Set.Audio.AdvancedAudio.WeaponDialogue.Name" xml:space="preserve">
+    <value>武器对话</value>
+  </data>
+  <data name="Apex.Set.Group.Audio.VoiceChat" xml:space="preserve">
+    <value>语音聊天</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.voice_input_device.Name" xml:space="preserve">
+    <value>语音聊天输入设备</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.TalkIsStream.Name" xml:space="preserve">
+    <value>语音聊天录制模式</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.speex_quiet_threshold.Name" xml:space="preserve">
+    <value>开放麦克风录制阈值</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.sound_volume_voice.Name" xml:space="preserve">
+    <value>传入语音聊天音量</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.MicrophoneToggle.Name" xml:space="preserve">
+    <value>麦克风开关</value>
+  </data>
+  <data name="Apex.Set.Audio.VoiceChat.IndividualSquadVoiceVolume.Name" xml:space="preserve">
+    <value>单个队友语音音量</value>
+  </data>
+
+  <data name="Apex.GenerateQualityFile" xml:space="preserve">
+    <value>生成画质配置</value>
+  </data>
+  <data name="Apex.GenerateQualityFileDesc" xml:space="preserve">
+    <value>按当前配置生成带注释的画质配置文件：上层 videoconfig.txt 段 / 下层 settings.cfg 段，分组与选项注释保留</value>
+  </data>
+  <data name="Apex.GenerateQualityFileTitle" xml:space="preserve">
+    <value>导出画质配置文件</value>
+  </data>
+  <data name="Toast.QualityConfigGenerated" xml:space="preserve">
+    <value>已生成 {0}，按注释段落写入对应配置文件</value>
+  </data>
+
+  <!-- Apex 目录外部选项组与载入按钮 -->
+  <data name="Apex.Set.Group.Video.ExternalConvars" xml:space="preserve">
+    <value>外部选项（菜单外）</value>
+  </data>
+  <data name="Apex.LoadCurrentConfig" xml:space="preserve">
+    <value>载入当前配置</value>
+  </data>
+  <data name="Toast.LiveValuesLoaded" xml:space="preserve">
+    <value>已载入当前游戏配置到预演区</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.shadow_maxdynamic.Name" xml:space="preserve">
+    <value>外部：最大动态阴影数</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.mat_backbuffer_count.Name" xml:space="preserve">
+    <value>外部：后缓冲区数量</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.dynamic_streaming_budget.Name" xml:space="preserve">
+    <value>外部：动态流预算</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.cl_particle_fallback_base.Name" xml:space="preserve">
+    <value>外部：粒子回退基数</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.cl_particle_fallback_multiplier.Name" xml:space="preserve">
+    <value>外部：粒子回退乘数</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.fadeDistScale.Name" xml:space="preserve">
+    <value>外部：消失距离缩放</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.r_createmodeldecals.Name" xml:space="preserve">
+    <value>外部：模型贴花</value>
+  </data>
+  <data name="Apex.Set.Video.ExternalConvars.cl_ragdoll_self_collision.Name" xml:space="preserve">
+    <value>外部：布娃娃自碰撞</value>
+  </data>
+  <data name="Apex.Set.Tab.VideoExternal" xml:space="preserve">
+    <value>外部设置</value>
+  </data>
+  <data name="Apex.Set.GameCatalog" xml:space="preserve">
+    <value>游戏菜单目录（预演）</value>
+  </data>
 </root>
